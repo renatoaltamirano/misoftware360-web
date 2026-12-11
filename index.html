@@ -176,8 +176,8 @@ footer .cr{font-size:11px;opacity:.7;max-width:640px}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
 .rv.in{opacity:1;transform:none}
-body:not(.de) [data-de]{display:none!important}
-body.de [data-en]{display:none!important}
+body:not(.de) [data-de],body:not(.es) [data-es]{display:none!important}
+body.de [data-en],body.es [data-en]{display:none!important}
 @media(max-width:960px){
  .hero .wrap,.split{grid-template-columns:1fr}
  .phone{margin-top:20px}
@@ -192,12 +192,12 @@ body.de [data-en]{display:none!important}
 <header id="hd"><div class="wrap">
   <a class="logo" href="#"><i></i>Mi Software 360</a>
   <nav>
-    <a class="lk" href="#services"><span data-en>Services</span><span data-de>Leistungen</span></a>
-    <a class="lk" href="#activation"><span data-en>AI Activations</span><span data-de>KI-Aktivierungen</span></a>
-    <a class="lk" href="#work"><span data-en>Products</span><span data-de>Produkte</span></a>
-    <a class="lk" href="#process"><span data-en>Process</span><span data-de>Ablauf</span></a>
-    <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button></div>
-    <a class="navcta" href="#contact"><span data-en>Get a demo</span><span data-de>Demo anfragen</span></a>
+    <a class="lk" href="#services"><span data-en>Services</span><span data-es>Servicios</span><span data-de>Leistungen</span></a>
+    <a class="lk" href="#activation"><span data-en>AI Activations</span><span data-es>Activaciones IA</span><span data-de>KI-Aktivierungen</span></a>
+    <a class="lk" href="#work"><span data-en>Products</span><span data-es>Productos</span><span data-de>Produkte</span></a>
+    <a class="lk" href="#process"><span data-en>Process</span><span data-es>Proceso</span><span data-de>Ablauf</span></a>
+    <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div>
+    <a class="navcta" href="#contact"><span data-en>Get a demo</span><span data-es>Pide una demo</span><span data-de>Demo anfragen</span></a>
   </nav>
 </div></header>
 
@@ -205,19 +205,19 @@ body.de [data-en]{display:none!important}
   <canvas id="fx"></canvas>
   <div class="wrap">
     <div>
-      <div class="pill"><b></b><span data-en>AI software studio · Lima → Europe</span><span data-de>KI-Softwarestudio · Lima → Europa</span></div>
-      <h1 data-en>Turn shoppers into <span class="grad">creators</span> with AI.</h1>
+      <div class="pill"><b></b><span data-en>AI software studio · Lima → Europe</span><span data-es>Estudio de software con IA · Lima → Europa</span><span data-de>KI-Softwarestudio · Lima → Europa</span></div>
+      <h1 data-en>Turn shoppers into <span class="grad">creators</span> with AI.</h1><h1 data-es>Convierte a tus compradores en <span class="grad">creadores</span> con IA.</h1>
       <h1 data-de>Machen Sie Shopper mit KI zu <span class="grad">Creatorn</span>.</h1>
-      <p class="lead" data-en>We build AI-powered brand activations, custom software and AI sales automation — live in weeks, at a fraction of European agency cost.</p>
+      <p class="lead" data-en>We build AI-powered brand activations, custom software and AI sales automation — live in weeks, at a fraction of European agency cost.</p><p class="lead" data-es>Creamos activaciones de marca con IA, software a medida y automatización de ventas con IA — en línea en semanas, a una fracción del costo de una agencia europea.</p>
       <p class="lead" data-de>Wir entwickeln KI-gestützte Markenaktivierungen, individuelle Software und KI-Vertriebsautomatisierung — live in wenigen Wochen, zu einem Bruchteil europäischer Agenturkosten.</p>
       <div class="btns">
-        <a class="btn p" href="#contact"><span data-en>Book a 15-min demo</span><span data-de>15-Min.-Demo buchen</span> →</a>
-        <a class="btn g" href="#activation"><span data-en>See how it works</span><span data-de>So funktioniert's</span></a>
+        <a class="btn p" href="#contact"><span data-en>Book a 15-min demo</span><span data-es>Agenda una demo de 15 min</span><span data-de>15-Min.-Demo buchen</span> →</a>
+        <a class="btn g" href="#activation"><span data-en>See how it works</span><span data-es>Mira cómo funciona</span><span data-de>So funktioniert's</span></a>
       </div>
       <div class="trust">
-        <div><b class="cnt" data-to="4">0</b><span data-en>products in production</span><span data-de>Produkte live</span></div>
-        <div><b><span class="cnt" data-to="6">0</span> wk</b><span data-en>max. to launch</span><span data-de>max. bis zum Launch</span></div>
-        <div><b><span class="cnt" data-to="100">0</span>%</b><span data-en>code ownership for you</span><span data-de>Code-Eigentum für Sie</span></div>
+        <div><b class="cnt" data-to="4">0</b><span data-en>products in production</span><span data-es>productos en producción</span><span data-de>Produkte live</span></div>
+        <div><b><span class="cnt" data-to="6">0</span> wk</b><span data-en>max. to launch</span><span data-es>máx. para lanzar</span><span data-de>max. bis zum Launch</span></div>
+        <div><b><span class="cnt" data-to="100">0</span>%</b><span data-en>code ownership for you</span><span data-es>del código es tuyo</span><span data-de>Code-Eigentum für Sie</span></div>
       </div>
     </div>
     <div class="phone" aria-label="AI creator demo">
@@ -227,7 +227,7 @@ body.de [data-en]{display:none!important}
           <img src="https://images.unsplash.com/photo-1521513595053-011ebdffe89e?auto=format&fit=crop&w=600&h=800&q=70" alt="AI-generated sweater design" class="on">
           <img src="https://images.unsplash.com/photo-1550856745-2dacff0e3ab9?auto=format&fit=crop&w=600&h=800&q=70" alt="AI-generated shirt design">
           <img src="https://images.unsplash.com/photo-1541629007334-1f6c44705182?auto=format&fit=crop&w=600&h=800&q=70" alt="AI-generated knit design">
-          <div class="shimmer"><span data-en>Generating…</span><span data-de>Wird erstellt…</span></div>
+          <div class="shimmer"><span data-en>Generating…</span><span data-es>Generando…</span><span data-de>Wird erstellt…</span></div>
           <div class="tagline" id="tl">Design #1 · 2.4s</div>
         </div>
         <div class="chips"><span class="on">Sweater</span><span>Tee</span><span>Poster</span></div>
@@ -244,25 +244,25 @@ body.de [data-en]{display:none!important}
 </div></div>
 
 <section id="services"><div class="wrap">
-  <div class="rv"><div class="kicker" data-en>What we build</div><div class="kicker" data-de>Was wir bauen</div>
-  <h2 data-en>One team. From idea to live product.</h2><h2 data-de>Ein Team. Von der Idee zum Live-Produkt.</h2>
-  <p class="sub" data-en>Concept, design, development, hosting and support — with the latest AI models built in.</p>
+  <div class="rv"><div class="kicker" data-en>What we build</div><div class="kicker" data-es>Qué construimos</div><div class="kicker" data-de>Was wir bauen</div>
+  <h2 data-en>One team. From idea to live product.</h2><h2 data-es>Un solo equipo. De la idea al producto en vivo.</h2><h2 data-de>Ein Team. Von der Idee zum Live-Produkt.</h2>
+  <p class="sub" data-en>Concept, design, development, hosting and support — with the latest AI models built in.</p><p class="sub" data-es>Concepto, diseño, desarrollo, hosting y soporte — con los modelos de IA más recientes.</p>
   <p class="sub" data-de>Konzept, Design, Entwicklung, Hosting und Support — mit den neuesten KI-Modellen.</p></div>
   <div class="svc">
     <div class="sc rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1713256667652-412312c6fa08?auto=format&fit=crop&w=800&h=500&q=70" alt="Shopper with smartphone"></div>
-      <div class="bd"><h3 data-en>AI brand activations</h3><h3 data-de>KI-Markenaktivierungen</h3>
-      <p data-en>Interactive campaigns that create emotion and loyalty at the point of sale.</p><p data-de>Interaktive Kampagnen, die am Point of Sale Emotion und Loyalität erzeugen.</p>
-      <ul data-en><li>AI creators: designs, images & video</li><li>Coupon & retailer-app integration</li><li>Sweepstakes, voting, gamification</li></ul>
+      <div class="bd"><h3 data-en>AI brand activations</h3><h3 data-es>Activaciones de marca con IA</h3><h3 data-de>KI-Markenaktivierungen</h3>
+      <p data-en>Interactive campaigns that create emotion and loyalty at the point of sale.</p><p data-es>Campañas interactivas que generan emoción y fidelidad en el punto de venta.</p><p data-de>Interaktive Kampagnen, die am Point of Sale Emotion und Loyalität erzeugen.</p>
+      <ul data-en><li>AI creators: designs, images & video</li><li>Coupon & retailer-app integration</li><li>Sweepstakes, voting, gamification</li></ul><ul data-es><li>Creadores con IA: diseños, imágenes y video</li><li>Integración con cupones y apps de retail</li><li>Sorteos, votaciones y gamificación</li></ul>
       <ul data-de><li>KI-Creator: Designs, Bilder & Videos</li><li>Coupon- & Händler-App-Anbindung</li><li>Gewinnspiele, Voting, Gamification</li></ul></div></div>
     <div class="sc rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?auto=format&fit=crop&w=800&h=500&q=70" alt="Developers coding"></div>
-      <div class="bd"><h3 data-en>Custom software & SaaS</h3><h3 data-de>Individuelle Software & SaaS</h3>
-      <p data-en>Web apps, portals and management systems built around your process.</p><p data-de>Web-Apps, Portale und Verwaltungssysteme, passend zu Ihren Prozessen.</p>
-      <ul data-en><li>Clickable prototype in days</li><li>Cloud hosting & maintenance</li><li>Payments & API integrations</li></ul>
+      <div class="bd"><h3 data-en>Custom software & SaaS</h3><h3 data-es>Software a medida y SaaS</h3><h3 data-de>Individuelle Software & SaaS</h3>
+      <p data-en>Web apps, portals and management systems built around your process.</p><p data-es>Apps web, portales y sistemas de gestión hechos a la medida de tus procesos.</p><p data-de>Web-Apps, Portale und Verwaltungssysteme, passend zu Ihren Prozessen.</p>
+      <ul data-en><li>Clickable prototype in days</li><li>Cloud hosting & maintenance</li><li>Payments & API integrations</li></ul><ul data-es><li>Prototipo clicable en días</li><li>Hosting en la nube y mantenimiento</li><li>Integración de pagos y APIs</li></ul>
       <ul data-de><li>Klickbarer Prototyp in Tagen</li><li>Cloud-Hosting & Wartung</li><li>Zahlungs- & API-Anbindungen</li></ul></div></div>
     <div class="sc rv"><div class="im"><img loading="lazy" src="https://images.unsplash.com/photo-1610548822783-33fb5cb0e3a8?auto=format&fit=crop&w=800&h=500&q=70" alt="Smartphone messaging"></div>
-      <div class="bd"><h3 data-en>AI sales automation</h3><h3 data-de>KI-Vertriebsautomatisierung</h3>
-      <p data-en>AI agents on WhatsApp that answer, qualify and book meetings 24/7.</p><p data-de>KI-Agenten auf WhatsApp, die rund um die Uhr antworten, qualifizieren und Termine buchen.</p>
-      <ul data-en><li>WhatsApp Business API</li><li>Lead routing & follow-ups</li><li>CRM & analytics</li></ul>
+      <div class="bd"><h3 data-en>AI sales automation</h3><h3 data-es>Automatización de ventas con IA</h3><h3 data-de>KI-Vertriebsautomatisierung</h3>
+      <p data-en>AI agents on WhatsApp that answer, qualify and book meetings 24/7.</p><p data-es>Agentes de IA en WhatsApp que responden, califican y agendan reuniones 24/7.</p><p data-de>KI-Agenten auf WhatsApp, die rund um die Uhr antworten, qualifizieren und Termine buchen.</p>
+      <ul data-en><li>WhatsApp Business API</li><li>Lead routing & follow-ups</li><li>CRM & analytics</li></ul><ul data-es><li>API de WhatsApp Business</li><li>Asignación de leads y seguimiento</li><li>CRM y analítica</li></ul>
       <ul data-de><li>WhatsApp Business API</li><li>Lead-Routing & Follow-ups</li><li>CRM & Analytics</li></ul></div></div>
   </div>
 </div></section>
@@ -270,44 +270,44 @@ body.de [data-en]{display:none!important}
 <section id="activation" class="show"><div class="wrap split">
   <div class="photo rv">
     <img loading="lazy" src="https://images.unsplash.com/photo-1727407209320-1fa6ae60ee05?auto=format&fit=crop&w=900&h=1125&q=70" alt="Shopper using a tablet">
-    <div class="badge b1"><b>&lt; 60 s</b><span data-en>purchase → design</span><span data-de>Kauf → Design</span></div>
-    <div class="badge b2"><b>Brand-safe</b><span data-en>AI in your style</span><span data-de>KI im Markenstil</span></div>
+    <div class="badge b1"><b>&lt; 60 s</b><span data-en>purchase → design</span><span data-es>compra → diseño</span><span data-de>Kauf → Design</span></div>
+    <div class="badge b2"><b>Brand-safe</b><span data-en>AI in your style</span><span data-es>IA con el estilo de tu marca</span><span data-de>KI im Markenstil</span></div>
   </div>
   <div class="rv">
-    <div class="kicker" data-en>AI activation, end to end</div><div class="kicker" data-de>KI-Aktivierung, komplett</div>
-    <h2 data-en>From purchase to personal design in 60 seconds.</h2><h2 data-de>Vom Kauf zum eigenen Design in 60 Sekunden.</h2>
-    <p class="sub" style="margin-bottom:30px" data-en>A typical activation we build — fully branded, GDPR-minded, ready for retail partners.</p>
+    <div class="kicker" data-en>AI activation, end to end</div><div class="kicker" data-es>Activación con IA, de principio a fin</div><div class="kicker" data-de>KI-Aktivierung, komplett</div>
+    <h2 data-en>From purchase to personal design in 60 seconds.</h2><h2 data-es>De la compra a un diseño personal en 60 segundos.</h2><h2 data-de>Vom Kauf zum eigenen Design in 60 Sekunden.</h2>
+    <p class="sub" style="margin-bottom:30px" data-en>A typical activation we build — fully branded, GDPR-minded, ready for retail partners.</p><p class="sub" style="margin-bottom:30px" data-es>Una activación típica que construimos — con tu marca, pensada para el RGPD y lista para tus socios de retail.</p>
     <p class="sub" style="margin-bottom:30px" data-de>Eine typische Aktivierung — vollständig gebrandet, DSGVO-orientiert, bereit für Handelspartner.</p>
     <div class="steps">
-      <div class="st"><div><h4 data-en>Buy the promo product</h4><h4 data-de>Aktionsprodukt kaufen</h4><p data-en>In-store or online, at any partner retailer.</p><p data-de>Im Markt oder online, bei jedem Partnerhändler.</p></div></div>
-      <div class="st"><div><h4 data-en>Scan & unlock</h4><h4 data-de>Scannen & freischalten</h4><p data-en>Coupon, receipt or retailer-app check-out code.</p><p data-de>Coupon, Kassenbon oder Code aus der Händler-App.</p></div></div>
-      <div class="st"><div><h4 data-en>Create with AI</h4><h4 data-de>Mit KI gestalten</h4><p data-en>Shoppers describe their idea — AI renders it in the brand style.</p><p data-de>Shopper beschreiben ihre Idee — die KI setzt sie im Markenstil um.</p></div></div>
-      <div class="st"><div><h4 data-en>Vote, win & share</h4><h4 data-de>Abstimmen, gewinnen & teilen</h4><p data-en>Gallery, voting and prize draw — plus a live dashboard for the brand.</p><p data-de>Galerie, Voting und Verlosung — plus Live-Dashboard für die Marke.</p></div></div>
+      <div class="st"><div><h4 data-en>Buy the promo product</h4><h4 data-es>Compra el producto en promoción</h4><h4 data-de>Aktionsprodukt kaufen</h4><p data-en>In-store or online, at any partner retailer.</p><p data-es>En tienda u online, en cualquier comercio aliado.</p><p data-de>Im Markt oder online, bei jedem Partnerhändler.</p></div></div>
+      <div class="st"><div><h4 data-en>Scan & unlock</h4><h4 data-es>Escanea y desbloquea</h4><h4 data-de>Scannen & freischalten</h4><p data-en>Coupon, receipt or retailer-app check-out code.</p><p data-es>Cupón, boleta o código de la app del comercio.</p><p data-de>Coupon, Kassenbon oder Code aus der Händler-App.</p></div></div>
+      <div class="st"><div><h4 data-en>Create with AI</h4><h4 data-es>Crea con IA</h4><h4 data-de>Mit KI gestalten</h4><p data-en>Shoppers describe their idea — AI renders it in the brand style.</p><p data-es>El comprador describe su idea — la IA la crea con el estilo de la marca.</p><p data-de>Shopper beschreiben ihre Idee — die KI setzt sie im Markenstil um.</p></div></div>
+      <div class="st"><div><h4 data-en>Vote, win & share</h4><h4 data-es>Vota, gana y comparte</h4><h4 data-de>Abstimmen, gewinnen & teilen</h4><p data-en>Gallery, voting and prize draw — plus a live dashboard for the brand.</p><p data-es>Galería, votación y sorteo — más un dashboard en vivo para la marca.</p><p data-de>Galerie, Voting und Verlosung — plus Live-Dashboard für die Marke.</p></div></div>
     </div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="rv"><div class="kicker" data-en>Proof, not promises</div><div class="kicker" data-de>Beweise statt Versprechen</div>
-  <h2 data-en>Products we run in production.</h2><h2 data-de>Produkte, die wir live betreiben.</h2>
-  <p class="sub" data-en>Real software with real users — the same team and stack that builds yours.</p>
+  <div class="rv"><div class="kicker" data-en>Proof, not promises</div><div class="kicker" data-es>Pruebas, no promesas</div><div class="kicker" data-de>Beweise statt Versprechen</div>
+  <h2 data-en>Products we run in production.</h2><h2 data-es>Productos que operamos en producción.</h2><h2 data-de>Produkte, die wir live betreiben.</h2>
+  <p class="sub" data-en>Real software with real users — the same team and stack that builds yours.</p><p class="sub" data-es>Software real con usuarios reales — el mismo equipo y la misma tecnología que construirán el tuyo.</p>
   <p class="sub" data-de>Echte Software mit echten Nutzern — dasselbe Team und derselbe Tech-Stack für Ihr Projekt.</p></div>
   <div class="prods">
     <div class="pc rv"><img loading="lazy" src="https://images.unsplash.com/photo-1765611368472-68c35ea7fe55?auto=format&fit=crop&w=1000&h=700&q=70" alt="Hotel lobby">
-      <div class="bd"><span class="tg">SaaS · AI</span><h3>Hotel-IA</h3><p data-en>Cloud hotel management: AI ID scanning, voice assistant, live room map, anti-fraud cash control and e-invoicing.</p><p data-de>Cloud-Hotelverwaltung: KI-Ausweisscan, Sprachassistent, Live-Zimmerplan, Kassenkontrolle mit Betrugswarnung, E-Rechnung.</p></div></div>
+      <div class="bd"><span class="tg">SaaS · AI</span><h3>Hotel-IA</h3><p data-en>Cloud hotel management: AI ID scanning, voice assistant, live room map, anti-fraud cash control and e-invoicing.</p><p data-es>Gestión hotelera en la nube: escaneo de DNI con IA, asistente de voz, mapa de habitaciones en vivo, control de caja antifraude y facturación electrónica.</p><p data-de>Cloud-Hotelverwaltung: KI-Ausweisscan, Sprachassistent, Live-Zimmerplan, Kassenkontrolle mit Betrugswarnung, E-Rechnung.</p></div></div>
     <div class="pc rv"><img loading="lazy" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&h=700&q=70" alt="Signing documents">
-      <div class="bd"><span class="tg">LegalTech</span><h3>NotarIA</h3><p data-en>Digital platform for notary offices: case management, document workflows and identity validation.</p><p data-de>Digitale Plattform für Notariate: Vorgangsverwaltung, Dokumenten-Workflows und Identitätsprüfung.</p></div></div>
+      <div class="bd"><span class="tg">LegalTech</span><h3>NotarIA</h3><p data-en>Digital platform for notary offices: case management, document workflows and identity validation.</p><p data-es>Plataforma digital para notarías: gestión de expedientes, flujos de documentos y validación de identidad.</p><p data-de>Digitale Plattform für Notariate: Vorgangsverwaltung, Dokumenten-Workflows und Identitätsprüfung.</p></div></div>
     <div class="pc rv"><img loading="lazy" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&h=700&q=70" alt="Sales team">
-      <div class="bd"><span class="tg">CRM · WhatsApp API</span><h3 data-en>AI CRM</h3><h3 data-de>KI-CRM</h3><p data-en>An AI agent on WhatsApp answers leads, sends media and hands qualified prospects to advisors.</p><p data-de>Ein KI-Agent auf WhatsApp beantwortet Leads, versendet Medien und übergibt qualifizierte Interessenten.</p></div></div>
+      <div class="bd"><span class="tg">CRM · WhatsApp API</span><h3 data-en>AI CRM</h3><h3 data-es>CRM con IA</h3><h3 data-de>KI-CRM</h3><p data-en>An AI agent on WhatsApp answers leads, sends media and hands qualified prospects to advisors.</p><p data-es>Un agente de IA en WhatsApp responde a los leads, envía contenido y deriva a los interesados calificados a los asesores.</p><p data-de>Ein KI-Agent auf WhatsApp beantwortet Leads, versendet Medien und übergibt qualifizierte Interessenten.</p></div></div>
     <div class="pc rv"><img loading="lazy" src="https://elcausa.pe/imperios/portada.jpg" alt="El Causa">
-      <div class="bd"><span class="tg">Generative AI · Games</span><h3>El Causa</h3><p data-en>Consumer platform with an AI video & image studio, AI-voiced radio, browser games and in-app chat.</p><p data-de>Consumer-Plattform mit KI-Video- & Bildstudio, KI-Radio, Browser-Games und In-App-Chat.</p></div></div>
+      <div class="bd"><span class="tg">Generative AI · Games</span><h3>El Causa</h3><p data-en>Consumer platform with an AI video & image studio, AI-voiced radio, browser games and in-app chat.</p><p data-es>Plataforma de consumo con estudio de video e imágenes con IA, radio con voz de IA, juegos en el navegador y chat.</p><p data-de>Consumer-Plattform mit KI-Video- & Bildstudio, KI-Radio, Browser-Games und In-App-Chat.</p></div></div>
   </div>
 </div></section>
 
 <section class="live"><div class="wrap">
-  <div class="rv"><div class="kicker" data-en>Live from our products</div><div class="kicker" data-de>Live aus unseren Produkten</div>
-  <h2 data-en>Not mockups. <span class="grad">Real products, real users.</span></h2><h2 data-de>Keine Mockups. <span class="grad">Echte Produkte, echte Nutzer.</span></h2>
-  <p class="sub" data-en>An ecosystem of platforms we design, build and operate ourselves — every day.</p>
+  <div class="rv"><div class="kicker" data-en>Live from our products</div><div class="kicker" data-es>En vivo desde nuestros productos</div><div class="kicker" data-de>Live aus unseren Produkten</div>
+  <h2 data-en>Not mockups. <span class="grad">Real products, real users.</span></h2><h2 data-es>No son maquetas. <span class="grad">Productos reales, usuarios reales.</span></h2><h2 data-de>Keine Mockups. <span class="grad">Echte Produkte, echte Nutzer.</span></h2>
+  <p class="sub" data-en>An ecosystem of platforms we design, build and operate ourselves — every day.</p><p class="sub" data-es>Un ecosistema de plataformas que diseñamos, construimos y operamos nosotros mismos — todos los días.</p>
   <p class="sub" data-de>Ein Ökosystem von Plattformen, die wir selbst konzipieren, entwickeln und täglich betreiben.</p></div>
 
   <div class="livegrid">
@@ -318,9 +318,9 @@ body.de [data-en]{display:none!important}
     </div>
     <div class="rv">
       <div class="hlogo"><img src="https://hotel-ia.com/logo-hotel-ia-mark.png" alt="Hotel-IA logo"><b>Hotel-IA</b></div>
-      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>Hotels across Peru run on our AI software.</h3>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>Hotels across Peru run on our AI software.</h3><h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-es>Hoteles de todo el Perú trabajan con nuestro software con IA.</h3>
       <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-de>Hotels in ganz Peru arbeiten mit unserer KI-Software.</h3>
-      <p class="sub" style="margin:0 0 22px" data-en>Check-in with AI ID scanning, live room map, cash control, e-invoicing and AI voice assistant — plus the video marketing we produce for it in-house.</p>
+      <p class="sub" style="margin:0 0 22px" data-en>Check-in with AI ID scanning, live room map, cash control, e-invoicing and AI voice assistant — plus the video marketing we produce for it in-house.</p><p class="sub" style="margin:0 0 22px" data-es>Check-in con escaneo de DNI por IA, mapa de habitaciones en vivo, control de caja, facturación electrónica y asistente de voz — además de los videos de marketing que producimos nosotros.</p>
       <p class="sub" style="margin:0 0 22px" data-de>Check-in mit KI-Ausweisscan, Live-Zimmerplan, Kassenkontrolle, E-Rechnung und KI-Sprachassistent — inklusive der Videos, die wir selbst produzieren.</p>
       <a class="btn g" href="https://hotel-ia.com" target="_blank" rel="noopener">hotel-ia.com ↗</a>
     </div>
@@ -329,9 +329,9 @@ body.de [data-en]{display:none!important}
   <div class="ecos">
     <div class="rv">
       <div class="hlogo"><img src="https://elcausa.pe/icono-192.png" alt="El Causa logo"><b>El Causa</b></div>
-      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>A whole consumer platform, built by our team.</h3>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>A whole consumer platform, built by our team.</h3><h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-es>Una plataforma de consumo completa, hecha por nuestro equipo.</h3>
       <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-de>Eine komplette Consumer-Plattform, gebaut von unserem Team.</h3>
-      <p class="sub" style="margin:0 0 22px" data-en>12+ games and mini-apps, an AI video & image studio, AI-voiced radio, in-app chat, rewards and a brand-origin tracker — all in one app. Meet El Causita, our mascot.</p>
+      <p class="sub" style="margin:0 0 22px" data-en>12+ games and mini-apps, an AI video & image studio, AI-voiced radio, in-app chat, rewards and a brand-origin tracker — all in one app. Meet El Causita, our mascot.</p><p class="sub" style="margin:0 0 22px" data-es>Más de 12 juegos y mini apps, estudio de video e imágenes con IA, radio con voz de IA, chat, premios y un rastreador del origen de las marcas — todo en una app. Te presentamos a El Causita, nuestra mascota.</p>
       <p class="sub" style="margin:0 0 22px" data-de>12+ Spiele und Mini-Apps, ein KI-Video- & Bildstudio, KI-Radio, In-App-Chat, Prämien und ein Marken-Herkunfts-Tracker — alles in einer App. Das ist El Causita, unser Maskottchen.</p>
       <a class="btn g" href="https://elcausa.pe" target="_blank" rel="noopener">elcausa.pe ↗</a>
     </div>
@@ -347,43 +347,43 @@ body.de [data-en]{display:none!important}
   </div>
 
   <div class="scale">
-    <div class="sv rv"><b class="grad">4</b><span data-en>platforms in production</span><span data-de>Plattformen live</span></div>
-    <div class="sv rv"><b class="grad">12+</b><span data-en>apps & games shipped</span><span data-de>Apps & Spiele</span></div>
-    <div class="sv rv"><b class="grad">8+</b><span data-en>AI models integrated</span><span data-de>KI-Modelle integriert</span></div>
-    <div class="sv rv"><b class="grad">2</b><span data-en>countries: Peru & USA</span><span data-de>Länder: Peru & USA</span></div>
-    <div class="sv rv"><b class="grad">2016</b><span data-en>building companies since</span><span data-de>Unternehmen seit</span></div>
+    <div class="sv rv"><b class="grad">4</b><span data-en>platforms in production</span><span data-es>plataformas en producción</span><span data-de>Plattformen live</span></div>
+    <div class="sv rv"><b class="grad">12+</b><span data-en>apps & games shipped</span><span data-es>apps y juegos lanzados</span><span data-de>Apps & Spiele</span></div>
+    <div class="sv rv"><b class="grad">8+</b><span data-en>AI models integrated</span><span data-es>modelos de IA integrados</span><span data-de>KI-Modelle integriert</span></div>
+    <div class="sv rv"><b class="grad">2</b><span data-en>countries: Peru & USA</span><span data-es>países: Perú y EE. UU.</span><span data-de>Länder: Peru & USA</span></div>
+    <div class="sv rv"><b class="grad">2016</b><span data-en>building companies since</span><span data-es>creando empresas desde</span><span data-de>Unternehmen seit</span></div>
   </div>
 </div></section>
 
 <section id="process" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="rv"><div class="kicker" data-en>How we work</div><div class="kicker" data-de>So arbeiten wir</div>
-  <h2 data-en>Working software early — not slides.</h2><h2 data-de>Früh funktionierende Software — keine Folien.</h2>
-  <p class="sub" data-en>Fixed scope, fixed price, weekly demos.</p><p class="sub" data-de>Fester Umfang, Festpreis, wöchentliche Demos.</p></div>
+  <div class="rv"><div class="kicker" data-en>How we work</div><div class="kicker" data-es>Cómo trabajamos</div><div class="kicker" data-de>So arbeiten wir</div>
+  <h2 data-en>Working software early — not slides.</h2><h2 data-es>Software funcionando desde el inicio — no presentaciones.</h2><h2 data-de>Früh funktionierende Software — keine Folien.</h2>
+  <p class="sub" data-en>Fixed scope, fixed price, weekly demos.</p><p class="sub" data-es>Alcance fijo, precio fijo, demos semanales.</p><p class="sub" data-de>Fester Umfang, Festpreis, wöchentliche Demos.</p></div>
   <div class="proc">
-    <div class="pr rv"><i>01</i><h4 data-en>Discovery call</h4><h4 data-de>Erstgespräch</h4><p data-en>30 min to understand goal, audience and constraints.</p><p data-de>30 Min. zu Ziel, Zielgruppe und Rahmen.</p></div>
-    <div class="pr rv"><i>02</i><h4 data-en>Prototype</h4><h4 data-de>Prototyp</h4><p data-en>A clickable prototype within days to test internally.</p><p data-de>Klickbarer Prototyp in wenigen Tagen.</p></div>
-    <div class="pr rv"><i>03</i><h4 data-en>Build & launch</h4><h4 data-de>Bau & Launch</h4><p data-en>Live in 2–6 weeks with weekly demos.</p><p data-de>Live in 2–6 Wochen, wöchentliche Demos.</p></div>
-    <div class="pr rv"><i>04</i><h4 data-en>Run & improve</h4><h4 data-de>Betrieb & Optimierung</h4><p data-en>Hosting, monitoring and the next iteration.</p><p data-de>Hosting, Monitoring, nächste Iteration.</p></div>
+    <div class="pr rv"><i>01</i><h4 data-en>Discovery call</h4><h4 data-es>Llamada inicial</h4><h4 data-de>Erstgespräch</h4><p data-en>30 min to understand goal, audience and constraints.</p><p data-es>30 min para entender tu objetivo, tu público y tus condiciones.</p><p data-de>30 Min. zu Ziel, Zielgruppe und Rahmen.</p></div>
+    <div class="pr rv"><i>02</i><h4 data-en>Prototype</h4><h4 data-es>Prototipo</h4><h4 data-de>Prototyp</h4><p data-en>A clickable prototype within days to test internally.</p><p data-es>Un prototipo clicable en pocos días para probarlo internamente.</p><p data-de>Klickbarer Prototyp in wenigen Tagen.</p></div>
+    <div class="pr rv"><i>03</i><h4 data-en>Build & launch</h4><h4 data-es>Desarrollo y lanzamiento</h4><h4 data-de>Bau & Launch</h4><p data-en>Live in 2–6 weeks with weekly demos.</p><p data-es>En línea en 2–6 semanas, con demos semanales.</p><p data-de>Live in 2–6 Wochen, wöchentliche Demos.</p></div>
+    <div class="pr rv"><i>04</i><h4 data-en>Run & improve</h4><h4 data-es>Operación y mejora</h4><h4 data-de>Betrieb & Optimierung</h4><p data-en>Hosting, monitoring and the next iteration.</p><p data-es>Hosting, monitoreo y la siguiente versión.</p><p data-de>Hosting, Monitoring, nächste Iteration.</p></div>
   </div>
 </div></section>
 
 <section class="why"><div class="bgimg"><img loading="lazy" src="https://images.unsplash.com/photo-1786477836233-e8363e2e68d6?auto=format&fit=crop&w=1800&q=60" alt="Lima coastline"></div><div class="wrap">
-  <div class="rv"><div class="kicker" data-en>Why Lima</div><div class="kicker" data-de>Warum Lima</div>
-  <h2 data-en>Senior delivery. <span class="grad">Without European overhead.</span></h2><h2 data-de>Senior-Qualität. <span class="grad">Ohne europäischen Overhead.</span></h2>
-  <p class="sub" data-en>Lima is only 6–7 hours behind Central Europe — our mornings overlap with your afternoons.</p>
+  <div class="rv"><div class="kicker" data-en>Why Lima</div><div class="kicker" data-es>Por qué Lima</div><div class="kicker" data-de>Warum Lima</div>
+  <h2 data-en>Senior delivery. <span class="grad">Without European overhead.</span></h2><h2 data-es>Calidad senior. <span class="grad">Sin los costos europeos.</span></h2><h2 data-de>Senior-Qualität. <span class="grad">Ohne europäischen Overhead.</span></h2>
+  <p class="sub" data-en>Lima is only 6–7 hours behind Central Europe — our mornings overlap with your afternoons.</p><p class="sub" data-es>Lima está solo 6–7 horas detrás de Europa Central — nuestras mañanas coinciden con tus tardes.</p>
   <p class="sub" data-de>Lima liegt nur 6–7 Stunden hinter Mitteleuropa — unsere Vormittage überschneiden sich mit Ihren Nachmittagen.</p></div>
   <div class="wg">
-    <div class="wi rv"><b data-en>Fraction of the cost</b><b data-de>Bruchteil der Kosten</b><span data-en>Our cost base lets us quote far below EU agency rates.</span><span data-de>Unsere Kostenstruktur ermöglicht Preise weit unter EU-Agenturniveau.</span></div>
-    <div class="wi rv"><b data-en>Speed with AI</b><b data-de>Tempo mit KI</b><span data-en>Latest models and tooling: weeks, not months.</span><span data-de>Neueste Modelle und Tools: Wochen statt Monate.</span></div>
-    <div class="wi rv"><b data-en>End-to-end ownership</b><b data-de>Alles aus einer Hand</b><span data-en>Concept, design, code, hosting and support.</span><span data-de>Konzept, Design, Code, Hosting und Support.</span></div>
-    <div class="wi rv"><b>EN · DE · ES</b><span data-en>Remote collaboration across Europe & LatAm.</span><span data-de>Remote-Zusammenarbeit in Europa & LatAm.</span></div>
+    <div class="wi rv"><b data-en>Fraction of the cost</b><b data-es>Una fracción del costo</b><b data-de>Bruchteil der Kosten</b><span data-en>Our cost base lets us quote far below EU agency rates.</span><span data-es>Nuestra estructura de costos nos permite cotizar muy por debajo de las agencias europeas.</span><span data-de>Unsere Kostenstruktur ermöglicht Preise weit unter EU-Agenturniveau.</span></div>
+    <div class="wi rv"><b data-en>Speed with AI</b><b data-es>Velocidad con IA</b><b data-de>Tempo mit KI</b><span data-en>Latest models and tooling: weeks, not months.</span><span data-es>Los modelos y herramientas más recientes: semanas, no meses.</span><span data-de>Neueste Modelle und Tools: Wochen statt Monate.</span></div>
+    <div class="wi rv"><b data-en>End-to-end ownership</b><b data-es>Todo en un solo equipo</b><b data-de>Alles aus einer Hand</b><span data-en>Concept, design, code, hosting and support.</span><span data-es>Concepto, diseño, código, hosting y soporte.</span><span data-de>Konzept, Design, Code, Hosting und Support.</span></div>
+    <div class="wi rv"><b>EN · DE · ES</b><span data-en>Remote collaboration across Europe & LatAm.</span><span data-es>Trabajo remoto con clientes en Europa y Latinoamérica.</span><span data-de>Remote-Zusammenarbeit in Europa & LatAm.</span></div>
   </div>
 </div></section>
 
 <section id="contact" style="padding-bottom:0"><div class="wrap">
   <div class="cta rv">
-    <h2 data-en>See a working demo in 15 minutes.</h2><h2 data-de>Funktionierende Demo in 15 Minuten.</h2>
-    <p data-en>Tell us about your next campaign or system. We show you a live prototype and a fixed quote.</p>
+    <h2 data-en>See a working demo in 15 minutes.</h2><h2 data-es>Mira una demo funcionando en 15 minutos.</h2><h2 data-de>Funktionierende Demo in 15 Minuten.</h2>
+    <p data-en>Tell us about your next campaign or system. We show you a live prototype and a fixed quote.</p><p data-es>Cuéntanos tu próxima campaña o sistema. Te mostramos un prototipo en vivo y una cotización a precio fijo.</p>
     <p data-de>Erzählen Sie uns von Ihrer nächsten Kampagne. Wir zeigen Ihnen einen Live-Prototyp und ein Festpreisangebot.</p>
     <div class="btns">
       <a class="btn p" href="https://wa.me/51986788274" target="_blank" rel="noopener">WhatsApp →</a>
@@ -394,13 +394,14 @@ body.de [data-en]{display:none!important}
 
 <footer><div class="wrap">
   <div><div class="logo" style="font-size:16px;margin-bottom:8px"><i style="width:22px;height:22px"></i>Mi Software 360</div>© 2026 Mi Software 360 · Lima, Peru · misoftware360.com</div>
-  <div class="cr"><span data-en>Photos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-de>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span></div>
+  <div class="cr"><span data-en>Photos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-es>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-de>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span></div>
 </div></footer>
 
 <script>
-function setLang(l){document.body.classList.toggle('de',l==='de');document.documentElement.lang=l;
- document.getElementById('b-en').classList.toggle('on',l==='en');document.getElementById('b-de').classList.toggle('on',l==='de');}
-if((navigator.language||'').toLowerCase().startsWith('de'))setLang('de');
+function setLang(l){['de','es'].forEach(k=>document.body.classList.toggle(k,l===k));document.documentElement.lang=l;
+ ['en','de','es'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',l===k));try{localStorage.setItem('lang',l)}catch(e){}}
+(()=>{let l=null;try{l=localStorage.getItem('lang')}catch(e){}const n=(navigator.language||'').toLowerCase();
+ if(!l)l=n.startsWith('de')?'de':n.startsWith('es')?'es':'en';if(l!=='en')setLang(l)})();
 addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('solid',scrollY>30));
 
 /* animated aurora + network background */
