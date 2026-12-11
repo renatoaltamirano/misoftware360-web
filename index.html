@@ -149,6 +149,30 @@ h2{font-size:clamp(32px,4.2vw,52px);letter-spacing:-.035em;line-height:1.08;font
 footer{padding:50px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:110px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer .cr{font-size:11px;opacity:.7;max-width:640px}
+/* live showcase */
+.live{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.livegrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.vids{display:flex;gap:16px;justify-content:center}
+.vp{width:170px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #1b2033;box-shadow:0 30px 80px -30px rgba(34,211,238,.5);background:#000;flex:none}
+.vp:nth-child(2){transform:translateY(-30px)}
+.vp video{width:100%;height:100%;object-fit:cover;display:block}
+.hlogo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.hlogo img{width:46px;height:46px;border-radius:12px}
+.hlogo b{font-size:22px}
+.ecos{position:relative;margin-top:90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.collage{position:relative;height:420px}
+.collage img.gc{position:absolute;width:58%;border-radius:16px;border:1px solid var(--line);box-shadow:0 25px 60px -20px #000;transition:.5s}
+.collage img.gc:hover{transform:scale(1.05) rotate(0)!important;z-index:5}
+.g1{top:0;left:0;transform:rotate(-6deg)}.g2{top:10px;right:0;transform:rotate(5deg)}.g3{top:150px;left:20%;transform:rotate(-2deg);z-index:2}
+.g4{bottom:10px;left:0;transform:rotate(4deg)}.g5{bottom:0;right:2%;transform:rotate(-5deg)}
+.mascot{position:absolute;width:150px;right:-10px;top:-70px;z-index:6;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+.bubble{position:absolute;right:120px;top:-60px;z-index:7;background:#fff;color:#06080f;font-weight:800;font-size:14px;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:80px}
+.sv{padding:24px 20px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line);text-align:center}
+.sv b{display:block;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.sv span{font-size:13px;color:var(--muted)}
+@media(max-width:960px){.livegrid,.ecos{grid-template-columns:1fr}.scale{grid-template-columns:1fr 1fr}.vp{width:30%}.collage{height:360px}.mascot{width:110px;right:0}.bubble{right:90px}}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
 .rv.in{opacity:1;transform:none}
@@ -275,8 +299,59 @@ body.de [data-en]{display:none!important}
       <div class="bd"><span class="tg">LegalTech</span><h3>NotarIA</h3><p data-en>Digital platform for notary offices: case management, document workflows and identity validation.</p><p data-de>Digitale Plattform für Notariate: Vorgangsverwaltung, Dokumenten-Workflows und Identitätsprüfung.</p></div></div>
     <div class="pc rv"><img loading="lazy" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&h=700&q=70" alt="Sales team">
       <div class="bd"><span class="tg">CRM · WhatsApp API</span><h3 data-en>AI CRM</h3><h3 data-de>KI-CRM</h3><p data-en>An AI agent on WhatsApp answers leads, sends media and hands qualified prospects to advisors.</p><p data-de>Ein KI-Agent auf WhatsApp beantwortet Leads, versendet Medien und übergibt qualifizierte Interessenten.</p></div></div>
-    <div class="pc rv"><img loading="lazy" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&h=700&q=70" alt="Video editing timeline">
+    <div class="pc rv"><img loading="lazy" src="https://elcausa.pe/imperios/portada.jpg" alt="El Causa">
       <div class="bd"><span class="tg">Generative AI · Games</span><h3>El Causa</h3><p data-en>Consumer platform with an AI video & image studio, AI-voiced radio, browser games and in-app chat.</p><p data-de>Consumer-Plattform mit KI-Video- & Bildstudio, KI-Radio, Browser-Games und In-App-Chat.</p></div></div>
+  </div>
+</div></section>
+
+<section class="live"><div class="wrap">
+  <div class="rv"><div class="kicker" data-en>Live from our products</div><div class="kicker" data-de>Live aus unseren Produkten</div>
+  <h2 data-en>Not mockups. <span class="grad">Real products, real users.</span></h2><h2 data-de>Keine Mockups. <span class="grad">Echte Produkte, echte Nutzer.</span></h2>
+  <p class="sub" data-en>An ecosystem of platforms we design, build and operate ourselves — every day.</p>
+  <p class="sub" data-de>Ein Ökosystem von Plattformen, die wir selbst konzipieren, entwickeln und täglich betreiben.</p></div>
+
+  <div class="livegrid">
+    <div class="vids rv">
+      <div class="vp"><video src="https://hotel-ia.com/videos/hotel-ia-video-1.mp4" poster="https://hotel-ia.com/videos/hotel-ia-video-1.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="vp"><video src="https://hotel-ia.com/videos/hotel-ia-video-2.mp4" poster="https://hotel-ia.com/videos/hotel-ia-video-2.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="vp"><video src="https://hotel-ia.com/videos/hotel-ia-video-3.mp4" poster="https://hotel-ia.com/videos/hotel-ia-video-3.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    </div>
+    <div class="rv">
+      <div class="hlogo"><img src="https://hotel-ia.com/logo-hotel-ia-mark.png" alt="Hotel-IA logo"><b>Hotel-IA</b></div>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>Hotels across Peru run on our AI software.</h3>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-de>Hotels in ganz Peru arbeiten mit unserer KI-Software.</h3>
+      <p class="sub" style="margin:0 0 22px" data-en>Check-in with AI ID scanning, live room map, cash control, e-invoicing and AI voice assistant — plus the video marketing we produce for it in-house.</p>
+      <p class="sub" style="margin:0 0 22px" data-de>Check-in mit KI-Ausweisscan, Live-Zimmerplan, Kassenkontrolle, E-Rechnung und KI-Sprachassistent — inklusive der Videos, die wir selbst produzieren.</p>
+      <a class="btn g" href="https://hotel-ia.com" target="_blank" rel="noopener">hotel-ia.com ↗</a>
+    </div>
+  </div>
+
+  <div class="ecos">
+    <div class="rv">
+      <div class="hlogo"><img src="https://elcausa.pe/icono-192.png" alt="El Causa logo"><b>El Causa</b></div>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-en>A whole consumer platform, built by our team.</h3>
+      <h3 style="font-size:28px;letter-spacing:-.02em;margin-bottom:10px" data-de>Eine komplette Consumer-Plattform, gebaut von unserem Team.</h3>
+      <p class="sub" style="margin:0 0 22px" data-en>12+ games and mini-apps, an AI video & image studio, AI-voiced radio, in-app chat, rewards and a brand-origin tracker — all in one app. Meet El Causita, our mascot.</p>
+      <p class="sub" style="margin:0 0 22px" data-de>12+ Spiele und Mini-Apps, ein KI-Video- & Bildstudio, KI-Radio, In-App-Chat, Prämien und ein Marken-Herkunfts-Tracker — alles in einer App. Das ist El Causita, unser Maskottchen.</p>
+      <a class="btn g" href="https://elcausa.pe" target="_blank" rel="noopener">elcausa.pe ↗</a>
+    </div>
+    <div class="collage rv">
+      <div class="bubble">¡Hallo! 👋</div>
+      <img class="mascot" src="https://elcausa.pe/icono-512.png" alt="El Causita mascot">
+      <img class="gc g1" loading="lazy" src="https://elcausa.pe/imperios/portada.jpg" alt="Strategy game">
+      <img class="gc g2" loading="lazy" src="https://elcausa.pe/bolsa/portada.jpg" alt="Stock market game">
+      <img class="gc g3" loading="lazy" src="https://elcausa.pe/patriota/portada.jpg" alt="Brand origin tracker">
+      <img class="gc g4" loading="lazy" src="https://elcausa.pe/pirka/portada.jpg" alt="Puzzle game">
+      <img class="gc g5" loading="lazy" src="https://elcausa.pe/cubo/portada.jpg" alt="3D cube game">
+    </div>
+  </div>
+
+  <div class="scale">
+    <div class="sv rv"><b class="grad">4</b><span data-en>platforms in production</span><span data-de>Plattformen live</span></div>
+    <div class="sv rv"><b class="grad">12+</b><span data-en>apps & games shipped</span><span data-de>Apps & Spiele</span></div>
+    <div class="sv rv"><b class="grad">8+</b><span data-en>AI models integrated</span><span data-de>KI-Modelle integriert</span></div>
+    <div class="sv rv"><b class="grad">2</b><span data-en>countries: Peru & USA</span><span data-de>Länder: Peru & USA</span></div>
+    <div class="sv rv"><b class="grad">2016</b><span data-en>building companies since</span><span data-de>Unternehmen seit</span></div>
   </div>
 </div></section>
 
@@ -319,7 +394,7 @@ body.de [data-en]{display:none!important}
 
 <footer><div class="wrap">
   <div><div class="logo" style="font-size:16px;margin-bottom:8px"><i style="width:22px;height:22px"></i>Mi Software 360</div>© 2026 Mi Software 360 · Lima, Peru · misoftware360.com</div>
-  <div class="cr"><span data-en>Photos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Peter Stumpf, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-de>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Peter Stumpf, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span></div>
+  <div class="cr"><span data-en>Photos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-de>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span></div>
 </div></footer>
 
 <script>
