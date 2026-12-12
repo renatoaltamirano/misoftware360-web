@@ -7,7 +7,9 @@
 <meta name="description" content="Mi Software 360 is an AI software studio in Lima, Peru. We build AI brand activations, custom software and AI-driven CRMs for companies in Europe and Latin America.">
 <meta property="og:title" content="Mi Software 360 — AI apps & brand activations">
 <meta property="og:description" content="AI-powered campaigns, custom software and AI sales automation. Built in weeks, at a fraction of agency cost.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta property="og:image" content="https://misoftware360.com/img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -25,8 +27,9 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
 header.solid{background:rgba(6,8,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .logo{font-weight:900;font-size:21px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:inline-block;position:relative}
-.logo i:after{content:"";position:absolute;inset:8px;border-radius:50%;border:2.5px solid #06080f}
+.logo img{width:40px;height:40px;border-radius:11px;flex:none}
+.logo span{white-space:nowrap}
+.logo em{font-style:normal;background:#2b6fe8;color:#fff;padding:0 7px;border-radius:7px;margin-left:2px}
 nav{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted)}
 nav a:hover{color:#fff}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -165,7 +168,7 @@ footer .cr{font-size:11px;opacity:.7;max-width:640px}
 .collage img.gc:hover{transform:scale(1.05) rotate(0)!important;z-index:5}
 .g1{top:0;left:0;transform:rotate(-6deg)}.g2{top:10px;right:0;transform:rotate(5deg)}.g3{top:150px;left:20%;transform:rotate(-2deg);z-index:2}
 .g4{bottom:10px;left:0;transform:rotate(4deg)}.g5{bottom:0;right:2%;transform:rotate(-5deg)}
-.mascot{position:absolute;width:150px;right:-10px;top:-70px;z-index:6;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:bob 3.2s ease-in-out infinite}
+.mascot{position:absolute;width:170px;border-radius:28px;right:-10px;top:-70px;z-index:6;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
 .bubble{position:absolute;right:120px;top:-60px;z-index:7;background:#fff;color:#06080f;font-weight:800;font-size:14px;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:80px}
@@ -178,6 +181,17 @@ footer .cr{font-size:11px;opacity:.7;max-width:640px}
 .rv.in{opacity:1;transform:none}
 body:not(.de) [data-de],body:not(.es) [data-es]{display:none!important}
 body.de [data-en],body.es [data-en]{display:none!important}
+@media(max-width:640px){
+ header .wrap{height:62px}
+ .logo{font-size:17px;gap:8px}
+ .logo img{width:34px;height:34px}
+ nav{gap:10px}
+ .navcta{display:none}
+ .lang button{padding:5px 8px;font-size:11px}
+ .hero{padding-top:90px}
+ h1{font-size:40px}
+ .trust{gap:18px}
+}
 @media(max-width:960px){
  .hero .wrap,.split{grid-template-columns:1fr}
  .phone{margin-top:20px}
@@ -190,7 +204,7 @@ body.de [data-en],body.es [data-en]{display:none!important}
 </head>
 <body>
 <header id="hd"><div class="wrap">
-  <a class="logo" href="#"><i></i>Mi Software 360</a>
+  <a class="logo" href="#"><img src="img/logo-mark.png" alt="Mi Software 360"><span>Mi Software <em>360</em></span></a>
   <nav>
     <a class="lk" href="#services"><span data-en>Services</span><span data-es>Servicios</span><span data-de>Leistungen</span></a>
     <a class="lk" href="#activation"><span data-en>AI Activations</span><span data-es>Activaciones IA</span><span data-de>KI-Aktivierungen</span></a>
@@ -337,7 +351,7 @@ body.de [data-en],body.es [data-en]{display:none!important}
     </div>
     <div class="collage rv">
       <div class="bubble">¡Hallo! 👋</div>
-      <img class="mascot" src="https://elcausa.pe/icono-512.png" alt="El Causita mascot">
+      <img class="mascot" src="img/causita-3d.webp" alt="El Causita mascot">
       <img class="gc g1" loading="lazy" src="https://elcausa.pe/imperios/portada.jpg" alt="Strategy game">
       <img class="gc g2" loading="lazy" src="https://elcausa.pe/bolsa/portada.jpg" alt="Stock market game">
       <img class="gc g3" loading="lazy" src="https://elcausa.pe/patriota/portada.jpg" alt="Brand origin tracker">
@@ -393,7 +407,7 @@ body.de [data-en],body.es [data-en]{display:none!important}
 </div></section>
 
 <footer><div class="wrap">
-  <div><div class="logo" style="font-size:16px;margin-bottom:8px"><i style="width:22px;height:22px"></i>Mi Software 360</div>© 2026 Mi Software 360 · Lima, Peru · misoftware360.com</div>
+  <div><img src="img/logo-full.webp" alt="Mi Software 360" style="width:150px;border-radius:16px;margin-bottom:12px">© 2026 Mi Software 360 · Lima, Peru · misoftware360.com</div>
   <div class="cr"><span data-en>Photos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-es>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span><span data-de>Fotos: Unsplash (Look Studio, Rifki Kurniawan, Compagnons, Dimitri Karastelev, Hailey Hou, Scott Graham, Annie Spratt, Josh, Florencia Potter, Norbert Tóth, Najib Kalil, MagicPattern).</span></div>
 </div></footer>
 
