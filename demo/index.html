@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Christmas Sweater Creator · Live demo · Mi Software 360</title>
+<meta name="description" content="Live demo of an AI brand activation: shoppers design their own Christmas sweater in seconds. Built by Mi Software 360.">
+<meta property="og:title" content="AI Christmas Sweater Creator — try the live demo">
+<meta property="og:description" content="Design your own Christmas sweater with AI in seconds. A brand activation by Mi Software 360.">
+<meta property="og:image" content="https://misoftware360.com/img/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demo/">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="../fonts/inter.css">
+<style>
+:root{--bg:#06080f;--card:#111628;--line:rgba(255,255,255,.09);--txt:#eef1f8;--muted:#9aa3b8;--grad:linear-gradient(100deg,#7c5cff,#22d3ee 55%,#a3e635)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.22),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(34,211,238,.12),transparent 60%),var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;min-height:100vh}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo img{width:38px;height:38px;border-radius:10px}.logo em{font-style:normal;background:#2b6fe8;color:#fff;padding:0 7px;border-radius:7px}
+.lang button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;margin-left:4px;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
+.lang button.on{background:#fff;color:#06080f;border-color:#fff}
+body:not(.de) [data-de],body:not(.es) [data-es]{display:none!important}body.de [data-en],body.es [data-en]{display:none!important}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#cfd6e6;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 13px;border-radius:30px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#a3e635;box-shadow:0 0 10px #a3e635;animation:p 1.6s infinite}@keyframes p{50%{opacity:.3}}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 12px;font-weight:900}
+h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-bottom:50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+label.t{display:block;font-weight:700;font-size:14px;margin:0 0 8px}label.t small{color:var(--muted);font-weight:500}
+textarea,input[type=text]{width:100%;background:#0a0e1c;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;resize:none}
+textarea:focus,input:focus{outline:2px solid #7c5cff;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#d7ddeb;border-radius:20px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:#7c5cff}.chip.on{background:#7c5cff;border-color:#7c5cff;color:#fff}
+.go{width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:17px;color:#06080f;background:var(--grad);cursor:pointer;margin-top:6px}
+.go:disabled{opacity:.6;cursor:wait}
+.out{aspect-ratio:1;border-radius:18px;background:#0a0e1c;border:1px dashed rgba(255,255,255,.14);display:grid;place-items:center;overflow:hidden;position:relative}
+.out img{width:100%;height:100%;object-fit:cover;display:block;animation:in .6s ease}@keyframes in{from{opacity:0;transform:scale(1.03)}}
+.ph{text-align:center;color:var(--muted);padding:30px}.ph .big{font-size:64px}
+.spin{width:54px;height:54px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#22d3ee;animation:s 1s linear infinite;margin:0 auto 14px}@keyframes s{to{transform:rotate(1turn)}}
+.acts{display:none;gap:10px;margin-top:14px}.acts.on{display:flex}
+.btn{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;color:var(--txt);font-family:inherit}
+.err{display:none;margin-top:12px;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.35);color:#ffc9c9;border-radius:12px;padding:10px 12px;font-size:14px}.err.on{display:block}
+.cta{margin-top:22px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.12));border:1px solid rgba(124,92,255,.4);border-radius:18px;padding:20px}
+.cta h3{margin:0 0 6px;font-size:18px}.cta p{margin:0 0 14px;color:#c9d2e3;font-size:14px}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap}.cta a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:12px;font-size:14px}
+.cta .wa{background:#25d366;color:#fff}.cta .ml{background:#fff;color:#06080f}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:60px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.feat b{display:block;margin-bottom:4px}.feat span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}footer a{margin-right:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+@media(max-width:520px){.logo{font-size:16px}.logo img{width:32px;height:32px}.lang button{padding:5px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="../"><img src="../img/logo-mark.png" alt=""><span>Mi Software <em>360</em></span></a>
+  <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div>
+</div></header>
+
+<main class="w">
+  <span class="tag"><i></i><span data-en>Live demo · real AI</span><span data-es>Demo en vivo · IA real</span><span data-de>Live-Demo · echte KI</span></span>
+  <h1><span data-en>Design your own<br><b>Christmas sweater</b> with AI</span><span data-es>Diseña tu propia<br><b>chompa navideña</b> con IA</span><span data-de>Gestalten Sie Ihren<br><b>Weihnachtspullover</b> mit KI</span></h1>
+  <p class="lead"><span data-en>This is the kind of brand activation we build: shoppers describe an idea, the AI knits it into a sweater in seconds, and your brand is on it. Try it yourself.</span><span data-es>Este es el tipo de activación de marca que construimos: el cliente describe una idea, la IA la teje en una chompa en segundos y tu marca va en ella. Pruébalo tú mismo.</span><span data-de>Genau solche Markenaktivierungen bauen wir: Kund:innen beschreiben eine Idee, die KI strickt sie in Sekunden in einen Pullover – mit Ihrer Marke darauf. Probieren Sie es selbst.</span></p>
+
+  <div class="grid">
+    <div class="card">
+      <label class="t" for="idea"><span data-en>1 · Your idea</span><span data-es>1 · Tu idea</span><span data-de>1 · Ihre Idee</span></label>
+      <textarea id="idea" rows="3" maxlength="160"></textarea>
+      <div class="chips" id="ej"></div>
+
+      <label class="t" for="marca"><span data-en>2 · Brand word on the chest</span><span data-es>2 · Palabra de marca en el pecho</span><span data-de>2 · Markenwort auf der Brust</span> <small>(<span data-en>optional</span><span data-es>opcional</span><span data-de>optional</span>)</small></label>
+      <input type="text" id="marca" maxlength="24" placeholder="e.g. ACME">
+
+      <label class="t" style="margin-top:20px"><span data-en>3 · Style</span><span data-es>3 · Estilo</span><span data-de>3 · Stil</span></label>
+      <div class="chips" id="est">
+        <button class="chip on" data-v="clasico">🎄 <span data-en>Classic Nordic</span><span data-es>Nórdico clásico</span><span data-de>Klassisch nordisch</span></button>
+        <button class="chip" data-v="ugly">🤪 <span data-en>Ugly sweater</span><span data-es>Ugly sweater</span><span data-de>Ugly Sweater</span></button>
+        <button class="chip" data-v="moderno">✨ <span data-en>Modern premium</span><span data-es>Moderno premium</span><span data-de>Modern premium</span></button>
+        <button class="chip" data-v="pixel">👾 <span data-en>Pixel art</span><span data-es>Pixel art</span><span data-de>Pixel-Art</span></button>
+      </div>
+      <button class="go" id="go"><span data-en>✨ Create my sweater</span><span data-es>✨ Crear mi chompa</span><span data-de>✨ Meinen Pullover erstellen</span></button>
+      <div class="err" id="err"></div>
+      <p class="note"><span data-en>Nothing is stored: the image is created and sent only to your browser. Max. 8 designs per day.</span><span data-es>No se guarda nada: la imagen se crea y llega solo a tu navegador. Máx. 8 diseños por día.</span><span data-de>Es wird nichts gespeichert: Das Bild wird erzeugt und nur an Ihren Browser gesendet. Max. 8 Designs pro Tag.</span></p>
+    </div>
+
+    <div>
+      <div class="out" id="out"><div class="ph"><div class="big">🧶</div><span data-en>Your sweater will appear here</span><span data-es>Tu chompa aparecerá aquí</span><span data-de>Ihr Pullover erscheint hier</span></div></div>
+      <div class="acts" id="acts">
+        <a class="btn" id="dl" download="my-ai-sweater.jpg">⬇️ <span data-en>Download</span><span data-es>Descargar</span><span data-de>Herunterladen</span></a>
+        <button class="btn" id="sh">📤 <span data-en>Share</span><span data-es>Compartir</span><span data-de>Teilen</span></button>
+      </div>
+      <div class="cta">
+        <h3><span data-en>Want this for your brand?</span><span data-es>¿Lo quieres para tu marca?</span><span data-de>Das für Ihre Marke?</span></h3>
+        <p><span data-en>Your logo and colors, in-store QR codes, a personalised email with the design, lead capture and a live dashboard — as a pilot in 4–6 weeks.</span><span data-es>Tu logo y colores, códigos QR en tienda, correo personalizado con el diseño, captura de leads y panel en vivo — como piloto en 4–6 semanas.</span><span data-de>Ihr Logo und Ihre Farben, QR-Codes am POS, personalisierte E-Mail mit dem Design, Lead-Erfassung und Live-Dashboard – als Pilot in 4–6 Wochen.</span></p>
+        <div class="row">
+          <a class="wa" id="wa" href="https://wa.me/51986788274" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="ml" href="mailto:hola@elcausa.pe?subject=Mi%20Software%20360%20%E2%80%93%20AI%20activation%20pilot">✉️ E-mail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div><b>⚡ <span data-en>Seconds, not days</span><span data-es>Segundos, no días</span><span data-de>Sekunden statt Tage</span></b><span data-en>Each design is generated in about 5–10 seconds, on any phone, no app to install.</span><span data-es>Cada diseño se genera en unos 5–10 segundos, en cualquier celular, sin instalar nada.</span><span data-de>Jedes Design entsteht in ca. 5–10 Sekunden, auf jedem Smartphone, ohne App.</span></div>
+    <div><b>🛡️ <span data-en>Brand-safe</span><span data-es>Seguro para tu marca</span><span data-de>Markensicher</span></b><span data-en>Content filters, no faces, no third-party logos, daily limits and GDPR-friendly by design.</span><span data-es>Filtros de contenido, sin caras, sin logos de terceros, topes diarios y pensado para el RGPD.</span><span data-de>Inhaltsfilter, keine Gesichter, keine Fremdlogos, Tageslimits und DSGVO-freundlich konzipiert.</span></div>
+    <div><b>📈 <span data-en>Measurable</span><span data-es>Medible</span><span data-de>Messbar</span></b><span data-en>Every design, share and lead is counted, so you see the campaign's real impact.</span><span data-es>Cada diseño, compartido y lead se cuenta, para ver el impacto real de la campaña.</span><span data-de>Jedes Design, jede Weitergabe und jeder Lead wird gezählt – Sie sehen die echte Wirkung.</span></div>
+  </div>
+</main>
+
+<footer><div class="w">
+  © 2026 Mi Software 360 · <a href="../">misoftware360.com</a> <a href="../impressum.html">Impressum</a><a href="../datenschutz.html"><span data-en>Privacy</span><span data-es>Privacidad</span><span data-de>Datenschutz</span></a>
+</div></footer>
+
+<script>
+const API='https://kwanlkpdwlboilkoqdal.supabase.co/functions/v1/demo-chompa';
+const EJ={en:['Llamas and snowflakes','Reindeer playing football','Gingerbread robots','Penguins drinking hot cocoa','Alpine village with northern lights'],
+ es:['Llamas y copos de nieve','Renos jugando fútbol','Robots de jengibre','Pingüinos con chocolate caliente','Pueblo andino con estrellas'],
+ de:['Lamas und Schneeflocken','Rentiere beim Fußball','Lebkuchen-Roboter','Pinguine mit heißem Kakao','Alpendorf mit Nordlichtern']};
+const TXT={en:{ph:'e.g. Llamas and snowflakes with Andean mountains',w:['Warming up the knitting machine…','Choosing the wool…','Knitting your design…','Adding the final details…'],wa:'Hello Mi Software 360! I tried your AI sweater demo and I would like to talk about a pilot for my brand.',sh:'I designed my own Christmas sweater with AI in seconds 🎄'},
+ es:{ph:'ej. Llamas y copos de nieve con montañas andinas',w:['Calentando la máquina de tejer…','Eligiendo la lana…','Tejiendo tu diseño…','Dando los últimos detalles…'],wa:'¡Hola Mi Software 360! Probé su demo de chompas con IA y quiero conversar sobre un piloto para mi marca.',sh:'Diseñé mi propia chompa navideña con IA en segundos 🎄'},
+ de:{ph:'z. B. Lamas und Schneeflocken mit Anden-Bergen',w:['Strickmaschine wird angewärmt…','Wolle wird ausgewählt…','Ihr Design wird gestrickt…','Letzte Details…'],wa:'Hallo Mi Software 360! Ich habe Ihre KI-Pullover-Demo ausprobiert und möchte über ein Pilotprojekt für meine Marke sprechen.',sh:'Ich habe meinen eigenen Weihnachtspullover in Sekunden mit KI gestaltet 🎄'}};
+let L='en',estilo='clasico',blob=null;
+const $=id=>document.getElementById(id);
+function setLang(l){L=l;['de','es'].forEach(k=>document.body.classList.toggle(k,l===k));document.documentElement.lang=l;
+ ['en','de','es'].forEach(k=>$('b-'+k).classList.toggle('on',l===k));try{localStorage.setItem('lang',l)}catch(e){}
+ $('idea').placeholder=TXT[l].ph;$('ej').innerHTML='';EJ[l].forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{$('idea').value=t;$('idea').focus()};$('ej').appendChild(b)});
+ $('wa').href='https://wa.me/51986788274?text='+encodeURIComponent(TXT[l].wa);}
+(()=>{let l=null;try{l=localStorage.getItem('lang')}catch(e){}const n=(navigator.language||'').toLowerCase();if(!l)l=n.startsWith('de')?'de':n.startsWith('es')?'es':'en';setLang(l)})();
+document.querySelectorAll('#est .chip').forEach(b=>b.onclick=()=>{estilo=b.dataset.v;document.querySelectorAll('#est .chip').forEach(x=>x.classList.toggle('on',x===b))});
+function error(m){$('err').textContent=m;$('err').classList.add('on')}
+$('go').onclick=async()=>{
+ const idea=$('idea').value.trim();$('err').classList.remove('on');
+ if(idea.length<3){error({en:'Describe your sweater idea first.',es:'Primero describe tu idea de chompa.',de:'Beschreiben Sie zuerst Ihre Pullover-Idee.'}[L]);$('idea').focus();return}
+ $('go').disabled=true;$('acts').classList.remove('on');
+ let i=0;const W=TXT[L].w;$('out').innerHTML='<div class="ph"><div class="spin"></div><span id="wt">'+W[0]+'</span></div>';
+ const t=setInterval(()=>{i=Math.min(i+1,W.length-1);const e=$('wt');if(e)e.textContent=W[i]},2200);
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idea,marca:$('marca').value.trim(),estilo,lang:L})});
+  const j=await r.json().catch(()=>({}));
+  if(!j.imagen)throw new Error(j.error||'Error');
+  const bin=atob(j.imagen),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+  blob=new Blob([u],{type:j.mime||'image/jpeg'});const url=URL.createObjectURL(blob);
+  $('out').innerHTML='';const im=new Image();im.alt=idea;im.src=url;$('out').appendChild(im);
+  $('dl').href=url;$('dl').download='ai-sweater-misoftware360.'+(/png/.test(j.mime)?'png':'jpg');$('acts').classList.add('on');
+  $('sh').style.display=navigator.share?'':'none';
+ }catch(e){$('out').innerHTML='<div class="ph"><div class="big">🧶</div></div>';error(e.message==='Failed to fetch'?{en:'Connection problem. Please try again.',es:'Problema de conexión. Intenta de nuevo.',de:'Verbindungsproblem. Bitte erneut versuchen.'}[L]:e.message)}
+ finally{clearInterval(t);$('go').disabled=false}
+};
+$('sh').onclick=async()=>{try{const f=new File([blob],$('dl').download,{type:blob.type});const d={title:'Mi Software 360',text:TXT[L].sh+' https://misoftware360.com/demo/',url:'https://misoftware360.com/demo/'};
+ if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];await navigator.share(d)}catch(e){}};
+</script>
+</body>
+</html>
