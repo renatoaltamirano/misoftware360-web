@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demos · Mi Software 360</title>
+<meta name="description" content="Pruebe nuestros sistemas en vivo desde su celular o computadora, sin crear una cuenta. Software a medida de Mi Software 360.">
+<meta property="og:title" content="Demos de Mi Software 360: pruébelos en vivo">
+<meta property="og:description" content="Sistemas a medida que puede abrir ahora mismo desde su celular o computadora.">
+<meta property="og:image" content="https://misoftware360.com/img/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="../fonts/inter.css">
+<style>
+:root{--bg:#06080f;--card:#111628;--line:rgba(255,255,255,.1);--txt:#eef1f8;--muted:#a9b2c6;--y:#ffd322}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;width:100%}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center;height:72px;gap:14px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;white-space:nowrap}.logo img{width:40px;border-radius:11px}.logo em{font-style:normal;background:#2b6fe8;color:#fff;padding:0 7px;border-radius:7px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{border:0;background:none;color:var(--muted);padding:8px 12px;font:700 13px Inter;cursor:pointer}.lang .on{background:#fff;color:#06080f}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.04em;font-weight:900;padding-top:64px;max-width:15ch;text-wrap:balance}
+.lead{color:var(--muted);font-size:19px;max-width:56ch;margin:18px 0 48px}
+h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 22px}
+.main{display:grid;grid-template-columns:1.35fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;align-items:center}
+.main .im{align-self:stretch;background:#f1f5f3;display:flex;align-items:center;padding:18px}
+.main+.main{margin-top:22px}.main .im.d{background:#06080f;padding:0}.bd{padding:28px}h3{font-size:25px;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}.bd p{color:var(--muted)}
+.addr{font-size:15px;color:var(--txt)!important;margin-top:12px;overflow-wrap:anywhere}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid var(--line)}.btn.p{background:var(--y);color:#14161a;border-color:var(--y)}.btn:hover{filter:brightness(1.12)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.c{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.c .im{aspect-ratio:16/8;overflow:hidden;background:#0b1430}.c .im img{height:100%;object-fit:cover;object-position:left top}.c .im.m{background:#e6b83f}.c .im.m img{object-fit:contain;object-position:center}
+.ask{margin:72px 0;padding:36px;border-radius:24px;background:var(--y);color:#14161a;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ask h2{margin:0 0 4px}.ask .btn{background:#14161a;color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}footer a{text-decoration:underline;margin-left:14px}
+[data-es],[data-de]{display:none}body.es [data-es],body.de [data-de]{display:revert}body.es [data-en],body.de [data-en]{display:none}
+@media(max-width:800px){.main,.g{grid-template-columns:1fr}h1{padding-top:44px}.lead{margin-bottom:34px}.bd{padding:22px}}
+@media(max-width:420px){.logo{font-size:17px;gap:8px}.lang button{padding:8px 9px}.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="../"><img src="../img/logo-mark.png" alt=""><span>Mi Software <em>360</em></span></a>
+<div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div></div></header>
+<main class="w">
+<h1><span data-en>Try our software before you buy</span><span data-es>Pruebe nuestro software antes de comprar</span><span data-de>Testen Sie unsere Software vor dem Kauf</span></h1>
+<p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span></p>
+
+<!-- Para agregar un demo: copiar un <article class="main"> y cambiar imagen, textos y link -->
+<article class="main"><a class="im" href="https://campamentos.misoftware360.com/" tabindex="-1" aria-hidden="true"><img src="campamentos.webp" alt=""></a><div class="bd">
+<h3><span data-en>Camp management</span><span data-es>Gestión de campamentos</span><span data-de>Camp-Verwaltung</span></h3>
+<p><span data-en>Attendance with QR codes, meals, lodging, inventory and billing for several camps in one system.</span><span data-es>Asistencia con QR, raciones, hospedaje, inventario y cobros de varios campamentos en un solo sistema.</span><span data-de>Anwesenheit per QR-Code, Mahlzeiten, Unterkunft, Lager und Abrechnung für mehrere Camps in einem System.</span></p>
+<p class="addr">campamentos.misoftware360.com</p>
+<div class="b"><a class="btn p" href="https://campamentos.misoftware360.com/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20gesti%C3%B3n%20de%20campamentos%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+
+<article class="main"><a class="im d" href="../demo/" tabindex="-1" aria-hidden="true"><img src="creador-ia.webp" alt=""></a><div class="bd">
+<h3><span data-en>AI design creator</span><span data-es>Creador de diseños con IA</span><span data-de>KI-Design-Creator</span></h3>
+<p><span data-en>For brand campaigns: customers describe an idea and AI turns it into a design.</span><span data-es>Para campañas de marca: el cliente describe una idea y la IA la convierte en un diseño.</span><span data-de>Für Markenkampagnen: Kunden beschreiben eine Idee, die KI macht daraus ein Design.</span></p>
+<div class="b"><a class="btn p" href="../demo/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a></div></div></article>
+
+<h2><span data-en>Already in use</span><span data-es>Ya en funcionamiento</span><span data-de>Bereits im Einsatz</span></h2>
+<div class="g" style="margin-top:0"><article class="c"><div class="im"><img src="hotel-ia.webp" alt="" loading="lazy"></div><div class="bd"><h3>Hotel-IA</h3>
+<p><span data-en>Bookings, rooms, cash and guests for hotels.</span><span data-es>Reservas, habitaciones, caja y huéspedes para hoteles.</span><span data-de>Buchungen, Zimmer, Kasse und Gäste für Hotels.</span></p>
+<div class="b"><a class="btn" href="https://hotel-ia.com/"><span data-en>Visit hotel-ia.com</span><span data-es>Visitar hotel-ia.com</span><span data-de>hotel-ia.com besuchen</span></a></div></div></article>
+<article class="c"><div class="im m"><img src="../img/causita-3d.webp" alt="" loading="lazy"></div><div class="bd"><h3>El Causa</h3>
+<p><span data-en>Platform with an AI video and image studio, radio, games and chat.</span><span data-es>Plataforma con estudio de video e imágenes con IA, radio, juegos y chat.</span><span data-de>Plattform mit KI-Studio für Video und Bild, Radio, Spielen und Chat.</span></p>
+<div class="b"><a class="btn" href="https://elcausa.pe/"><span data-en>Visit elcausa.pe</span><span data-es>Visitar elcausa.pe</span><span data-de>elcausa.pe besuchen</span></a></div></div></article></div>
+
+<section class="ask"><div><h2><span data-en>Need something different?</span><span data-es>¿Necesita algo distinto?</span><span data-de>Brauchen Sie etwas anderes?</span></h2><p><span data-en>Tell us how your business works and we will show you a demo.</span><span data-es>Cuéntenos cómo trabaja su negocio y le mostramos un demo.</span><span data-de>Erzählen Sie uns von Ihrem Betrieb und wir zeigen Ihnen eine Demo.</span></p></div>
+<a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20quiero%20un%20demo%20para%20mi%20negocio."><span data-en>Message us on WhatsApp</span><span data-es>Escribir por WhatsApp</span><span data-de>Per WhatsApp schreiben</span></a></section>
+</main>
+<footer><div class="w">© 2026 Mi Software 360 <a href="../impressum.html">Impressum</a><a href="../datenschutz.html"><span data-en>Privacy</span><span data-es>Privacidad</span><span data-de>Datenschutz</span></a></div></footer>
+<script>
+function setLang(l){['de','es'].forEach(k=>document.body.classList.toggle(k,l===k));document.documentElement.lang=l;['en','de','es'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',l===k));try{localStorage.setItem('lang',l)}catch(e){}}
+(()=>{let l=null;try{l=localStorage.getItem('lang')}catch(e){}const n=(navigator.language||'').toLowerCase();if(!l)l=n.startsWith('de')?'de':n.startsWith('es')?'es':'en';if(l!=='en')setLang(l)})();
+</script>
+</body></html>
