@@ -17,3 +17,15 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 - Horario, feriados, anticipación mínima, WhatsApp y correo: al inicio del `<script>` de `agenda/index.html`.
 - Las horas se muestran en la zona horaria del visitante y el mensaje siempre lleva la hora de Lima.
 - Links directos: `/agenda/?tipo=llamada` abre en llamada; `/agenda/?demo=hotel` llega con el tema ya escrito (los demos lo usan al terminar los pasos).
+
+### Conectar la agenda con Google Calendar
+`agenda/google-calendar.gs` muestra solo las horas libres del equipo y guarda la cita al instante, con invitación por correo. Está probado con calendarios simulados; para activarlo:
+
+1. Cada persona comparte su calendario ("ver solo libre u ocupado") con la cuenta que guardará las citas.
+2. Con esa cuenta, en script.google.com: proyecto nuevo, pegar el archivo y agregar el servicio "Google Calendar API".
+3. En la configuración del proyecto, llenar las propiedades `EQUIPO` y `MEET` (no ponerlas en este repositorio, es público).
+4. Ejecutar `preparar` una vez y aceptar los permisos.
+5. Implementar como aplicación web (ejecutar como: yo; acceso: cualquier usuario) y copiar su enlace en `SERVICIO`, en `agenda/index.html`.
+6. Actualizar `datenschutz.html`: desde ese momento los datos de la cita se guardan en Google Calendar.
+
+Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
