@@ -22,9 +22,9 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 `agenda/google-calendar.gs` muestra solo las horas libres del equipo y guarda la cita al instante, con invitación por correo. Está probado con calendarios simulados; para activarlo:
 
 1. Cada persona comparte su calendario ("ver solo libre u ocupado") con la cuenta que guardará las citas.
-2. Con esa cuenta, en script.google.com: proyecto nuevo, pegar el archivo y agregar el servicio "Google Calendar API".
+2. Con esa cuenta, en script.google.com: proyecto nuevo y pegar el archivo.
 3. En la configuración del proyecto, llenar las propiedades `EQUIPO` y `MEET` (no ponerlas en este repositorio, es público).
-4. Ejecutar `preparar` una vez y aceptar los permisos.
+4. Ejecutar `preparar` y aceptar los permisos. Repetirlo cada vez que alguien nuevo comparta su calendario.
 5. Implementar como aplicación web (ejecutar como: yo; acceso: cualquier usuario) y copiar su enlace en `SERVICIO`, en `agenda/index.html`.
 6. Actualizar `datenschutz.html`: desde ese momento los datos de la cita se guardan en Google Calendar.
 
