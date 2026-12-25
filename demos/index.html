@@ -45,7 +45,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div></div></header>
 <main class="w">
 <h1><span data-en>Try our software before you buy</span><span data-es>Pruebe nuestro software antes de comprar</span><span data-de>Testen Sie unsere Software vor dem Kauf</span></h1>
-<p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span> <a class="ag" href="../agenda/"><span data-en>Or book a call and we will show you</span><span data-es>O agende una llamada y se lo mostramos</span><span data-de>Oder buchen Sie einen Termin mit uns</span></a></p>
+<p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span> <a class="ag" href="../agenda/"><span data-en>Or book a call and we will show you</span><span data-es>O agende una llamada y se lo mostramos</span><span data-de>Oder buchen Sie einen Termin mit uns</span></a> <a class="ag" data-es href="../#precios">Precios: desde S/&nbsp;990</a></p>
 
 <!-- Para agregar un demo: copiar un <article class="c"> y cambiar imagen (1100 x 619), textos y link -->
 <div class="g dem">
@@ -151,4 +151,5 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 function setLang(l){['de','es'].forEach(k=>document.body.classList.toggle(k,l===k));document.documentElement.lang=l;['en','de','es'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',l===k));try{localStorage.setItem('lang',l)}catch(e){}}
 (()=>{let l=null;try{l=localStorage.getItem('lang')}catch(e){}const n=(navigator.language||'').toLowerCase();if(!l)l=n.startsWith('de')?'de':n.startsWith('es')?'es':'en';if(l!=='en')setLang(l)})();
 </script>
+<script src="../medir.js" defer></script>
 </body></html>

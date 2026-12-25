@@ -27,3 +27,15 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 - Las citas se guardan en el calendario de reuniones del equipo (propiedad `CALENDARIO`), y también se respeta lo que haya en el calendario principal de la cuenta.
 - Las propiedades `EQUIPO`, `CALENDARIO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.
 - **Desactivar:** dejar `SERVICIO` vacío. Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
+
+## Precios
+Están en la sección `#precios` de `index.html` (solo en la versión en español) y se mencionan en la portada y en `demos/index.html`. `/agenda/?plan=basico`, `estandar` o `avanzado` abre la agenda con el plan ya escrito.
+
+## Visitas (/visitas)
+`medir.js` suma, por día, visitas, demos abiertos y completados, clics a WhatsApp y citas. No usa cookies ni identifica a nadie, y no envía nada desde Europa. `misoftware360.com/visitas` muestra los números con un enlace que lleva la clave.
+
+- Los totales se guardan en el proyecto "Visitas Mi Software 360" de script.google.com (`visitas/contador.gs`), que no pide permisos de la cuenta. Conserva 400 días.
+- Su enlace está en `SERVICIO`, en `medir.js` y en `visitas/index.html`. La clave está en la propiedad `CLAVE` del proyecto, no en este repositorio, que es público. Para cambiarla: borrar esa propiedad y ejecutar `preparar`.
+- Abrir `/visitas` marca ese equipo para que sus propias visitas no se cuenten.
+- Para saber qué anuncio funciona, agregar `?utm_source=facebook` (o `instagram`, `tiktok`, `google`...) al link.
+- **Desactivar:** dejar `SERVICIO` vacío en `medir.js`.

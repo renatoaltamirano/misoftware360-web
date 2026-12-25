@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visitas | Mi Software 360</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../fonts/inter.css">
+<style>
+:root{--ink:#14213a;--mut:#546079;--line:#d5dce8;--bg:#fff;--az:#2b6fe8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 22px 80px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 0 30px}
+h1{font-size:clamp(26px,4vw,34px);letter-spacing:-.03em;line-height:1.15}
+h2{font-size:21px;letter-spacing:-.02em;margin:46px 0 14px}
+button,input{font:inherit;color:inherit}
+.per{display:flex;gap:6px;flex-wrap:wrap}.per button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:600;font-size:16px;cursor:pointer}.per button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}.tot div{padding:18px 0 18px 22px}.tot div:first-child{padding-left:0}.tot div+div{border-left:1px solid var(--line)}
+.tot b{display:block;font-size:40px;line-height:1.1;letter-spacing:-.03em}.tot span{color:var(--mut);font-size:16px}
+.gr{position:relative;margin-top:8px}.gr svg{display:block;width:100%;height:auto;overflow:visible}.gr text{font:500 13px Inter;fill:var(--mut)}
+.tip{position:absolute;background:var(--ink);color:#fff;font-size:15px;line-height:1.35;padding:7px 11px;border-radius:8px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%)}
+table{width:100%;border-collapse:collapse}th{text-align:right;font-weight:500;color:var(--mut);font-size:15px;padding:8px 0}td{text-align:right;border-top:1px solid var(--line);padding:11px 0;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.or{display:grid;grid-template-columns:max-content 1fr max-content;gap:12px 16px;align-items:center;font-variant-numeric:tabular-nums}.or b{text-align:right}.or i{height:14px;border-radius:0 4px 4px 0;background:var(--az);min-width:3px}
+.nota{color:var(--mut);font-size:16px;max-width:68ch}.av{padding:22px 0;font-size:18px}
+label.eq{display:flex;gap:10px;align-items:flex-start;margin:46px 0 12px;font-weight:600}label.eq input{width:20px;height:20px;margin-top:3px;accent-color:var(--az)}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}form input{flex:1 1 260px;border:1px solid #8a94a8;border-radius:9px;padding:12px 14px}form button{border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:700;padding:12px 20px;cursor:pointer}
+@media(max-width:640px){th{font-size:14px}th+th,td+td{padding-left:10px}.tot{grid-template-columns:1fr 1fr}.tot div,.tot div:first-child{padding:16px 0}.tot div:nth-child(even){padding-left:18px}.tot div:nth-child(3){border-left:0}.tot div:nth-child(n+3){border-top:1px solid var(--line)}.tot b{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>Visitas de misoftware360.com</h1><div class="per" role="group" aria-label="Período" hidden></div></header>
+<main id="m" aria-live="polite"><p class="av">Cargando los números…</p></main>
+</div>
+<script>
+const SERVICIO = 'https://script.google.com/macros/s/AKfycbxALkte-mFJA6eCvsPGvf4_c39ojeHVnPTDGyS5QuAkIabJ-XsXMqp9WyjpNjDlzegBgQ/exec';
+const NOMBRES = { restaurante: 'Restaurante', hotel: 'Hotel', bodega: 'Bodega o tienda', grifo: 'Grifo', fabrica: 'Fábrica', 'casa-de-cambio': 'Casa de cambio', taller: 'Taller mecánico', dental: 'Consultorio dental', academia: 'Academia', transporte: 'Transporte', botica: 'Botica', barberia: 'Barbería', gimnasio: 'Gimnasio', condominio: 'Condominio', 'campana-ia': 'Campaña con IA' };
+const ORI = { directo: 'Directo o link enviado', facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', tiktok: 'TikTok', google: 'Google', linkedin: 'LinkedIn', youtube: 'YouTube', elcausa: 'El Causa', otro: 'Otras webs' };
+const PER = [[1, 'Hoy'], [7, '7 días'], [30, '30 días'], [90, '90 días']];
+const $ = s => document.querySelector(s), num = n => n.toLocaleString('es-PE'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ls = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) { } } };
+let D = null, n = 7, dias = [];
+const limpia = s => String(s).trim().split('#').pop().replace(/[^a-z0-9]/gi, '');
+const fecha = (s, o) => new Date(s + 'T12:00:00Z').toLocaleDateString('es-PE', { timeZone: 'UTC', ...o }).replace('.', '');
+
+function pedir(m) { $('.per').hidden = true; $('#m').innerHTML = `<p class="av">${m}</p><form><input id="k" aria-label="Enlace o clave" placeholder="Enlace completo o clave" autocomplete="off"><button>Ver los números</button></form>`; $('form').onsubmit = e => { e.preventDefault(); const k = limpia($('#k').value); if (k) cargar(k) } }
+async function cargar(k) {
+  $('.per').hidden = true; $('#m').innerHTML = '<p class="av">Cargando los números…</p>'; let r;
+  try { r = await (await fetch(SERVICIO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ clave: k }) })).json() } catch (e) { $('#m').innerHTML = '<p class="av">No se pudo consultar. Revise su conexión y vuelva a cargar la página.</p>'; return }
+  if (!r.ok) { ls.s('ms-clave', null); return pedir('Esa clave no es correcta. Abra el enlace completo que le enviaron o péguelo aquí.') }
+  ls.s('ms-clave', k); if (ls.g('ms-no-contar') === null) ls.s('ms-no-contar', '1'); D = r; pintar();
+}
+function pintar() {
+  const b = Date.parse(D.hoy + 'T12:00:00Z'), S = {}; dias = [];
+  for (let i = n - 1; i >= 0; i--) { const k = new Date(b - i * 864e5).toISOString().slice(0, 10), d = D.dias[k] || {}; dias.push([k, Object.keys(d).reduce((a, x) => a + (x.startsWith('o|') ? d[x] : 0), 0)]); for (const x in d) S[x] = (S[x] || 0) + d[x] }
+  const suma = p => Object.keys(S).reduce((a, x) => a + (x.startsWith(p) ? S[x] : 0), 0), visitas = suma('o|');
+  $('.per').hidden = false; $('.per').innerHTML = PER.map(([v, t]) => `<button data-n="${v}" aria-pressed="${v === n}">${t}</button>`).join('');
+  const dem = [...new Set(Object.keys(S).map(x => x.split('|demo:')[1]).filter(Boolean))].map(k => [k, S['v|demo:' + k] || 0, S['f|demo:' + k] || 0, S['w|demo:' + k] || 0]).sort((a, b) => b[1] - a[1]), ori = Object.keys(ORI).map(k => [ORI[k], S['o|' + k] || 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), mo = ori.length ? ori[0][1] : 1;
+  $('#m').innerHTML = `<div class="tot"><div><b>${num(visitas)}</b><span>visitas</span></div><div><b>${num(suma('v|demo:'))}</b><span>demos abiertos</span></div><div><b>${num(suma('w|'))}</b><span>clics a WhatsApp</span></div><div><b>${num(suma('c|'))}</b><span>citas agendadas</span></div></div>
+  ${n > 1 ? `<h2>Visitas por día</h2><div class="gr">${barras()}</div>` : ''}
+  <h2>Demos</h2>${dem.length ? `<table><thead><tr><th>Demo</th><th>Abiertos</th><th>Completados</th><th>WhatsApp</th></tr></thead><tbody>${dem.map(d => `<tr><td><a href="../${d[0] === 'campana-ia' ? 'demo' : 'demos/' + esc(d[0])}/">${esc(NOMBRES[d[0]] || d[0])}</a></td><td>${num(d[1])}</td><td>${num(d[2])}</td><td>${num(d[3])}</td></tr>`).join('')}</tbody></table>` : '<p class="nota">Todavía nadie abrió un demo en este período.</p>'}
+  <h2>De dónde llegan</h2>${ori.length ? `<div class="or">${ori.map(o => `<span>${o[0]}</span><i style="width:${o[1] / mo * 100}%"></i><b>${num(o[1])}</b>`).join('')}</div>` : '<p class="nota">Todavía no hay visitas en este período.</p>'}
+  <label class="eq"><input type="checkbox" id="eq" ${ls.g('ms-no-contar') === '1' ? 'checked' : ''}><span>No contar las visitas que hago desde este equipo</span></label>
+  <p class="nota">Solo se suman totales por día, sin guardar quién entró. Las visitas desde Europa no se cuentan, por las reglas de privacidad de esos países.</p>`;
+}
+function barras() {
+  const A = innerWidth < 640 ? 380 : 916, H = 220, x0 = 34, pie = 26, max = Math.max(4, ...dias.map(d => d[1])), pasoY = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 1e4].find(p => max / p <= 4) || Math.ceil(max / 4), tope = Math.ceil(max / pasoY) * pasoY, y = v => 10 + (H - pie - 10) * (1 - v / tope), a = (A - x0) / dias.length, w = Math.min(56, Math.max(2, a - 2)), cada = Math.ceil(dias.length / (A < 500 ? 4 : 8));
+  let s = `<svg viewBox="0 0 ${A} ${H}" role="img" aria-label="Visitas por día en los últimos ${n} días">`;
+  for (let v = 0; v <= tope; v += pasoY) s += `<line x1="${x0}" x2="${A}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#e6ebf3' : '#8a94a8'}"/><text x="${x0 - 8}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`;
+  dias.forEach(([k, v], i) => { const cx = x0 + a * (i + .5), h = y(0) - y(v), r = Math.min(4, w / 2, h); if (v) s += `<path d="M${cx - w / 2} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z" fill="#2b6fe8"/>`; if ((dias.length - 1 - i) % cada === 0) s += `<text x="${Math.min(cx, A - 18)}" y="${H - 6}" text-anchor="middle">${fecha(k, dias.length > 7 ? { day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' })}</text>`; s += `<rect data-i="${i}" data-x="${cx / A}" data-y="${y(v) / H}" x="${x0 + a * i}" y="0" width="${a}" height="${H - pie}" fill="transparent"/>` });
+  return s + '</svg><div class="tip" hidden></div>';
+}
+addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { n = +b.dataset.n; pintar(); $(`[data-n="${n}"]`).focus() } });
+addEventListener('change', e => { if (e.target.id === 'eq') ls.s('ms-no-contar', e.target.checked ? '1' : '0') });
+const globo = e => { const t = $('.tip'); if (!t) return; const r = e.target.closest && e.target.closest('rect[data-i]'); if (!r) { t.hidden = true; return } const [k, v] = dias[r.dataset.i]; t.innerHTML = `<b>${num(v)}</b> ${v === 1 ? 'visita' : 'visitas'}<br>${fecha(k, { weekday: 'long', day: 'numeric', month: 'long' })}`; t.hidden = false; t.style.left = Math.min(88, Math.max(12, r.dataset.x * 100)) + '%'; t.style.top = `calc(${r.dataset.y * 100}% - 8px)` };
+addEventListener('pointermove', globo); addEventListener('pointerdown', globo);
+addEventListener('hashchange', () => { const k = limpia(location.hash); if (k) cargar(k) });
+const k0 = limpia(location.hash) || ls.g('ms-clave'); if (k0) cargar(k0); else pedir('Para ver los números, abra el enlace completo que le enviaron o péguelo aquí.');
+</script>
+</body>
+</html>

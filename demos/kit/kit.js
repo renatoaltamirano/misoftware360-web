@@ -57,7 +57,7 @@ const K = (() => {
   }
   /* guardar y refrescar */
   const ok = () => { guardar(); pintar(); if (vm) refrescar() };
-  const paso = id => { if (!S._p[id]) { S._p[id] = 1; guardar(); $('.strip').innerHTML = franja() } };
+  const paso = id => { if (!S._p[id]) { S._p[id] = 1; guardar(); if (window.medir && C.pasos.every(x => S._p[x.id])) medir('f'); $('.strip').innerHTML = franja() } };
 
   function modal(f, o = {}) { vm = { f, o }; const d = $('#dlg'); d.className = o.wide ? 'wide' : ''; refrescar(); if (!d.open) d.showModal(); d.scrollTop = 0 }
   function refrescar() {

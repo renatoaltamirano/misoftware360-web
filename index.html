@@ -219,6 +219,16 @@ body.es .btn.p{background:#ffd322;color:#14161a;box-shadow:none}body.es .navcta{
 body.es .svc .sc:first-child{order:3}
 @media(max-width:960px){body.es .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}body.es .hero .wrap>div:first-child{display:contents}body.es .pill{justify-self:start}.neg{margin-top:42px;order:1}body.es .trust{order:2}}
 @media(max-width:640px){body.es .hero{padding-top:96px}.rub{flex-wrap:nowrap;display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;overflow-x:auto;margin:0 -24px 16px;padding:0 24px 4px;scrollbar-width:none}.rub::-webkit-scrollbar{display:none}.cam li{grid-template-columns:1fr;padding:18px 0}.cam s{font-size:16px}.cam b{font-size:20px}}
+/* precios en la portada en español */
+#precios{padding-bottom:40px;scroll-margin-top:60px}#precios .sub{margin-bottom:44px}
+.tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid rgba(255,255,255,.16)}
+.pl{display:flex;flex-direction:column;padding:32px 34px 34px}.pl:first-child{padding-left:0}.pl:last-child{padding-right:0}.pl+.pl{border-left:1px solid rgba(255,255,255,.16)}
+.pl h3{font-size:21px;letter-spacing:-.02em}.pl .n{font-size:clamp(34px,3.9vw,50px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:10px 0 14px;white-space:nowrap}.pl .n small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted);margin-right:8px}
+.pl p:not(.n){color:var(--muted);font-size:16px;margin-bottom:22px;flex:1}
+.pl a,.man a,.trust u{font-weight:700;color:#ffd322;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.pl a:hover,.man a:hover{text-decoration-thickness:2px}
+.man{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;padding:26px 0 0;font-size:17px;color:var(--muted)}.man b{color:var(--txt)}.man .btn{color:#14161a;text-decoration:none}
+#precios :focus-visible,.trust a:focus-visible{outline:3px solid #ffd322;outline-offset:3px}
+@media(max-width:960px){.tar{grid-template-columns:1fr}.pl,.pl:first-child,.pl:last-child{padding:24px 0}.pl+.pl{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.pl p:not(.n){margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -226,6 +236,7 @@ body.es .svc .sc:first-child{order:3}
   <a class="logo" href="#"><img src="img/logo-mark.png" alt="Mi Software 360"><span>Mi Software <em>360</em></span></a>
   <nav>
     <a class="lk" href="#services"><span data-en>Services</span><span data-es>Servicios</span><span data-de>Leistungen</span></a>
+    <a class="lk" data-es href="#precios">Precios</a>
     <a class="lk eu" href="#activation"><span data-en>AI Activations</span><span data-es>Activaciones IA</span><span data-de>KI-Aktivierungen</span></a>
     <a class="lk" href="#work"><span data-en>Products</span><span data-es>Productos</span><span data-de>Produkte</span></a>
     <a class="lk" href="demos/"><span data-en>Demos</span><span data-es>Demos</span><span data-de>Demos</span></a>
@@ -252,6 +263,7 @@ body.es .svc .sc:first-child{order:3}
       </div>
       <div class="trust">
         <div data-es><b class="cnt" data-to="16">0</b><span>rubros con demo para probar</span></div>
+        <div data-es><a href="#precios"><b>S/&nbsp;990</b><span>en adelante. <u>Ver precios</u></span></a></div>
         <div class="eu"><b class="cnt" data-to="4">0</b><span data-en>products in production</span><span data-de>Produkte live</span></div>
         <div><b><span class="cnt" data-to="6">0</span> <i style="font-style:normal" data-en>wk</i><i style="font-style:normal" data-es>sem</i><i style="font-style:normal" data-de>Wo.</i></b><span data-en>max. to launch</span><span data-es>como máximo para lanzarlo</span><span data-de>max. bis zum Launch</span></div>
         <div><b><span class="cnt" data-to="100">0</span>%</b><span data-en>code ownership for you</span><span data-es>del código es suyo</span><span data-de>Code-Eigentum für Sie</span></div>
@@ -337,6 +349,17 @@ body.es .svc .sc:first-child{order:3}
       <div class="st"><div><h4 data-en>Vote, win & share</h4><h4 data-es>Vota, gana y comparte</h4><h4 data-de>Abstimmen, gewinnen & teilen</h4><p data-en>Gallery, voting and prize draw — plus a live dashboard for the brand.</p><p data-es>Galería, votación y sorteo — más un dashboard en vivo para la marca.</p><p data-de>Galerie, Voting und Verlosung — plus Live-Dashboard für die Marke.</p></div></div>
     </div>
   </div>
+</div></section>
+
+<section id="precios" data-es><div class="wrap">
+  <h2 class="rv">Cuánto cuesta su sistema</h2>
+  <p class="sub rv">Paga la mitad para empezar y la otra mitad cuando lo recibe funcionando.</p>
+  <div class="tar rv">
+    <div class="pl"><h3>Básico</h3><p class="n"><small>desde</small>S/&nbsp;990</p><p>Una página web o un sistema sencillo para ordenar lo principal de su negocio.</p><a href="agenda/?plan=basico">Conversar sobre el Básico</a></div>
+    <div class="pl"><h3>Estándar</h3><p class="n">S/&nbsp;1,990</p><p>Cada trabajador entra con su propio usuario, y usted ve los reportes y un panel con todo el negocio.</p><a href="agenda/?plan=estandar">Conversar sobre el Estándar</a></div>
+    <div class="pl"><h3>Avanzado</h3><p class="n"><small>desde</small>S/&nbsp;3,500</p><p>Con pagos en línea, su propia app y conexión con otros sistemas que ya usa.</p><a href="agenda/?plan=avanzado">Conversar sobre el Avanzado</a></div>
+  </div>
+  <div class="man rv"><p><b>Mantenimiento: S/&nbsp;99 al mes.</b> Su sistema en nuestro servidor, con soporte y mejoras.</p><a class="btn p" href="agenda/">Saber cuál me conviene</a></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -435,7 +458,7 @@ body.es .svc .sc:first-child{order:3}
 <section id="contact" style="padding-bottom:0"><div class="wrap">
   <div class="cta rv">
     <h2 data-en>See a working demo in 15 minutes.</h2><h2 data-es>Vea su sistema funcionando en una llamada</h2><h2 data-de>Funktionierende Demo in 15 Minuten.</h2>
-    <p data-en>Tell us about your next campaign or system. We show you a live prototype and a fixed quote.</p><p data-es>Cuéntenos cómo trabaja su negocio. Le mostramos un sistema parecido y le damos un precio fijo.</p>
+    <p data-en>Tell us about your next campaign or system. We show you a live prototype and a fixed quote.</p><p data-es>Le atiende David. Cuéntele cómo trabaja su negocio: él le muestra un sistema parecido y le da el precio exacto del suyo.</p>
     <p data-de>Erzählen Sie uns von Ihrer nächsten Kampagne. Wir zeigen Ihnen einen Live-Prototyp und ein Festpreisangebot.</p>
     <div class="btns">
       <a class="btn p" href="agenda/"><span data-en>Book a call</span><span data-es>Agende una llamada</span><span data-de>Termin buchen</span></a>
@@ -495,5 +518,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  document.querySelectorAll('.rub button').forEach(x=>x.setAttribute('aria-pressed',x===b));p.href=b.dataset.u||'demos/'+b.dataset.r+'/';im.src='demos/'+b.dataset.r+'.webp';im.alt='Pantalla del demo de '+b.dataset.n;t.textContent='Probar el demo de '+b.dataset.n})})();
 document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to;let v=0;const st=setInterval(()=>{v+=Math.ceil(to/30);if(v>=to){v=to;clearInterval(st)}el.textContent=v},40)});
 </script>
+<script src="medir.js" defer></script>
 </body>
 </html>

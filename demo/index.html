@@ -156,5 +156,6 @@ $('go').onclick=async()=>{
 $('sh').onclick=async()=>{try{const f=new File([blob],$('dl').download,{type:blob.type});const d={title:'Mi Software 360',text:TXT[L].sh+' https://misoftware360.com/demo/',url:'https://misoftware360.com/demo/'};
  if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];await navigator.share(d)}catch(e){}};
 </script>
+<script src="../medir.js" defer></script>
 </body>
 </html>

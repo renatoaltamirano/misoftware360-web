@@ -61,7 +61,7 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:26px 0 40px;color:var(-
 <main class="w">
 <div class="info"><div class="top">
 <h1><span data-en>Book a call and see your system working</span><span data-es>Agende una llamada y vea su sistema funcionando</span><span data-de>Termin buchen und Ihr System in Aktion sehen</span></h1>
-<p class="lead"><span data-en>Free and with no obligation. Pick the day and time that suit you.</span><span data-es>Es gratis y sin compromiso. Elija el día y la hora que le acomoden.</span><span data-de>Kostenlos und unverbindlich. Wählen Sie Tag und Uhrzeit, die Ihnen passen.</span></p></div>
+<p class="lead"><span data-en>Free and with no obligation. Pick the day and time that suit you.</span><span data-es>Es gratis y sin compromiso. Le atiende David: elija el día y la hora que le acomoden.</span><span data-de>Kostenlos und unverbindlich. Wählen Sie Tag und Uhrzeit, die Ihnen passen.</span></p></div>
 <div class="mas"><ol class="que">
 <li><span><span data-en>You tell us how your business works today.</span><span data-es>Usted nos cuenta cómo trabaja hoy su negocio.</span><span data-de>Sie erzählen uns, wie Ihr Betrieb heute arbeitet.</span></span></li>
 <li><span><span data-en>We show you a similar system, already running.</span><span data-es>Le mostramos un sistema parecido, ya funcionando.</span><span data-de>Wir zeigen Ihnen ein ähnliches System, das bereits läuft.</span></span></li>
@@ -89,8 +89,10 @@ const T = {
 };
 const SISTEMAS = { restaurante: ['restaurante', 'restaurants', 'Restaurants'], hotel: ['hotel', 'hotels', 'Hotels'], bodega: ['bodega o tienda', 'shops', 'Läden'], taller: ['taller mecánico', 'car repair shops', 'Autowerkstätten'], dental: ['consultorio dental', 'dental offices', 'Zahnarztpraxen'], academia: ['academia', 'academies', 'Lernakademien'], grifo: ['grifo', 'petrol stations', 'Tankstellen'], fabrica: ['fábrica', 'small factories', 'kleine Fabriken'], cambio: ['casa de cambio', 'currency exchanges', 'Wechselstuben'], transporte: ['transporte de pasajeros', 'bus companies', 'Busunternehmen'], botica: ['botica o farmacia', 'pharmacies', 'Apotheken'], barberia: ['barbería o salón', 'barber shops', 'Friseursalons'], gimnasio: ['gimnasio', 'gyms', 'Fitnessstudios'], condominio: ['edificio o condominio', 'apartment buildings', 'Wohnanlagen'] };
 
+const PLANES = { basico: ['Plan Básico', 'Basic plan', 'Basic-Paket'], estandar: ['Plan Estándar', 'Standard plan', 'Standard-Paket'], avanzado: ['Plan Avanzado', 'Advanced plan', 'Advanced-Paket'] };
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ZONA = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Lima', p = new URLSearchParams(location.search), demo = SISTEMAS[p.get('demo')];
+const ZONA = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Lima', p = new URLSearchParams(location.search), demo = SISTEMAS[p.get('demo')], plan = PLANES[p.get('plan')];
 let L = 'es', st = { tipo: p.get('tipo') === 'llamada' ? 'call' : 'video', dia: null, t: null, n: '', b: '', i: null, err: false, fin: null, c: '', w: '', libres: null, carga: !!SERVICIO, envia: false, quien: '', nop: null };
 /* mientras se consulta el calendario se muestra el horario completo, para que nadie espere; al agendar siempre se vuelve a revisar */
 const cal = () => st.carga || !!st.libres;
@@ -107,7 +109,7 @@ function turnos() {
   }
   return [...d].slice(0, 10);
 }
-const tema = () => st.i ?? (demo ? `${T[L].sis} ${demo[{ es: 0, en: 1, de: 2 }[L]]}` : '');
+const tema = () => st.i ?? (plan ? plan[{ es: 0, en: 1, de: 2 }[L]] : demo ? `${T[L].sis} ${demo[{ es: 0, en: 1, de: 2 }[L]]}` : '');
 function mensaje(correo) {
   const t = T[L], loc = enLima(), a = [t.hola(t.mt[st.tipo]), '', `${t.md}: ${larga(st.t, 'America/Lima')}`, `${t.mh}: ${hora(st.t, 'America/Lima')} (${t.mz})`];
   if (!loc) a.push(`${t.mm}: ${larga(st.t)}, ${hora(st.t)} (${ZONA.split('/').pop().replace(/_/g, ' ')})`);
@@ -141,12 +143,12 @@ async function agendar() {
   const t = T[L], v = st.tipo === 'video'; if (!st.n.trim()) return falla(t.falta, 'n'); if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.c.trim())) return falla(t.fCor, 'c'); if (!v && st.w.replace(/\D/g, '').length < 6) return falla(t.fNum, 'w');
   const web = document.getElementById('tr').value; st.err = false; st.envia = true; pintar(); let r;
   try { r = await (await fetch(SERVICIO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: st.tipo, t: st.t, nombre: st.n, negocio: st.b, ver: tema(), correo: v ? st.c.trim() : '', tel: v ? '' : st.w, web }) })).json() } catch (e) { r = { error: 'servidor' } }
-  st.envia = false; if (r.ok) { st.fin = 'cal'; st.quien = r.quien || 'Mi Software 360'; pintar(); document.getElementById('tj').scrollIntoView({ block: 'start' }); document.getElementById('fin').focus({ preventScroll: true }); return }
+  st.envia = false; if (r.ok) { if (window.medir) medir('c'); st.fin = 'cal'; st.quien = r.quien || 'Mi Software 360'; pintar(); document.getElementById('tj').scrollIntoView({ block: 'start' }); document.getElementById('fin').focus({ preventScroll: true }); return }
   if (r.error === 'ocupado') { if (st.libres) st.libres.delete(st.t); st.nop = st.t; st.t = null; st.err = T[L].ocu; pintar(); return } falla(r.error === 'limite' ? T[L].lim : T[L].mal, 'ma');
 }
 function enviar(por) {
   if (!st.n.trim()) return falla(T[L].falta, 'n');
-  st.err = false; st.fin = por; const u = enlace(); if (por === 'mail') location.href = u; else window.open(u, '_blank', 'noopener');
+  st.err = false; st.fin = por; const u = enlace(); if (por === 'mail') location.href = u; else { if (window.medir) medir('w'); window.open(u, '_blank', 'noopener') }
   pintar(); document.getElementById('tj').scrollIntoView({ block: 'start' }); document.getElementById('fin').focus({ preventScroll: true });
 }
 function calendario() {
@@ -170,5 +172,6 @@ if (SERVICIO) pedirLibres().then(() => {
   pintar();
 });
 </script>
+<script src="../medir.js" defer></script>
 </body>
 </html>
