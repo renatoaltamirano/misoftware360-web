@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de gimnasio | Mi Software 360</title>
+<meta name="description" content="Ingreso con DNI, membresías que vencen, clases con cupo y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para gimnasios y academias de deporte">
+<meta property="og:description" content="Ingreso con DNI, membresías que vencen, clases con cupo y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/gimnasio/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/gimnasio/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:SofiaSC,system-ui,sans-serif;--bg:#e9eef0;--ink:#0b2227;--mut:#4a6067;--line:#cbd7da;--pri:#00697a;--soft:#d7eef0;--nav:#0b2227;--nav-ink:#fff;--nav-mut:#a5bfc4;--nav-on:#00697a;--bdg:#ff9d4d;--r:8px}
+body{font-size:17px}h1,h2,.brand,.big,.gr{font-family:SofiaXC,SofiaSC,sans-serif;letter-spacing:0;font-weight:900}h1{font-size:46px;line-height:.95;text-transform:none}h2{font-size:27px;font-weight:800}.brand{font-size:29px}.dh h2{font-size:32px}.big{font-size:54px}
+/* puerta */
+.pta{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);border-radius:14px;overflow:hidden;background:#0b2227;color:#fff}
+.tec{padding:22px 24px 24px;display:grid;gap:12px;align-content:start}.dni{font:700 40px/1 SofiaSC;letter-spacing:.12em;background:#06161a;border-radius:8px;padding:15px 16px 13px;min-height:68px}.dni i{font-style:normal;color:#3e6169}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.num button{background:#17393f;border-radius:8px;min-height:62px;font-size:27px;font-weight:700;text-align:center}.num button:hover{background:#235059}.num .t{font-size:18px}.tec :focus-visible{outline-color:#fff}
+.luz{padding:30px 34px;display:grid;align-content:center;gap:6px;min-height:430px;background:#17393f;position:relative;overflow:hidden}.luz.si{background:#0a7d3e}.luz.no{background:#b32419}.luz .gr{font-size:clamp(76px,10vw,136px);line-height:.82}.luz p{font-size:22px;line-height:1.3;max-width:26ch;position:relative}.luz .btn{justify-self:start;margin-top:14px;border:0;color:#0b2227}
+.tor{position:absolute;right:-22px;bottom:-30px;width:270px;opacity:.32}.tor .br{transform-origin:100px 96px;transition:transform .7s}.luz.si .br{transform:rotate(-120deg)}
+.ent{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:56px;width:100%}.ent:first-child{border-top:0}.ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--c,#d7eef0);flex:none}
+/* clase */
+.sala{background:#0b2227;border-radius:14px;padding:22px 20px 26px;color:#fff}.prof{width:220px;max-width:70%;margin:0 auto 22px;background:#17393f;border-radius:0 0 90px 90px;text-align:center;padding:12px 10px 18px;line-height:1.2}.prof b{display:block;font-size:19px}
+.fil{display:flex;justify-content:center;gap:10px;margin-top:10px}.bic{width:78px;min-height:84px;border-radius:12px;background:#1e4a52;display:grid;justify-items:center;align-content:center;gap:1px;font-weight:700;font-size:15px;line-height:1.1;text-align:center;overflow:hidden}.bic svg{width:44px}.bic:hover{background:#2b6570}.bic.oc{background:#ff9d4d;color:#0b2227}.bic.oc small{font-size:13px;font-weight:600;max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sala :focus-visible{outline-color:#fff}
+.cla{display:grid;gap:8px}.cla button{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}.cla button[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}.cla .gr{font-size:27px;line-height:1;white-space:nowrap}
+@media(max-width:900px){.pta{grid-template-columns:minmax(0,1fr)}.luz{order:-1;min-height:186px;padding:18px 18px}.luz .gr{font-size:66px}.luz p{font-size:19px}.tor{width:130px;right:-14px;bottom:-20px}.tec{padding:18px 16px}h1{font-size:40px}}
+@media(max-width:480px){.sala{padding:16px 8px 20px;margin:0 -16px;border-radius:0}.fil{gap:5px;margin-top:6px}.bic{width:auto;flex:1;max-width:66px;min-height:78px}.bic svg{width:36px}.cla button{grid-template-columns:92px 1fr auto}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

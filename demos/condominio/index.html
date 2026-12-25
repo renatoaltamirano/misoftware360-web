@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de edificios y condominios | Mi Software 360</title>
+<meta name="description" content="Cuotas de mantenimiento, áreas comunes, gastos y reportes de los vecinos. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para edificios y condominios">
+<meta property="og:description" content="Cuotas de mantenimiento, áreas comunes, gastos y reportes de los vecinos. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/condominio/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/condominio/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Outfit,system-ui,sans-serif;--bg:#eef0f7;--ink:#1d2247;--mut:#565c80;--line:#d3d7e8;--pri:#39418f;--soft:#e5e8f8;--nav:#1d2247;--nav-ink:#fff;--nav-mut:#b4bbdf;--nav-on:#39418f;--bdg:#ffd56e;--r:14px}
+h1,h2{font-weight:600}.b,b,.btn{font-weight:600}
+/* fachada: cada ventana es un departamento */
+.vista{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.cielo{background:linear-gradient(#232c5c,#665a8c 55%,#dd9577);border-radius:16px;overflow:hidden;padding:64px 26px 0;position:relative}
+.edi{max-width:620px;margin:0 auto;background:#a5472f;padding:18px 18px 0;position:relative;border-top:12px solid #f1ddd2}
+.edi:before{content:"";position:absolute;bottom:calc(100% + 12px);left:12%;width:92px;height:34px;background:#8a3a26;border-top:7px solid #f1ddd2}
+.edi:after{content:"";position:absolute;bottom:calc(100% + 12px);right:16%;width:3px;height:42px;background:#1d2247;box-shadow:-9px 9px 0 -0.5px #1d2247,9px 9px 0 -0.5px #1d2247}
+.piso{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:12px;padding-bottom:13px;margin-bottom:11px;border-bottom:5px solid #8a3a26;align-items:center}
+.piso>span{color:#ffe4d8;font-weight:600;font-size:17px;text-align:center}
+.ven{height:78px;border:5px solid #f1ddd2;border-radius:3px;background:#2b3260;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 5px;text-align:center;line-height:1.12;font-size:13px;position:relative;overflow:hidden;width:100%;background-image:linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(241,221,210,.5) 0 calc(50% + 1.5px),transparent 0);background-size:100% 22px;background-repeat:no-repeat}
+.ven b{font-size:19px}.ven svg{position:absolute;top:0;left:0;width:100%;height:38px}
+.ven.si{background-color:#ffd56e;color:#3a2a00}.ven.mu{background-color:#5b1420;border-color:#ffb3a6}
+.ven:hover,.ven:focus-visible{outline:4px solid #fff;outline-offset:0}
+.pta{display:grid;grid-template-columns:1fr 130px 1fr;align-items:end;margin:0 -18px;background:#8a3a26;height:92px}
+.pta i{display:block;height:76px;background:linear-gradient(90deg,#bfe3f2 48%,#1d2247 48% 52%,#bfe3f2 52%);border:6px solid #f1ddd2;border-bottom:0}
+.pta u{display:block;height:34px;background:radial-gradient(circle at 20% 100%,#2c6e49 30px,transparent 31px),radial-gradient(circle at 55% 110%,#3a8a5c 34px,transparent 35px),radial-gradient(circle at 88% 100%,#2c6e49 26px,transparent 27px)}
+.ley{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:15px}.ley span{display:flex;gap:8px;align-items:center}.ley i{width:22px;height:16px;border-radius:3px}
+/* reservas */
+.sem{display:grid;grid-template-columns:112px repeat(7,minmax(0,1fr));gap:6px}
+.sem .h{font-size:14px;color:var(--mut);align-self:center;line-height:1.2}.sem .d{text-align:center;font-size:14px;color:var(--mut);line-height:1.15;padding-bottom:4px}.sem .d b{display:block;font-size:22px;color:var(--ink)}
+.sem button{min-height:74px;border-radius:10px;border:2px dashed #b9c0de;text-align:center;font-size:14px;color:var(--mut);line-height:1.2;width:100%;padding:4px}.sem button:hover{border-color:var(--pri);color:var(--pri)}
+.sem button.oc{background:var(--pri);border:2px solid var(--pri);color:#fff}.sem button.oc b{display:block;font-size:20px}
+.cta4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cta4 div{background:var(--soft);border-radius:10px;padding:12px}.cta4 b{display:block;font-size:22px}
+@media(max-width:1100px){.vista{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cielo{padding:58px 0 0;margin:0 -16px;border-radius:0}.edi{padding:14px 10px 0;margin:0 10px}.piso{grid-template-columns:18px repeat(4,minmax(0,1fr));gap:7px;padding-bottom:9px;margin-bottom:8px}.ven{height:74px;border-width:4px;font-size:12px}.ven b{font-size:18px}.ven svg{display:none}.pta{margin:0 -10px}
+.sem{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sem .d,.sem .e{display:none}.sem .h{grid-column:1/-1;font-size:16px;font-weight:600;color:var(--ink);margin-top:10px}.sem button:before{content:attr(data-d);display:block;font-size:13px}.cta4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

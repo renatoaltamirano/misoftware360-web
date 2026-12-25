@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de barbería y salón de belleza | Mi Software 360</title>
+<meta name="description" content="Sillones en vivo, citas, tarjeta de cortes, comisiones y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para barberías y salones">
+<meta property="og:description" content="Sillones en vivo, citas, tarjeta de cortes, comisiones y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/barberia/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/barberia/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Hanken,system-ui,sans-serif;--bg:#eceaee;--ink:#1f151c;--mut:#62535e;--line:#d8d0d6;--pri:#7b1e35;--soft:#f5e3e8;--nav:#1f151c;--nav-ink:#fff;--nav-mut:#c9b8c2;--nav-on:#7b1e35;--bdg:#ffc9d4;--r:10px}
+h1,h2,.brand,.nom,.big{font-family:Shoulders,Hanken,sans-serif;letter-spacing:0}h1{font-size:40px;font-weight:800;line-height:1}h2{font-size:25px;font-weight:700}.brand{font-size:25px}.dh h2{font-size:28px}.big{font-size:50px}
+.app .nav:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:repeating-linear-gradient(115deg,#c9293f 0 16px,#fff 16px 32px,#2350a8 32px 48px,#fff 48px 64px)}main{padding-top:34px}
+/* sillones */
+.sil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.si{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.esp{background:linear-gradient(#dcd4db calc(100% - 14px),#b9adb6 0);position:relative;display:grid;justify-items:center;padding-top:14px}.esp svg{width:100%;max-width:300px;height:auto;display:block}
+.nom{position:absolute;left:14px;top:8px;font-size:27px;font-weight:800;line-height:1}
+.si .pie{padding:14px 16px 16px;display:grid;gap:10px;flex:1;align-content:space-between}
+.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tur{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}.tur .nu{font-family:Shoulders;font-weight:800;font-size:38px;line-height:1;color:var(--pri);min-width:26px;text-align:center}.tur .btn{grid-column:1/-1;margin-top:8px}
+/* citas */
+.hora{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px}.hora>b{font-family:Shoulders;font-size:25px;font-weight:700;padding-top:14px;line-height:1.1}.hora .ci{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-left:7px solid var(--c);background:#fff;border-radius:8px;padding:12px 16px;margin:5px 0}.hora .g{flex:1;min-width:170px}
+/* tarjeta de cortes */
+.tar{background:#7b1e35;color:#fff;border-radius:16px;padding:20px 22px 22px;background-image:radial-gradient(circle at 100% 0,#96304a 0 120px,transparent 121px)}
+.tar .se{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}.tar .se i{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;font:700 17px Hanken;color:rgba(255,255,255,.8)}.tar .se i.on{background:#fff;border:0;color:#7b1e35}.tar .se i svg{width:54%;height:54%}.tar .se i:last-child{font-size:14px}
+.cli{display:flex;align-items:center;gap:14px;width:100%;padding:11px 0;min-height:60px}.cli .pun{display:flex;gap:3px;flex-wrap:wrap;width:74px}.cli .pun u{width:11px;height:11px;border-radius:50%;background:#d8d0d6}.cli .pun u.on{background:var(--pri)}.cli[aria-current] b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:900px){.app.top .nav{position:relative}main{padding-top:28px}.sil{grid-template-columns:1fr}.si{flex-direction:row}.esp{flex:0 0 42%;padding-top:34px;align-content:end}.si .pie{flex:1;min-width:0}h1{font-size:36px}}
+@media(max-width:480px){.hora{grid-template-columns:1fr}.hora>b{padding-top:10px;font-size:22px}.esp{flex-basis:38%}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

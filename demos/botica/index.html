@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de botica o farmacia | Mi Software 360</title>
+<meta name="description" content="Venta por tableta, blíster o caja, vencimientos, genéricos y recetas. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para boticas y farmacias">
+<meta property="og:description" content="Venta por tableta, blíster o caja, vencimientos, genéricos y recetas. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/botica/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/botica/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Familjen,system-ui,sans-serif;--bg:#e6f3ee;--ink:#10302a;--mut:#48645d;--line:#c3dcd3;--pri:#00795a;--soft:#d9f0e6;--nav:#fff;--nav-ink:#10302a;--nav-mut:#48645d;--nav-on:#d9f0e6;--bdg:#ffb3a8;--r:12px}
+body{font-size:16.5px}.nav{border-bottom:5px solid var(--pri)}h1,h2,.b,b,.btn{font-weight:700}
+.vta{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:20px;align-items:start}
+/* estante */
+.est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.pr{display:grid;align-content:end;text-align:left;width:100%;border-bottom:9px solid #b98a5a;margin-bottom:18px;padding:0 4px;line-height:1.2}
+.pr .cj{display:block;border-radius:5px 5px 0 0;background:#fff;border:1px solid var(--line);border-bottom:0;border-top:11px solid var(--c);padding:11px 12px 12px;min-height:128px;position:relative;box-shadow:inset -10px 0 0 rgba(16,48,42,.05)}
+.pr:hover .cj{filter:brightness(.975)}.pr:hover b{text-decoration:underline;text-underline-offset:3px}
+.pr b{display:block;font-size:17px;line-height:1.15}.pr small{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}.pr .pz{position:absolute;left:12px;bottom:9px;font-weight:700}.pr .tag{position:absolute;right:16px;bottom:8px;font-size:13px;padding:2px 7px}
+/* blíster */
+.blis{background:linear-gradient(135deg,#dfe5e9,#f8fafb 40%,#cdd5da);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px;border:1px solid #b9c3c9}
+.pas{aspect-ratio:1.35;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0 13%,transparent 32%),var(--c);border:4px solid rgba(255,255,255,.75);box-shadow:0 2px 5px rgba(16,48,42,.35);width:100%;min-height:44px;color:#fff;font-weight:700}
+.pas.cap{border-radius:99px;background:linear-gradient(90deg,var(--c) 50%,#fff 50%)}
+.pas[aria-pressed=true]{background:#aeb8be;box-shadow:inset 0 3px 7px rgba(16,48,42,.5);border-color:#98a3aa;display:grid;place-items:center}.pas[aria-pressed=true]:after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:#6f7c84}
+.can li{align-items:flex-start}
+.irv{display:none}
+/* vencimientos */
+.mes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.mes section{background:#fff;border:1px solid var(--line);border-top:9px solid var(--c);border-radius:12px;padding:16px}
+.lot{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}.lot:last-child{padding-bottom:0}
+@media(max-width:1180px){.est{grid-template-columns:repeat(2,minmax(0,1fr))}.mes{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.vta{grid-template-columns:minmax(0,1fr)}.est{grid-template-columns:repeat(3,minmax(0,1fr))}.app .links{border-top:1px solid var(--line)!important}main{padding-bottom:180px}.irv{display:flex;justify-content:space-between;align-items:center;position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:25;background:var(--ink);color:#fff;font-weight:700;min-height:52px;border-radius:12px;padding:0 18px}.irv span{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:640px){.est{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.mes{grid-template-columns:1fr}.pr .cj{min-height:142px;padding:9px 10px}.pr b{font-size:16px}.pr .tag{right:10px;bottom:auto;top:auto;bottom:8px}.blis{padding:14px;gap:10px 8px}.pas{aspect-ratio:1.15;min-height:0}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

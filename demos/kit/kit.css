@@ -11,6 +11,12 @@
 @font-face{font-family:Urbanist;src:url(fonts/urbanist.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Lilita;src:url(fonts/lilita.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Patrick;src:url(fonts/patrick.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Shoulders;src:url(fonts/bigshoulders.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:SofiaXC;src:url(fonts/sofiaxc.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+@font-face{font-family:SofiaSC;src:url(fonts/sofiasc.woff2) format('woff2');font-weight:1 1000;font-display:swap}
 @font-face{font-family:Dseg;src:url(fonts/dseg7.woff2) format('woff2');font-display:swap}
 :root{
   --font:system-ui,sans-serif;--bg:#f2f4f7;--card:#fff;--ink:#18202e;--mut:#5a6475;--line:#d9dee6;
@@ -91,7 +97,7 @@ h2{font-size:20px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
 table{border-collapse:collapse;width:100%}
 th{font-size:14px;font-weight:600;color:var(--mut);text-align:left;padding:0 12px 8px 0;white-space:nowrap}
 td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:middle}
-th.r,td.r{text-align:right}th:last-child,td:last-child{padding-right:0}
+th.r,td.r{text-align:right}th.r+th:not(.r),td.r+td:not(.r){padding-left:18px}th:last-child,td:last-child{padding-right:0}
 .big{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
 .kv{display:grid;gap:8px}.kv>div{display:flex;justify-content:space-between;gap:16px}.kv .t{border-top:1px solid var(--line);padding-top:10px;font-weight:800;font-size:19px}
 label.f,.f{display:grid;gap:6px;font-weight:600;font-size:15px}
