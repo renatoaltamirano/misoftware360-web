@@ -3,10 +3,11 @@
  * Se pega en script.google.com con la cuenta que guardará las citas. Pasos en el README.
  *
  * Propiedades del script (no van en este archivo porque el repositorio es público):
- *   EQUIPO  Nombre=correo@ejemplo.com   (si son varios, separados por comas y en orden de preferencia)
- *   MEET    enlace fijo de las videoconferencias
+ *   EQUIPO      Nombre=correo@ejemplo.com   (si son varios, separados por comas y en orden de preferencia)
+ *   CALENDARIO  nombre o identificador del calendario de reuniones donde se guardan las citas (vacío: el principal)
+ *   MEET        enlace fijo de las videoconferencias
  *
- * Las citas se guardan en el calendario de la primera persona de EQUIPO.
+ * Para la primera persona de EQUIPO se miran dos calendarios: el principal y el de reuniones.
  * Con varias personas, una hora se ofrece si al menos una está libre y la cita la recibe la primera que lo esté.
  */
 const HORARIO = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] }; // hora de Lima; 0 = domingo
@@ -15,13 +16,18 @@ const ANTICIPACION = 3, DIAS = 10, MINUTOS = { video: 30, call: 15 }, MAX_TOTAL 
 
 const prop = k => PropertiesService.getScriptProperties().getProperty(k) || '';
 const equipo = () => prop('EQUIPO').split(',').map(x => x.split('=').map(y => y.trim())).filter(x => x[1]).map(([nombre, correo]) => ({ nombre, correo }));
-const calCitas = () => CalendarApp.getCalendarById(equipo()[0].correo);
+const calCitas = () => {
+  const id = prop('CALENDARIO') || equipo()[0].correo, c = CalendarApp.getCalendarById(id) || CalendarApp.getCalendarsByName(id)[0];
+  if (!c) throw new Error('No encuentro el calendario ' + id); return c;
+};
 const responder = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 /* Ejecutar una vez, y otra vez cuando alguien nuevo comparta su calendario: pide los permisos y dice qué calendarios ve */
 function preparar() {
+  const c = calCitas(); if (prop('CALENDARIO')) PropertiesService.getScriptProperties().setProperty('CALENDARIO', c.getId());
   equipo().forEach(p => { if (!CalendarApp.getCalendarById(p.correo)) try { CalendarApp.subscribeToCalendar(p.correo) } catch (e) { } });
   const { por, faltan } = ocupado(Date.now(), Date.now() + 14 * 864e5);
+  Logger.log('Las citas se guardan en: ' + c.getName() + '. Reuniones en las próximas dos semanas: ' + c.getEvents(new Date(), new Date(Date.now() + 14 * 864e5)).length);
   Logger.log('Veo el calendario de: ' + (Object.keys(por).join(', ') || 'nadie') + (faltan.length ? '. Falta que comparta el suyo: ' + faltan.join(', ') : '. Todo listo'));
 }
 
@@ -41,7 +47,8 @@ function ocupado(a, b) {
   const E = equipo(), por = {}, faltan = [];
   E.forEach((p, i) => {
     const c = CalendarApp.getCalendarById(p.correo); if (!c) { faltan.push(p.nombre); return }
-    por[p.nombre] = c.getEvents(new Date(a), new Date(b)).map(x => [+x.getStartTime(), +x.getEndTime(), x]).filter(([ini, fin, x]) => atiende(ini, fin)
+    const otro = i === 0 && calCitas(), cs = otro && otro.getId() !== c.getId() ? [c, otro] : [c];
+    por[p.nombre] = cs.flatMap(k => k.getEvents(new Date(a), new Date(b))).map(x => [+x.getStartTime(), +x.getEndTime(), x]).filter(([ini, fin, x]) => atiende(ini, fin)
       && x.getTransparency() !== CalendarApp.EventTransparency.TRANSPARENT && x.getMyStatus() !== CalendarApp.GuestStatus.NO
       && !(E.length > 1 && i === 0 && (x.getTag('quien') || p.nombre) !== p.nombre)).map(([ini, fin]) => [ini, fin]);
   });

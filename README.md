@@ -23,5 +23,6 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 
 - **Cambiar horario, feriados o límites:** editar `google-calendar.gs` y también el inicio del `<script>` de `agenda/index.html`; pegar el archivo en el proyecto y en Implementar, Gestionar implementaciones, editar la misma implementación con "Nueva versión" (así el enlace no cambia).
 - **Agregar a otra persona:** que comparta su calendario ("ver solo libre u ocupado") con esa cuenta, sumarla en la propiedad `EQUIPO` y ejecutar `preparar`.
-- Las propiedades `EQUIPO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.
+- Las citas se guardan en el calendario de reuniones del equipo (propiedad `CALENDARIO`), y también se respeta lo que haya en el calendario principal de la cuenta.
+- Las propiedades `EQUIPO`, `CALENDARIO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.
 - **Desactivar:** dejar `SERVICIO` vacío. Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
