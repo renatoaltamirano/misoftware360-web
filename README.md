@@ -22,6 +22,7 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 `agenda/google-calendar.gs` muestra solo las horas libres y guarda la cita al instante, con invitación por correo en las videoconferencias. Funciona como el proyecto "Agenda Mi Software 360" de script.google.com, en la cuenta cuyo calendario guarda las citas. Su enlace está en `SERVICIO`, en `agenda/index.html`.
 
 - **Cambiar horario, feriados o límites:** editar `google-calendar.gs` y también el inicio del `<script>` de `agenda/index.html`; pegar el archivo en el proyecto y en Implementar, Gestionar implementaciones, editar la misma implementación con "Nueva versión" (así el enlace no cambia).
+- El proyecto tiene agregado el servicio "Google Calendar API": hace que el botón de Meet de cada cita abra el enlace fijo del equipo.
 - **Agregar a otra persona:** que comparta su calendario ("ver solo libre u ocupado") con esa cuenta, sumarla en la propiedad `EQUIPO` y ejecutar `preparar`.
 - Las citas se guardan en el calendario de reuniones del equipo (propiedad `CALENDARIO`), y también se respeta lo que haya en el calendario principal de la cuenta.
 - Las propiedades `EQUIPO`, `CALENDARIO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.

@@ -81,15 +81,22 @@ function doPost(e) {
     if (n >= MAX_TOTAL || m >= MAX_POR_PERSONA) return responder({ ok: false, error: 'limite' });
     const quien = quienPuede(ocupado(t, t + 18e5).por, t);
     if (!quien) { mem.remove('libres'); return responder({ ok: false, error: 'ocupado' }) }
-    const E = equipo(), persona = E.find(p => p.nombre === quien), aviso = Math.floor((t - Date.now()) / 6e4) - 5, ev = calCitas().createEvent(`${tipo === 'video' ? 'Videoconferencia' : 'Llamada'}: ${nombre}${negocio ? `, ${negocio}` : ''}`, new Date(t), new Date(t + MINUTOS[tipo] * 6e4), {
-      location: tipo === 'video' ? prop('MEET') : `Llamar al ${tel}`,
-      description: [ver && `Quiere ver: ${ver}`, tipo === 'video' ? `Enlace: ${prop('MEET')}` : `Teléfono: ${tel}`, `Le atiende ${quien}, de Mi Software 360.`, 'Agendado en misoftware360.com/agenda'].filter(Boolean).join('\n'),
-      guests: [persona !== E[0] && persona.correo, tipo === 'video' && correo].filter(Boolean).join(','), sendInvites: true
-    });
-    ev.setTag('quien', quien); mem.remove('libres'); mem.put('total', String(n + 1), 21600); mem.put(clave, String(m + 1), 21600);
-    ev.setGuestsCanInviteOthers(false); ev.setGuestsCanSeeGuests(false); 
-    /* aviso a los 5 minutos de agendada, y recordatorios antes de la cita */
-    ev.removeAllReminders(); ev.addEmailReminder(aviso); ev.addPopupReminder(aviso); ev.addEmailReminder(60); ev.addPopupReminder(10);
+    guardar({ tipo, t, quien, correo, tel, titulo: `${tipo === 'video' ? 'Videoconferencia' : 'Llamada'}: ${nombre}${negocio ? `, ${negocio}` : ''}`, detalle: [ver && `Quiere ver: ${ver}`, tipo === 'video' ? `Enlace: ${prop('MEET')}` : `Teléfono: ${tel}`, `Le atiende ${quien}, de Mi Software 360.`, 'Agendado en misoftware360.com/agenda'].filter(Boolean).join('\n') });
+    mem.remove('libres'); mem.put('total', String(n + 1), 21600); mem.put(clave, String(m + 1), 21600);
     return responder({ ok: true, quien });
   } catch (err) { console.error(err); return responder({ ok: false, error: 'servidor' }) } finally { try { lock.releaseLock() } catch (x) { } }
+}
+
+/* Se usa el servicio "Google Calendar API" porque permite que el botón de Meet de la cita abra el enlace fijo del equipo.
+   Sin eso, Google le agrega a cada cita con invitados una sala nueva y quedan dos enlaces distintos. */
+function guardar(c) {
+  const E = equipo(), persona = E.find(p => p.nombre === c.quien), aviso = Math.floor((c.t - Date.now()) / 6e4) - 5, meet = prop('MEET'), video = c.tipo === 'video', hora = t => ({ dateTime: new Date(t).toISOString(), timeZone: 'America/Lima' });
+  return Calendar.Events.insert({
+    summary: c.titulo, description: c.detalle, location: video ? meet : `Llamar al ${c.tel}`, start: hora(c.t), end: hora(c.t + MINUTOS[c.tipo] * 6e4),
+    attendees: [persona !== E[0] && persona.correo, video && c.correo].filter(Boolean).map(email => ({ email })), guestsCanInviteOthers: false, guestsCanSeeOtherGuests: false,
+    /* aviso a los 5 minutos de agendada, y recordatorios antes de la cita */
+    reminders: { useDefault: false, overrides: [{ method: 'email', minutes: aviso }, { method: 'popup', minutes: aviso }, { method: 'email', minutes: 60 }, { method: 'popup', minutes: 10 }] },
+    extendedProperties: { shared: { quien: c.quien } },
+    ...(video ? { conferenceData: { conferenceId: meet.split('/').pop(), conferenceSolution: { key: { type: 'hangoutsMeet' }, name: 'Google Meet' }, entryPoints: [{ entryPointType: 'video', uri: meet, label: meet.replace('https://', '') }] } } : {})
+  }, calCitas().getId(), { conferenceDataVersion: 1, sendUpdates: 'all' });
 }
