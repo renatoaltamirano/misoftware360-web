@@ -11,7 +11,7 @@
  */
 const HORARIO = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] }; // hora de Lima; 0 = domingo
 const FERIADOS = ['01-01', '05-01', '06-07', '06-29', '07-23', '07-28', '07-29', '08-06', '08-30', '10-08', '11-01', '12-08', '12-09', '12-25', '2027-03-25', '2027-03-26', '2028-04-13', '2028-04-14'];
-const ANTICIPACION = 3, DIAS = 10, MINUTOS = { video: 30, call: 15 }, MAX_POR_DIA = 25, MAX_POR_PERSONA = 2;
+const ANTICIPACION = 3, DIAS = 10, MINUTOS = { video: 30, call: 15 }, MAX_TOTAL = 25, MAX_POR_PERSONA = 2; // citas que se aceptan cada 6 horas, para frenar abusos
 
 const prop = k => PropertiesService.getScriptProperties().getProperty(k) || '';
 const equipo = () => prop('EQUIPO').split(',').map(x => x.split('=').map(y => y.trim())).filter(x => x[1]).map(([nombre, correo]) => ({ nombre, correo }));
@@ -36,23 +36,29 @@ function turnos(ahora) {
   return r;
 }
 
-/* Horas ocupadas de cada persona: su propio calendario más las citas que ya tiene asignadas */
+/* Horas ocupadas de cada persona. A cada evento se le pregunta lo mínimo, porque cada pregunta a Google demora */
 function ocupado(a, b) {
-  const por = {}, faltan = [], d = new Date(a), h = new Date(b);
-  equipo().forEach(p => {
+  const E = equipo(), por = {}, faltan = [];
+  E.forEach((p, i) => {
     const c = CalendarApp.getCalendarById(p.correo); if (!c) { faltan.push(p.nombre); return }
-    por[p.nombre] = c.getEvents(d, h).filter(x => !x.getTag('clave') && x.getTransparency() !== CalendarApp.EventTransparency.TRANSPARENT && x.getMyStatus() !== CalendarApp.GuestStatus.NO).map(x => [+x.getStartTime(), +x.getEndTime()]);
+    por[p.nombre] = c.getEvents(new Date(a), new Date(b)).map(x => [+x.getStartTime(), +x.getEndTime(), x]).filter(([ini, fin, x]) => atiende(ini, fin)
+      && x.getTransparency() !== CalendarApp.EventTransparency.TRANSPARENT && x.getMyStatus() !== CalendarApp.GuestStatus.NO
+      && !(E.length > 1 && i === 0 && (x.getTag('quien') || p.nombre) !== p.nombre)).map(([ini, fin]) => [ini, fin]);
   });
-  const citas = calCitas().getEvents(d, h).filter(x => x.getTag('clave'));
-  citas.forEach(x => { const q = x.getTag('quien'); if (por[q]) por[q].push([+x.getStartTime(), +x.getEndTime()]) });
-  return { por, faltan, citas };
+  return { por, faltan };
 }
+/* ¿El evento toca el horario de atención de algún día? Los demás no importan */
+const atiende = (ini, fin) => { if (fin - ini >= 864e5) return true; const x = new Date(ini - 5 * 36e5), y = new Date(fin - 5 * 36e5), h = HORARIO[x.getUTCDay()], m = x.getUTCHours() * 60 + x.getUTCMinutes(), n = m + (fin - ini) / 6e4; return x.getUTCDate() !== y.getUTCDate() || !!h && n > h[0] * 60 && m < h[1] * 60 };
 const libre = (busy, t, min) => !busy.some(([i, f]) => i < t + min * 6e4 && f > t);
 const quienPuede = (por, t) => equipo().map(p => p.nombre).find(n => por[n] && libre(por[n], t, 30));
 
+/* Las horas libres se recuerdan 5 minutos. No hay riesgo de cruces: al agendar se vuelve a mirar el calendario */
 function doGet() {
-  try { const T = turnos(Date.now()); if (!T.length) return responder({ ok: true, libres: [] }); const { por } = ocupado(T[0], T[T.length - 1] + 36e5); return responder({ ok: true, libres: T.filter(t => quienPuede(por, t)) }) }
-  catch (e) { console.error(e); return responder({ ok: false }) }
+  try {
+    const mem = CacheService.getScriptCache(), ya = mem.get('libres'), T = turnos(Date.now()); let L = ya && JSON.parse(ya);
+    if (!L) { const { por } = ocupado(T[0], T[T.length - 1] + 36e5); L = T.filter(t => quienPuede(por, t)); mem.put('libres', JSON.stringify(L), 300) }
+    return responder({ ok: true, libres: L.filter(t => T.includes(t)) });
+  } catch (e) { console.error(e); return responder({ ok: false }) }
 }
 
 function doPost(e) {
@@ -64,15 +70,16 @@ function doPost(e) {
     if (!nombre || (tipo === 'video' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) : tel.length < 6)) return responder({ ok: false, error: 'datos' });
     lock.waitLock(15000);
     const T = turnos(Date.now()); if (!T.includes(t)) return responder({ ok: false, error: 'ocupado' });
-    const { por, citas } = ocupado(T[0], T[T.length - 1] + 36e5), quien = quienPuede(por, t), clave = tipo === 'video' ? correo : tel, hoy = new Date().toISOString().slice(0, 10);
-    if (!quien) return responder({ ok: false, error: 'ocupado' });
-    if (citas.filter(c => c.getTag('clave') === clave).length >= MAX_POR_PERSONA || citas.filter(c => c.getTag('creada') === hoy).length >= MAX_POR_DIA) return responder({ ok: false, error: 'limite' });
+    const mem = CacheService.getScriptCache(), clave = 'p' + (tipo === 'video' ? correo : tel), n = Number(mem.get('total') || 0), m = Number(mem.get(clave) || 0);
+    if (n >= MAX_TOTAL || m >= MAX_POR_PERSONA) return responder({ ok: false, error: 'limite' });
+    const quien = quienPuede(ocupado(t, t + 18e5).por, t);
+    if (!quien) { mem.remove('libres'); return responder({ ok: false, error: 'ocupado' }) }
     const E = equipo(), persona = E.find(p => p.nombre === quien), aviso = Math.floor((t - Date.now()) / 6e4) - 5, ev = calCitas().createEvent(`${tipo === 'video' ? 'Videoconferencia' : 'Llamada'}: ${nombre}${negocio ? `, ${negocio}` : ''}`, new Date(t), new Date(t + MINUTOS[tipo] * 6e4), {
       location: tipo === 'video' ? prop('MEET') : `Llamar al ${tel}`,
       description: [ver && `Quiere ver: ${ver}`, tipo === 'video' ? `Enlace: ${prop('MEET')}` : `Teléfono: ${tel}`, `Le atiende ${quien}, de Mi Software 360.`, 'Agendado en misoftware360.com/agenda'].filter(Boolean).join('\n'),
       guests: [persona !== E[0] && persona.correo, tipo === 'video' && correo].filter(Boolean).join(','), sendInvites: true
     });
-    ev.setTag('quien', quien).setTag('clave', clave).setTag('creada', hoy);
+    ev.setTag('quien', quien); mem.remove('libres'); mem.put('total', String(n + 1), 21600); mem.put(clave, String(m + 1), 21600);
     ev.setGuestsCanInviteOthers(false); ev.setGuestsCanSeeGuests(false); 
     /* aviso a los 5 minutos de agendada, y recordatorios antes de la cita */
     ev.removeAllReminders(); ev.addEmailReminder(aviso); ev.addPopupReminder(aviso); ev.addEmailReminder(60); ev.addPopupReminder(10);

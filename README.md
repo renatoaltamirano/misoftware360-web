@@ -12,20 +12,16 @@ Cada demo es una carpeta con su propio link, por ejemplo `misoftware360.com/demo
 Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MIT), íconos de Lucide (ISC), letras con licencia OFL.
 
 ## Agenda (/agenda)
-`misoftware360.com/agenda`: el visitante elige llamada o videoconferencia, día y hora, y la solicitud sale por WhatsApp (o correo) ya escrita. No usa servidor ni guarda datos: el equipo confirma la hora en el mismo chat, así que la página no sabe qué horas ya están ocupadas.
+`misoftware360.com/agenda`: el visitante elige llamada o videoconferencia, día y hora. La cita queda guardada en Google Calendar; también puede enviar la solicitud ya escrita por WhatsApp o correo. Si la conexión con Google Calendar no responde, se usa este modo y el equipo confirma la hora en el mismo chat.
 
 - Horario, feriados, anticipación mínima, WhatsApp y correo: al inicio del `<script>` de `agenda/index.html`.
 - Las horas se muestran en la zona horaria del visitante y el mensaje siempre lleva la hora de Lima.
 - Links directos: `/agenda/?tipo=llamada` abre en llamada; `/agenda/?demo=hotel` llega con el tema ya escrito (los demos lo usan al terminar los pasos).
 
-### Conectar la agenda con Google Calendar
-`agenda/google-calendar.gs` muestra solo las horas libres del equipo y guarda la cita al instante, con invitación por correo. Está probado con calendarios simulados; para activarlo:
+### Conexión con Google Calendar (activa desde el 25 de diciembre de 2026)
+`agenda/google-calendar.gs` muestra solo las horas libres y guarda la cita al instante, con invitación por correo en las videoconferencias. Funciona como el proyecto "Agenda Mi Software 360" de script.google.com, en la cuenta cuyo calendario guarda las citas. Su enlace está en `SERVICIO`, en `agenda/index.html`.
 
-1. Usar la cuenta cuyo calendario guardará las citas. Si atiende alguien más, comparte el suyo ("ver solo libre u ocupado") con esa cuenta.
-2. Con esa cuenta, en script.google.com: proyecto nuevo y pegar el archivo.
-3. En la configuración del proyecto, llenar las propiedades `EQUIPO` y `MEET` (no ponerlas en este repositorio, es público).
-4. Ejecutar `preparar` y aceptar los permisos. Repetirlo cada vez que alguien nuevo comparta su calendario.
-5. Implementar como aplicación web (ejecutar como: yo; acceso: cualquier usuario) y copiar su enlace en `SERVICIO`, en `agenda/index.html`.
-6. Actualizar `datenschutz.html`: desde ese momento los datos de la cita se guardan en Google Calendar.
-
-Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
+- **Cambiar horario, feriados o límites:** editar `google-calendar.gs` y también el inicio del `<script>` de `agenda/index.html`; pegar el archivo en el proyecto y en Implementar, Gestionar implementaciones, editar la misma implementación con "Nueva versión" (así el enlace no cambia).
+- **Agregar a otra persona:** que comparta su calendario ("ver solo libre u ocupado") con esa cuenta, sumarla en la propiedad `EQUIPO` y ejecutar `preparar`.
+- Las propiedades `EQUIPO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.
+- **Desactivar:** dejar `SERVICIO` vacío. Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
