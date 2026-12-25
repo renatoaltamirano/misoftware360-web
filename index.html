@@ -229,6 +229,12 @@ body.es .svc .sc:first-child{order:3}
 .man{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;padding:26px 0 0;font-size:17px;color:var(--muted)}.man b{color:var(--txt)}.man .btn{color:#14161a;text-decoration:none}
 #precios :focus-visible,.trust a:focus-visible{outline:3px solid #ffd322;outline-offset:3px}
 @media(max-width:960px){.tar{grid-template-columns:1fr}.pl,.pl:first-child,.pl:last-child{padding:24px 0}.pl+.pl{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.pl p:not(.n){margin-bottom:14px}}
+/* quiénes somos, en la portada en español */
+#nosotros{padding-bottom:0}.nos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 84px;align-items:start}
+.nos p{color:var(--muted);font-size:18px;margin-top:20px;max-width:56ch}.nos p b{color:var(--txt)}
+.eqp{list-style:none;padding:0}.eqp li{border-top:1px solid rgba(255,255,255,.16);padding:22px 0}.eqp li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.eqp h3{font-size:24px;letter-spacing:-.02em;line-height:1.25}.eqp h3 small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px}.eqp p{font-size:16px;margin-top:6px}
+@media(max-width:960px){.nos{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -453,6 +459,16 @@ body.es .svc .sc:first-child{order:3}
     <div class="wi rv"><b data-en>End-to-end ownership</b><b data-es>Todo en un solo equipo</b><b data-de>Alles aus einer Hand</b><span data-en>Concept, design, code, hosting and support.</span><span data-es>Concepto, diseño, código, hosting y soporte.</span><span data-de>Konzept, Design, Code, Hosting und Support.</span></div>
     <div class="wi rv"><b class="eu">EN · DE · ES</b><b data-es>Lo prueba primero</b><span data-en>Remote collaboration across Europe & LatAm.</span><span data-es>Los demos están abiertos: úselos el tiempo que quiera.</span><span data-de>Remote-Zusammenarbeit in Europa & LatAm.</span></div>
   </div>
+</div></section>
+
+<section id="nosotros" data-es><div class="wrap nos">
+  <div class="rv"><h2>Nuestro primer cliente fue el dueño</h2>
+    <p><b>Renato, fundador de Mi Software 360,</b> trabaja con sistemas hechos a la medida de sus propios negocios. En su empresa de asesoría educativa, un asistente con IA responde los WhatsApp y reparte los clientes entre las asesoras.</p>
+    <p>Quiso ser dueño del código de sus sistemas. Con el suyo es igual: el código queda para usted.</p></div>
+  <ul class="eqp rv">
+    <li><h3>David <small>Asesor</small></h3><p>Conversa con usted en la llamada, le muestra un sistema parecido y le prepara la propuesta.</p></li>
+    <li><h3>Mario <small>Asesor</small></h3><p>Atiende a los hoteles que quieren conocer Hotel-IA y a los negocios que también necesitan videos.</p></li>
+  </ul>
 </div></section>
 
 <section id="contact" style="padding-bottom:0"><div class="wrap">
