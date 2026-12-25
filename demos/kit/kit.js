@@ -38,8 +38,8 @@ const K = (() => {
   function franja() {
     const p = C.pasos, i = p.findIndex(x => !S._p[x.id]), n = p.filter(x => S._p[x.id]).length, x = p[i];
     return `<a class="who" href="../"><img src="../../img/logo-mark.png" alt=""><span><b>Mi Software 360</b><small>Demo con datos inventados</small></span></a>
-    <div class="guide" aria-live="polite"><div class="dots" aria-hidden="true">${p.map(y => `<i class="${S._p[y.id] ? 'on' : ''}"></i>`).join('')}</div>
-    ${x ? `<span><b>Pruébelo${n ? '' : ' usted mismo'}:</b> ${x.t}</span><button data-a="_ir" data-v="${x.v}">Ir ahí</button>` : `<span><b>¡Listo!</b> ${C.fin}</span>`}</div>
+    <div class="guide${x ? '' : ' fin'}" aria-live="polite"><div class="dots" aria-hidden="true">${p.map(y => `<i class="${S._p[y.id] ? 'on' : ''}"></i>`).join('')}</div>
+    ${x ? `<span><b>Pruébelo${n ? '' : ' usted mismo'}:</b> ${x.t}</span><button data-a="_ir" data-v="${x.v}">Ir ahí</button>` : `<span><b>¡Listo!</b> ${C.fin}</span><a href="../../agenda/?demo=${C.id}">Agendar<em> una llamada</em></a>`}</div>
     <div class="sb"><button class="sbtn o" data-a="_op" aria-label="Opciones del demo">${ic('sliders-horizontal')}<span>Opciones</span></button><a class="sbtn k" target="_blank" rel="noopener" href="${wa(`Hola Mi Software 360, vi el demo de ${C.giro} y quiero uno para mi negocio.`)}">Quiero uno así</a></div>`;
   }
   /* en el celular cada fila de una tabla se ve como ficha: aquí se le pone su título a cada dato */

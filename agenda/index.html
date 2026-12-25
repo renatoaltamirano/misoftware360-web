@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agende una llamada | Mi Software 360</title>
+<meta name="description" content="Elija el día y la hora. En la llamada le mostramos un sistema funcionando para su negocio y le damos un precio fijo.">
+<meta property="og:title" content="Agende una llamada con Mi Software 360">
+<meta property="og:description" content="Elija el día y la hora. Le mostramos un sistema funcionando para su negocio y le damos un precio fijo.">
+<meta property="og:image" content="https://misoftware360.com/agenda/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/agenda/">
+<link rel="canonical" href="https://misoftware360.com/agenda/">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="../fonts/inter.css">
+<style>
+:root{--bg:#06080f;--card:#111628;--line:rgba(255,255,255,.14);--txt:#eef1f8;--muted:#a9b2c6;--y:#ffd322;--k:#14161a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid rgba(255,255,255,.1)}header .w{display:flex;justify-content:space-between;align-items:center;height:72px;gap:14px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;white-space:nowrap}.logo img{width:40px;border-radius:11px}.logo em{font-style:normal;background:#2b6fe8;color:#fff;padding:0 7px;border-radius:7px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{color:var(--muted);padding:8px 12px;font:700 13px Inter}.lang .on{background:#fff;color:#06080f}
+main.w{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;padding-top:56px;padding-bottom:80px;align-items:start}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.04em;font-weight:900;text-wrap:balance}
+.lead{color:var(--muted);font-size:19px;margin:18px 0 34px;max-width:46ch}
+.que{list-style:none;counter-reset:q;display:grid;gap:18px}.que li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}.que li:before{counter-increment:q;content:counter(q);width:36px;height:36px;border-radius:50%;border:2px solid var(--y);color:var(--y);font-weight:800;display:grid;place-items:center}
+.que span{padding-top:4px}
+.dir{margin-top:36px;color:var(--muted)}.dir a{color:var(--txt);text-decoration:underline;text-underline-offset:4px}
+/* tarjeta */
+.tj{background:#fff;color:var(--k);border-radius:22px;padding:28px}
+.tj :focus-visible{outline-color:#2b6fe8}
+fieldset{border:0;min-width:0}fieldset+fieldset{margin-top:28px}legend{font-weight:800;font-size:19px;letter-spacing:-.015em;margin-bottom:12px}
+.tip{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tip button{border:2px solid #d5d9e2;border-radius:14px;padding:14px 16px;text-align:left;line-height:1.35;display:grid;gap:2px;align-content:start}.tip b{font-size:18px}.tip small{font-size:15px;color:#535b6b}
+.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dias button{border:2px solid #d5d9e2;border-radius:12px;padding:9px 4px 10px;text-align:center;line-height:1.2;font-size:14px;color:#535b6b}.dias b{display:block;font-size:23px;color:var(--k);font-weight:800}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.hs button{border:2px solid #d5d9e2;border-radius:10px;min-height:46px;font-weight:600;font-size:16px;white-space:nowrap}
+.tip button:hover,.dias button:hover,.hs button:hover{border-color:var(--k)}
+.tj button[aria-pressed=true]{background:var(--y);border-color:var(--k);color:var(--k)}.tj button[aria-pressed=true] small{color:var(--k)}
+.zona{font-size:15px;color:#535b6b;margin:-4px 0 12px}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cp label{display:grid;gap:6px;font-weight:600;font-size:15px}.cp .an{grid-column:1/-1}
+.cp input{width:100%;min-height:50px;border:2px solid #aab1bf;border-radius:10px;padding:10px 13px;font-size:17px;background:#fff}
+.err{color:#a8231b;font-weight:600;margin-top:14px}
+.res{margin-top:26px;border-top:2px dashed #c3c9d4;padding-top:20px}.res p{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.25}.res small{display:block;font-size:15px;color:#535b6b;font-weight:400;letter-spacing:0;margin-top:3px}
+.env{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:14px;background:var(--k);color:#fff!important;font-weight:800;font-size:18px;margin-top:18px;text-align:center;padding:8px 14px}.env:hover{filter:brightness(1.35)}
+.env.b{background:#fff;color:var(--k)!important;border:2px solid #aab1bf;font-weight:700;min-height:52px;font-size:17px;margin-top:10px}.env.b:hover{filter:none;border-color:var(--k)}
+.alt{display:block;text-align:center;margin:14px auto 0;padding:8px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.nota{font-size:15px;color:#535b6b;text-align:center;margin-top:8px}
+.ok h2{font-size:29px;line-height:1.15;letter-spacing:-.03em;margin-bottom:12px}.ok .res{margin-top:22px}
+footer{border-top:1px solid rgba(255,255,255,.1);padding:26px 0 40px;color:var(--muted);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{text-decoration:underline}
+[data-es],[data-de]{display:none}body.es [data-es],body.de [data-de]{display:revert}body.es [data-en],body.de [data-en]{display:none}
+@media(max-width:900px){main.w{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:36px}.lead{margin-bottom:0}.info{display:contents}.info .top{order:0}.tj{order:1}.info .mas{order:2}}
+@media(max-width:480px){.tj{padding:20px 16px;margin:0 -8px}.logo{font-size:17px;gap:8px}.lang button{padding:8px 9px}.tip button{padding:12px}.tip b{font-size:17px}.dias{gap:6px}.dias button{font-size:13px}.dias b{font-size:21px}.hs{grid-template-columns:repeat(3,1fr)}.hs button{font-size:15px}.cp{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="es">
+<header><div class="w"><a class="logo" href="../"><img src="../img/logo-mark.png" alt=""><span>Mi Software <em>360</em></span></a>
+<div class="lang"><button id="b-en">EN</button><button id="b-de">DE</button><button id="b-es" class="on">ES</button></div></div></header>
+<main class="w">
+<div class="info"><div class="top">
+<h1><span data-en>Book a call and see your system working</span><span data-es>Agende una llamada y vea su sistema funcionando</span><span data-de>Termin buchen und Ihr System in Aktion sehen</span></h1>
+<p class="lead"><span data-en>Free and with no obligation. Pick the day and time that suit you.</span><span data-es>Es gratis y sin compromiso. Elija el día y la hora que le acomoden.</span><span data-de>Kostenlos und unverbindlich. Wählen Sie Tag und Uhrzeit, die Ihnen passen.</span></p></div>
+<div class="mas"><ol class="que">
+<li><span><span data-en>You tell us how your business works today.</span><span data-es>Usted nos cuenta cómo trabaja hoy su negocio.</span><span data-de>Sie erzählen uns, wie Ihr Betrieb heute arbeitet.</span></span></li>
+<li><span><span data-en>We show you a similar system, already running.</span><span data-es>Le mostramos un sistema parecido, ya funcionando.</span><span data-de>Wir zeigen Ihnen ein ähnliches System, das bereits läuft.</span></span></li>
+<li><span><span data-en>You get a fixed price and a delivery date.</span><span data-es>Le damos un precio fijo y una fecha de entrega.</span><span data-de>Sie erhalten einen Festpreis und einen Liefertermin.</span></span></li></ol>
+<p class="dir"><span data-en>Want to look around first? <a href="../demos/">Try our demos</a></span><span data-es>¿Quiere mirar antes? <a href="../demos/">Pruebe nuestros demos</a></span><span data-de>Möchten Sie sich zuerst umsehen? <a href="../demos/">Demos testen</a></span></p></div></div>
+<section class="tj" id="tj"></section>
+</main>
+<footer><div class="w">© 2026 Mi Software 360 <a href="../impressum.html">Impressum</a><a href="../datenschutz.html"><span data-en>Privacy</span><span data-es>Privacidad</span><span data-de>Datenschutz</span></a></div></footer>
+<script>
+/* ===== Lo que se puede cambiar =====
+   Horario de atención en hora de Lima. 0 = domingo, 6 = sábado. [desde, hasta] en horas; la última cita empieza media hora antes del final. */
+const HORARIO = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] };
+/* Días sin atención (feriados del Perú): mes-día. Semana Santa cambia cada año y va con la fecha completa. */
+const FERIADOS = ['01-01', '05-01', '06-07', '06-29', '07-23', '07-28', '07-29', '08-06', '08-30', '10-08', '11-01', '12-08', '12-09', '12-25', '2027-03-25', '2027-03-26', '2028-04-13', '2028-04-14'];
+const ANTICIPACION = 3;   /* horas mínimas entre la solicitud y la cita */
+const WHATSAPP = '51986788274', CORREO = 'hola@misoftware360.com';
+
+const T = {
+  es: { loc: 'es-PE', q1: '¿Cómo prefiere conversar?', video: 'Videoconferencia', videoS: '30 minutos por Google Meet', call: 'Llamada', callS: '15 minutos por teléfono', q2: '¿Qué día?', q3: '¿A qué hora?', zl: 'Hora de Lima, Perú', zo: z => `Horas de su zona (${z})`, q4: 'Sus datos', n: 'Nombre', b: 'Negocio o empresa', i: '¿Qué le gustaría ver?', opc: 'Opcional', enLima: 'En Lima:', env: 'Solicitar por WhatsApp', mail: 'Prefiero solicitarla por correo', nota: 'Esta página no guarda sus datos: van en el mensaje que usted envía.', falta: 'Escriba su nombre para continuar.', hola: (t) => `Hola Mi Software 360, quiero agendar una ${t}.`, mt: { video: 'videoconferencia', call: 'llamada' }, md: 'Día', mh: 'Hora', mz: 'hora de Lima', mm: 'Mi hora', mn: 'Nombre', mb: 'Negocio', mi: 'Quiero ver', tel: 'Teléfono', asunto: 'Agendar', okT: 'Falta un paso: envíe el mensaje', okW: 'Le abrimos WhatsApp con su solicitud escrita. Envíela y le confirmamos la hora por ese mismo chat.', okM: 'Le abrimos su correo con la solicitud escrita. Envíela y le confirmamos la hora por correo.', okV: ' Ahí también le mandamos el enlace de la videoconferencia.', otra: 'Volver a abrir el mensaje', cal: 'Guardar en mi calendario', cambiar: 'Elegir otra hora', porconf: 'por confirmar', sis: 'Sistema para' },
+  en: { loc: 'en-US', q1: 'How would you like to talk?', video: 'Video call', videoS: '30 minutes on Google Meet', call: 'Phone call', callS: '15 minutes', q2: 'Which day?', q3: 'What time?', zl: 'Lima, Peru time', zo: z => `Times in your time zone (${z})`, q4: 'Your details', n: 'Name', b: 'Business or company', i: 'What would you like to see?', opc: 'Optional', enLima: 'In Lima:', env: 'Request on WhatsApp', mail: 'I would rather request it by email', nota: 'This page does not store your details: they travel in the message you send.', falta: 'Enter your name to continue.', hola: (t) => `Hello Mi Software 360, I would like to book a ${t}.`, mt: { video: 'video call', call: 'phone call' }, md: 'Day', mh: 'Time', mz: 'Lima time', mm: 'My time', mn: 'Name', mb: 'Business', mi: 'I want to see', tel: 'Phone', asunto: 'Book a', okT: 'One step left: send the message', okW: 'We opened WhatsApp with your request written. Send it and we will confirm the time in that chat.', okM: 'We opened your email with the request written. Send it and we will confirm the time by email.', okV: ' You will get the video call link there too.', otra: 'Open the message again', cal: 'Save to my calendar', cambiar: 'Pick another time', porconf: 'to be confirmed', sis: 'System for' },
+  de: { loc: 'de-DE', q1: 'Wie möchten Sie sprechen?', video: 'Videokonferenz', videoS: '30 Minuten über Google Meet', call: 'Telefonat', callS: '15 Minuten', q2: 'Welcher Tag?', q3: 'Um wie viel Uhr?', zl: 'Ortszeit Lima, Peru', zo: z => `Uhrzeiten in Ihrer Zeitzone (${z})`, q4: 'Ihre Angaben', n: 'Name', b: 'Betrieb oder Firma', i: 'Was möchten Sie sehen?', opc: 'Optional', enLima: 'In Lima:', env: 'Per WhatsApp anfragen', mail: 'Lieber per E-Mail anfragen', nota: 'Diese Seite speichert Ihre Angaben nicht: Sie stehen nur in der Nachricht, die Sie senden.', falta: 'Bitte geben Sie Ihren Namen ein.', hola: (t) => `Hallo Mi Software 360, ich möchte ${t} vereinbaren.`, mt: { video: 'eine Videokonferenz', call: 'ein Telefonat' }, md: 'Tag', mh: 'Uhrzeit', mz: 'Ortszeit Lima', mm: 'Meine Uhrzeit', mn: 'Name', mb: 'Betrieb', mi: 'Ich möchte sehen', tel: 'Telefon', asunto: 'Anfrage:', okT: 'Noch ein Schritt: Nachricht senden', okW: 'WhatsApp ist mit Ihrer Anfrage geöffnet. Senden Sie sie ab, wir bestätigen die Uhrzeit im selben Chat.', okM: 'Ihr E-Mail-Programm ist mit der Anfrage geöffnet. Senden Sie sie ab, wir bestätigen die Uhrzeit per E-Mail.', okV: ' Dort erhalten Sie auch den Link zur Videokonferenz.', otra: 'Nachricht erneut öffnen', cal: 'In meinem Kalender speichern', cambiar: 'Andere Uhrzeit wählen', porconf: 'noch nicht bestätigt', sis: 'System für' }
+};
+const SISTEMAS = { restaurante: ['restaurante', 'restaurants', 'Restaurants'], hotel: ['hotel', 'hotels', 'Hotels'], bodega: ['bodega o tienda', 'shops', 'Läden'], taller: ['taller mecánico', 'car repair shops', 'Autowerkstätten'], dental: ['consultorio dental', 'dental offices', 'Zahnarztpraxen'], academia: ['academia', 'academies', 'Lernakademien'], grifo: ['grifo', 'petrol stations', 'Tankstellen'], fabrica: ['fábrica', 'small factories', 'kleine Fabriken'], cambio: ['casa de cambio', 'currency exchanges', 'Wechselstuben'], transporte: ['transporte de pasajeros', 'bus companies', 'Busunternehmen'] };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ZONA = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Lima', p = new URLSearchParams(location.search), demo = SISTEMAS[p.get('demo')];
+let L = 'es', st = { tipo: p.get('tipo') === 'llamada' ? 'call' : 'video', dia: null, t: null, n: '', b: '', i: null, err: false, fin: null };
+const f = (t, o, z) => new Date(t).toLocaleString(T[L].loc, { timeZone: z || ZONA, ...o });
+const hora = (t, z) => f(t, { hour: 'numeric', minute: '2-digit' }, z).replace(/\s/g, '\u00a0'), larga = (t, z) => { const x = f(t, { weekday: 'long', day: 'numeric', month: 'long' }, z); return L === 'es' ? x.replace(',', '') : x }, mes = t => { const x = f(t, { month: 'short' }).replace('.', ''); return L === 'es' ? x.toLowerCase() : x }, clave = t => new Date(t).toLocaleDateString('en-CA', { timeZone: ZONA });
+/* Lima no cambia de hora en el año: siempre UTC-5 */
+const enLima = () => [0, 6].every(m => new Date(new Date().getFullYear(), m, 1).getTimezoneOffset() === 300);
+function turnos() {
+  const d = new Map(), h = new Date(Date.now() - 5 * 36e5), min = Date.now() + ANTICIPACION * 36e5;
+  for (let i = 0; i < 30 && d.size < 11; i++) {
+    const x = new Date(Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), h.getUTCDate() + i)), iso = x.toISOString().slice(0, 10), r = HORARIO[x.getUTCDay()];
+    if (!r || FERIADOS.includes(iso) || FERIADOS.includes(iso.slice(5))) continue;
+    for (let m = r[0] * 60; m < r[1] * 60; m += 30) { const t = +x + (m + 300) * 6e4; if (t < min) continue; const k = clave(t); if (!d.has(k)) d.set(k, []); d.get(k).push(t) }
+  }
+  return [...d].slice(0, 10);
+}
+const tema = () => st.i ?? (demo ? `${T[L].sis} ${demo[{ es: 0, en: 1, de: 2 }[L]]}` : '');
+function mensaje(correo) {
+  const t = T[L], loc = enLima(), a = [t.hola(t.mt[st.tipo]), '', `${t.md}: ${larga(st.t, 'America/Lima')}`, `${t.mh}: ${hora(st.t, 'America/Lima')} (${t.mz})`];
+  if (!loc) a.push(`${t.mm}: ${larga(st.t)}, ${hora(st.t)} (${ZONA.split('/').pop().replace(/_/g, ' ')})`);
+  a.push(`${t.mn}: ${st.n.trim()}`); if (st.b.trim()) a.push(`${t.mb}: ${st.b.trim()}`); if (tema().trim()) a.push(`${t.mi}: ${tema().trim()}`); if (correo && st.tipo === 'call') a.push(`${t.tel}: `);
+  return a.join('\n').replace(/\u00a0/g, ' ');
+}
+const enlace = () => st.fin === 'mail' ? `mailto:${CORREO}?subject=${encodeURIComponent(`${T[L].asunto} ${T[L].mt[st.tipo]}: ${larga(st.t, 'America/Lima')}`)}&body=${encodeURIComponent(mensaje(true))}` : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje())}`;
+const resumen = () => { const t = T[L]; return `<div class="res"><p>${t[st.tipo]}, ${larga(st.t)}, ${hora(st.t)}${enLima() ? '' : `<small>${t.enLima} ${larga(st.t, 'America/Lima')}, ${hora(st.t, 'America/Lima')}</small>`}</p></div>` };
+function pintar() {
+  const t = T[L], D = turnos(), act = document.activeElement && document.activeElement.id, el = document.getElementById('tj');
+  if (st.fin) {
+    el.className = 'tj ok'; el.innerHTML = `<h2 tabindex="-1" id="fin">${t.okT}</h2><p>${st.fin === 'mail' ? t.okM : t.okW}${st.tipo === 'video' ? t.okV : ''}</p>${resumen()}<a class="env" href="${esc(enlace())}" ${st.fin === 'mail' ? '' : 'target="_blank" rel="noopener"'}>${t.otra}</a><button class="env b" data-a="cal">${t.cal}</button><button class="alt" data-a="volver">${t.cambiar}</button>`; return;
+  }
+  if (!D.find(d => d[0] === st.dia)) { st.dia = D[0][0]; st.t = null } const H = D.find(d => d[0] === st.dia)[1]; if (!H.includes(st.t)) st.t = null;
+  const ciudad = ZONA.split('/').pop().replace(/_/g, ' ');
+  el.className = 'tj'; el.innerHTML = `<form novalidate><fieldset><legend>${t.q1}</legend><div class="tip">${['video', 'call'].map(k => `<button type="button" id="t-${k}" data-a="tipo" data-v="${k}" aria-pressed="${st.tipo === k}"><b>${t[k]}</b><small>${t[k + 'S']}</small></button>`).join('')}</div></fieldset>
+  <fieldset><legend>${t.q2}</legend><div class="dias">${D.map(([k, h]) => `<button type="button" id="d-${k}" data-a="dia" data-v="${k}" aria-pressed="${k === st.dia}" aria-label="${larga(h[0])}">${f(h[0], { weekday: 'short' }).replace('.', '')}<b>${f(h[0], { day: 'numeric' }).replace('.', '')}</b>${mes(h[0])}</button>`).join('')}</div></fieldset>
+  <fieldset><legend>${t.q3}</legend><p class="zona">${enLima() ? t.zl : t.zo(esc(ciudad))}</p><div class="hs">${H.map(h => `<button type="button" id="h-${h}" data-a="hora" data-v="${h}" aria-pressed="${h === st.t}">${hora(h)}</button>`).join('')}</div></fieldset>
+  ${st.t ? `<fieldset id="datos"><legend>${t.q4}</legend><div class="cp"><label>${t.n}<input id="n" name="name" autocomplete="name" maxlength="60" value="${esc(st.n)}" ${st.err ? 'aria-invalid="true"' : ''}></label><label>${t.b}<input id="b" name="organization" autocomplete="organization" maxlength="60" value="${esc(st.b)}" placeholder="${t.opc}"></label><label class="an">${t.i}<input id="i" maxlength="120" value="${esc(tema())}" placeholder="${t.opc}"></label></div>${st.err ? `<p class="err" role="alert">${t.falta}</p>` : ''}</fieldset>${resumen()}<button class="env" id="wa">${t.env}</button><button type="button" class="alt" id="ma" data-a="mail">${t.mail}</button><p class="nota">${t.nota}</p>` : ''}</form>`;
+  if (act) { const e = document.getElementById(act); if (e) e.focus({ preventScroll: true }) }
+}
+function enviar(por) {
+  if (!st.n.trim()) { st.err = true; pintar(); document.getElementById('n').focus(); return }
+  st.err = false; st.fin = por; const u = enlace(); if (por === 'mail') location.href = u; else window.open(u, '_blank', 'noopener');
+  pintar(); document.getElementById('tj').scrollIntoView({ block: 'start' }); document.getElementById('fin').focus({ preventScroll: true });
+}
+function calendario() {
+  const t = T[L], z = x => new Date(x).toISOString().replace(/[-:]|\.\d{3}/g, ''), n = `Mi Software 360: ${t[st.tipo].toLowerCase()} (${t.porconf})`;
+  const s = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mi Software 360//Agenda//ES', 'BEGIN:VEVENT', `UID:${st.t}-${Date.now()}@misoftware360.com`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(st.t)}`, `DTEND:${z(st.t + (st.tipo === 'video' ? 30 : 15) * 6e4)}`, `SUMMARY:${n}`, 'STATUS:TENTATIVE', 'URL:https://misoftware360.com', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/calendar' })); a.download = 'mi-software-360.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.getElementById('tj').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const v = b.dataset.v;
+  ({ tipo() { st.tipo = v; pintar() }, dia() { st.dia = v; st.t = null; pintar() }, hora() { const antes = st.t; st.t = +v; pintar(); if (!antes) document.getElementById('datos').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }) }, mail() { enviar('mail') }, cal: calendario, volver() { st.fin = null; pintar() } })[b.dataset.a]();
+});
+document.getElementById('tj').addEventListener('input', e => { if (['n', 'b', 'i'].includes(e.target.id)) st[e.target.id] = e.target.value; if (st.err && st.n.trim()) { st.err = false; document.querySelector('.err').remove(); document.getElementById('n').removeAttribute('aria-invalid') } });
+document.getElementById('tj').addEventListener('submit', e => { e.preventDefault(); enviar('wa') });
+function setLang(l) { L = l;['de', 'es'].forEach(k => document.body.classList.toggle(k, l === k)); document.documentElement.lang = l;['en', 'de', 'es'].forEach(k => document.getElementById('b-' + k).classList.toggle('on', l === k)); try { localStorage.setItem('lang', l) } catch (e) { } pintar() }
+['en', 'de', 'es'].forEach(k => document.getElementById('b-' + k).addEventListener('click', () => setLang(k)));
+(() => { let l = null; try { l = localStorage.getItem('lang') } catch (e) { } const n = (navigator.language || '').toLowerCase(); if (!T[l]) l = n.startsWith('de') ? 'de' : n.startsWith('es') ? 'es' : 'en'; setLang(l) })();
+</script>
+</body>
+</html>

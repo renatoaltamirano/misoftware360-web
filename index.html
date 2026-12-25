@@ -200,6 +200,7 @@ body.de [data-en],body.es [data-en]{display:none!important}
 }
 .wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:700;font-size:14px;padding:12px 18px 12px 14px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-decoration:none;transition:transform .2s}.wa-fab:hover{transform:translateY(-3px)}@media(max-width:640px){.wa-fab{padding:14px;right:14px;bottom:14px}.wa-fab span{display:none}}
 .legal a{color:inherit;margin-right:14px}
+.btn.mob{display:none}@media(max-width:960px){.btn.mob{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -212,7 +213,7 @@ body.de [data-en],body.es [data-en]{display:none!important}
     <a class="lk" href="demos/"><span data-en>Demos</span><span data-es>Demos</span><span data-de>Demos</span></a>
     <a class="lk" href="#process"><span data-en>Process</span><span data-es>Proceso</span><span data-de>Ablauf</span></a>
     <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div>
-    <a class="navcta" href="#contact"><span data-en>Get a demo</span><span data-es>Pide una demo</span><span data-de>Demo anfragen</span></a>
+    <a class="navcta" href="agenda/"><span data-en>Get a demo</span><span data-es>Pide una demo</span><span data-de>Demo anfragen</span></a>
   </nav>
 </div></header>
 
@@ -226,12 +227,13 @@ body.de [data-en],body.es [data-en]{display:none!important}
       <p class="lead" data-en>We build AI-powered brand activations, custom software and AI sales automation — live in weeks, at a fraction of European agency cost.</p><p class="lead" data-es>Creamos activaciones de marca con IA, software a medida y automatización de ventas con IA — en línea en semanas, a una fracción del costo de una agencia europea.</p>
       <p class="lead" data-de>Wir entwickeln KI-gestützte Markenaktivierungen, individuelle Software und KI-Vertriebsautomatisierung — live in wenigen Wochen, zu einem Bruchteil europäischer Agenturkosten.</p>
       <div class="btns">
-        <a class="btn p" href="#contact"><span data-en>Book a 15-min demo</span><span data-es>Agenda una demo de 15 min</span><span data-de>15-Min.-Demo buchen</span> →</a>
+        <a class="btn p" href="agenda/"><span data-en>Book a free demo</span><span data-es>Agenda una demo gratis</span><span data-de>Kostenlose Demo buchen</span> →</a>
+        <a class="btn g mob" href="demos/"><span data-en>See our demos</span><span data-es>Ver nuestros demos</span><span data-de>Unsere Demos ansehen</span></a>
         <a class="btn g" href="demo/"><span data-en>🎄 Try the live AI demo</span><span data-es>🎄 Prueba la demo con IA</span><span data-de>🎄 Live-KI-Demo testen</span></a>
       </div>
       <div class="trust">
         <div><b class="cnt" data-to="4">0</b><span data-en>products in production</span><span data-es>productos en producción</span><span data-de>Produkte live</span></div>
-        <div><b><span class="cnt" data-to="6">0</span> wk</b><span data-en>max. to launch</span><span data-es>máx. para lanzar</span><span data-de>max. bis zum Launch</span></div>
+        <div><b><span class="cnt" data-to="6">0</span> <i style="font-style:normal" data-en>wk</i><i style="font-style:normal" data-es>sem</i><i style="font-style:normal" data-de>Wo.</i></b><span data-en>max. to launch</span><span data-es>máx. para lanzar</span><span data-de>max. bis zum Launch</span></div>
         <div><b><span class="cnt" data-to="100">0</span>%</b><span data-en>code ownership for you</span><span data-es>del código es tuyo</span><span data-de>Code-Eigentum für Sie</span></div>
       </div>
     </div>
@@ -401,7 +403,8 @@ body.de [data-en],body.es [data-en]{display:none!important}
     <p data-en>Tell us about your next campaign or system. We show you a live prototype and a fixed quote.</p><p data-es>Cuéntanos tu próxima campaña o sistema. Te mostramos un prototipo en vivo y una cotización a precio fijo.</p>
     <p data-de>Erzählen Sie uns von Ihrer nächsten Kampagne. Wir zeigen Ihnen einen Live-Prototyp und ein Festpreisangebot.</p>
     <div class="btns">
-      <a class="btn p" href="https://wa.me/51986788274" target="_blank" rel="noopener">WhatsApp →</a>
+      <a class="btn p" href="agenda/"><span data-en>Book a call</span><span data-es>Agenda una llamada</span><span data-de>Termin buchen</span></a>
+      <a class="btn g" href="https://wa.me/51986788274" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn g" href="https://www.linkedin.com/company/misoftware360/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>

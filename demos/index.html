@@ -32,7 +32,8 @@ h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 22px}
 @media(min-width:801px) and (max-width:1059px){.dem .c:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(min-width:1060px){.dem .c:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr}.dem{grid-template-columns:repeat(3,1fr)}.dem .bd{padding:20px}.dem h3{font-size:22px}.dem .bd p{font-size:16px}.dem .bd .addr{font-size:14px}.dem .btn{padding:12px 11px;font-size:15px}.dem .b{flex-wrap:nowrap;gap:8px;white-space:nowrap}}
 .c .im{aspect-ratio:16/8;overflow:hidden;background:#0b1430}.c .im img{height:100%;object-fit:cover;object-position:left top}.c .im.m{background:#e6b83f}.c .im.m img{object-fit:contain;object-position:center}
-.ask{margin:72px 0;padding:36px;border-radius:24px;background:var(--y);color:#14161a;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ask h2{margin:0 0 4px}.ask .btn{background:#14161a;color:#fff}
+.ask{margin:72px 0;padding:36px;border-radius:24px;background:var(--y);color:#14161a;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ask h2{margin:0 0 4px}.ask .btn{background:#14161a;color:#fff;border-color:#14161a}.ask .btn.o{background:none;color:#14161a}
+.ag{color:var(--y);font-weight:600;text-decoration:underline;text-underline-offset:5px;display:inline-block}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}footer a{text-decoration:underline;margin-left:14px}
 [data-es],[data-de]{display:none}body.es [data-es],body.de [data-de]{display:revert}body.es [data-en],body.de [data-en]{display:none}
 @media(max-width:800px){.g{grid-template-columns:1fr}h1{padding-top:44px}.lead{margin-bottom:34px}.bd{padding:22px}}
@@ -44,7 +45,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <div class="lang"><button id="b-en" class="on" onclick="setLang('en')">EN</button><button id="b-de" onclick="setLang('de')">DE</button><button id="b-es" onclick="setLang('es')">ES</button></div></div></header>
 <main class="w">
 <h1><span data-en>Try our software before you buy</span><span data-es>Pruebe nuestro software antes de comprar</span><span data-de>Testen Sie unsere Software vor dem Kauf</span></h1>
-<p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span></p>
+<p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span> <a class="ag" href="../agenda/"><span data-en>Or book a call and we will show you</span><span data-es>O agende una llamada y se lo mostramos</span><span data-de>Oder buchen Sie einen Termin mit uns</span></a></p>
 
 <!-- Para agregar un demo: copiar un <article class="c"> y cambiar imagen (1100 x 619), textos y link -->
 <div class="g dem">
@@ -123,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <div class="b"><a class="btn" href="https://elcausa.pe/"><span data-en>Visit elcausa.pe</span><span data-es>Visitar elcausa.pe</span><span data-de>elcausa.pe besuchen</span></a></div></div></article></div>
 
 <section class="ask"><div><h2><span data-en>Need something different?</span><span data-es>¿Necesita algo distinto?</span><span data-de>Brauchen Sie etwas anderes?</span></h2><p><span data-en>Tell us how your business works and we will show you a demo.</span><span data-es>Cuéntenos cómo trabaja su negocio y le mostramos un demo.</span><span data-de>Erzählen Sie uns von Ihrem Betrieb und wir zeigen Ihnen eine Demo.</span></p></div>
-<a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20quiero%20un%20demo%20para%20mi%20negocio."><span data-en>Message us on WhatsApp</span><span data-es>Escribir por WhatsApp</span><span data-de>Per WhatsApp schreiben</span></a></section>
+<div class="b" style="margin:0"><a class="btn" href="../agenda/"><span data-en>Book a call</span><span data-es>Agendar una llamada</span><span data-de>Termin buchen</span></a><a class="btn o" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20quiero%20un%20demo%20para%20mi%20negocio."><span data-en>Message us on WhatsApp</span><span data-es>Escribir por WhatsApp</span><span data-de>Per WhatsApp schreiben</span></a></div></section>
 </main>
 <footer><div class="w">© 2026 Mi Software 360 <a href="../impressum.html">Impressum</a><a href="../datenschutz.html"><span data-en>Privacy</span><span data-es>Privacidad</span><span data-de>Datenschutz</span></a></div></footer>
 <script>
