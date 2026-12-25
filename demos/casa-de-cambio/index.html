@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de casa de cambio | Mi Software 360</title>
+<meta name="description" content="Tipo de cambio, calculadora, caja por moneda y ganancia del día. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para casas de cambio">
+<meta property="og:description" content="Tipo de cambio, calculadora, caja por moneda y ganancia del día. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/casa-de-cambio/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/casa-de-cambio/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Figtree,system-ui,sans-serif;--bg:#edf1ee;--ink:#10201a;--mut:#4d5f57;--line:#d0dad4;--pri:#0a7045;--soft:#e3f2ea;--nav:#fff;--nav-ink:#10201a;--nav-mut:#4d5f57;--nav-on:#e3f2ea;--bdg:#ffc93c;--r:14px;--com:#0a7045;--ven:#1c49b8}
+.app .nav{border-bottom:1px solid var(--line)}
+@media(max-width:900px){.app .links{border-top:1px solid var(--line)}}
+.vt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+/* pizarra */
+.piz{background:#0b0d0c;border:9px solid #23292a;border-radius:14px;color:#fff;padding:18px 20px 20px;box-shadow:inset 0 0 0 2px #000}
+.piz table{border-spacing:0}.piz th{color:#c5cdc8;font-size:17px;padding-bottom:10px}.piz td{border-color:#262c29;padding:12px 8px 12px 0}
+.piz .m{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;line-height:1.15}.piz .m img{width:38px;height:38px;flex:none}.piz .m small{display:block;font-size:14px;font-weight:400;color:#b3bdb7}
+.led{font:400 30px/1 Dseg;letter-spacing:.08em;color:#ffb21a;text-shadow:0 0 12px rgba(255,160,20,.55);background:none;padding:9px 6px;border-radius:6px;white-space:nowrap}
+button.led:hover{background:#1c211f}.piz :focus-visible{outline-color:#ffb21a}
+.piz .led.v{color:#ff6a4d;text-shadow:0 0 12px rgba(255,90,60,.5)}
+/* calculadora */
+.lad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.lad button{padding:12px 10px;font-weight:700;text-align:center;line-height:1.2;min-height:62px}.lad small{display:block;font-weight:500}
+.lad button[aria-pressed=true].c{background:var(--com);color:#fff}.lad button[aria-pressed=true].v{background:var(--ven);color:#fff}
+.mons{display:flex;gap:8px;flex-wrap:wrap}.mons button{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:99px;padding:5px 14px 5px 6px;font-weight:700;min-height:44px}.mons img{width:28px;height:28px}.mons button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.ent{position:relative}.ent input{font-size:27px!important;font-weight:800!important;height:66px;padding-left:66px!important;text-align:right}.ent span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mut);font-size:18px}
+.res{border-radius:12px;padding:15px 16px;color:#fff;background:var(--com)}.res.v{background:var(--ven)}.res b{font-size:31px;line-height:1.1;display:block;letter-spacing:-.02em}.res p{opacity:.95}
+.dot{display:inline-grid;place-items:center;min-width:66px;padding:3px 9px;border-radius:7px;font-size:14px;font-weight:700;color:#fff;background:var(--com)}.dot.v{background:var(--ven)}.dot.x{background:#6d7772}
+.mon{display:flex;align-items:center;gap:12px}.mon img{width:34px;height:34px}
+/* pantalla para TV */
+body[data-v=tv]{background:#0b0d0c}body[data-v=tv] .strip,body[data-v=tv] .nav{display:none!important}body[data-v=tv] main{max-width:none;padding:3vmin 4vmin;min-height:100vh;display:flex;flex-direction:column}
+.tv{color:#fff;flex:1;display:flex;flex-direction:column;gap:2vmin}.tv header{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:clamp(20px,4vmin,48px);font-weight:800}
+.tv table{flex:1}.tv th{color:#c5cdc8;font-size:clamp(18px,3.4vmin,40px)}.tv td{border-color:#262c29;padding:1vmin 1vmin 1vmin 0}.tv .m{display:flex;align-items:center;gap:2vmin;font-weight:800;font-size:clamp(18px,4.4vmin,56px);line-height:1.1}.tv .m img{width:clamp(34px,8vmin,96px)}.tv .m small{display:block;font-size:.55em;font-weight:400;color:#b3bdb7}.tv .led{font-size:clamp(20px,min(9vmin,6.4vw),120px);padding:0}
+.tv .btn{background:#1c211f;color:#fff;border-color:#3b4541;font-size:16px}
+@media(max-width:1100px){.vt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.piz{padding:12px}.led{font-size:21px;padding:9px 2px}.piz .m{font-size:16px;gap:8px}.piz .m img{width:28px;height:28px}.piz .m small{font-size:13px}.piz td{padding-right:2px}.tv .m small{display:none}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

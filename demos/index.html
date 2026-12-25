@@ -25,16 +25,16 @@ header{border-bottom:1px solid var(--line)}header .w{display:flex;justify-conten
 h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.04em;font-weight:900;padding-top:64px;max-width:15ch;text-wrap:balance}
 .lead{color:var(--muted);font-size:19px;max-width:56ch;margin:18px 0 48px}
 h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 22px}
-.main{display:grid;grid-template-columns:1.35fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;align-items:center}
-.main .im{align-self:stretch;background:#f1f5f3;display:flex;align-items:center;padding:18px}
-.main+.main{margin-top:22px}.main .im.d{background:#06080f;padding:0}.bd{padding:28px}h3{font-size:25px;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}.bd p{color:var(--muted)}
+.bd{padding:28px}h3{font-size:25px;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}.bd p{color:var(--muted)}
 .addr{font-size:15px;color:var(--txt)!important;margin-top:12px;overflow-wrap:anywhere}
 .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid var(--line)}.btn.p{background:var(--y);color:#14161a;border-color:var(--y)}.btn:hover{filter:brightness(1.12)}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.c{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.c .im{aspect-ratio:16/8;overflow:hidden;background:#0b1430}.c .im img{height:100%;object-fit:cover;object-position:left top}.c .im.m{background:#e6b83f}.c .im.m img{object-fit:contain;object-position:center}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.c{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.dem{margin-top:0}.dem .c{display:flex;flex-direction:column}.dem .bd{flex:1;display:flex;flex-direction:column}.dem .b{margin-top:auto;padding-top:20px}.dem .im{display:block;aspect-ratio:16/9}
+@media(min-width:1060px){.dem{grid-template-columns:repeat(3,1fr)}.dem .bd{padding:20px}.dem h3{font-size:22px}.dem .bd p{font-size:16px}.dem .bd .addr{font-size:14px}.dem .btn{padding:12px 11px;font-size:15px}.dem .b{flex-wrap:nowrap;gap:8px;white-space:nowrap}}
+.c .im{aspect-ratio:16/8;overflow:hidden;background:#0b1430}.c .im img{height:100%;object-fit:cover;object-position:left top}.c .im.m{background:#e6b83f}.c .im.m img{object-fit:contain;object-position:center}
 .ask{margin:72px 0;padding:36px;border-radius:24px;background:var(--y);color:#14161a;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ask h2{margin:0 0 4px}.ask .btn{background:#14161a;color:#fff}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}footer a{text-decoration:underline;margin-left:14px}
 [data-es],[data-de]{display:none}body.es [data-es],body.de [data-de]{display:revert}body.es [data-en],body.de [data-en]{display:none}
-@media(max-width:800px){.main,.g{grid-template-columns:1fr}h1{padding-top:44px}.lead{margin-bottom:34px}.bd{padding:22px}}
+@media(max-width:800px){.g{grid-template-columns:1fr}h1{padding-top:44px}.lead{margin-bottom:34px}.bd{padding:22px}}
 @media(max-width:420px){.logo{font-size:17px;gap:8px}.lang button{padding:8px 9px}.btn{width:100%;text-align:center}}
 </style>
 </head>
@@ -45,23 +45,53 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <h1><span data-en>Try our software before you buy</span><span data-es>Pruebe nuestro software antes de comprar</span><span data-de>Testen Sie unsere Software vor dem Kauf</span></h1>
 <p class="lead"><span data-en>Open each demo on your phone or computer. No account needed.</span><span data-es>Abra cada demo desde su celular o computadora. No necesita crear una cuenta.</span><span data-de>Öffnen Sie jede Demo auf dem Handy oder am Computer. Ohne Konto.</span></p>
 
-<!-- Para agregar un demo: copiar un <article class="main"> y cambiar imagen, textos y link -->
-<article class="main"><a class="im" href="https://campamentos.misoftware360.com/" tabindex="-1" aria-hidden="true"><img src="campamentos.webp" alt=""></a><div class="bd">
+<!-- Para agregar un demo: copiar un <article class="c"> y cambiar imagen (1100 x 619), textos y link -->
+<div class="g dem">
+<article class="c"><a class="im" href="restaurante/" tabindex="-1" aria-hidden="true"><img src="restaurante.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Restaurant</span><span data-es>Restaurante</span><span data-de>Restaurant</span></h3>
+<p><span data-en>Table map, orders sent to the kitchen, menu and cash register.</span><span data-es>Mapa de mesas, comandas a cocina, carta con fotos y caja.</span><span data-de>Tischplan, Bestellungen an die Küche, Speisekarte und Kasse.</span></p>
+<p class="addr"><a href="restaurante/">misoftware360.com/demos/restaurante</a></p>
+<div class="b"><a class="btn p" href="restaurante/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20restaurante%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="hotel/" tabindex="-1" aria-hidden="true"><img src="hotel.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Hotel</span><span data-es>Hotel</span><span data-de>Hotel</span></h3>
+<p><span data-en>Key board, booking calendar, check-in, check-out and cash.</span><span data-es>Tablero de llaves, calendario de reservas, ingresos, salidas y caja.</span><span data-de>Schlüsselbrett, Buchungskalender, Check-in, Check-out und Kasse.</span></p>
+<p class="addr"><a href="hotel/">misoftware360.com/demos/hotel</a></p>
+<div class="b"><a class="btn p" href="hotel/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20hotel%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="bodega/" tabindex="-1" aria-hidden="true"><img src="bodega.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Corner shop</span><span data-es>Bodega o tienda</span><span data-de>Kleiner Laden</span></h3>
+<p><span data-en>Fast sales, store credit notebook, stock and daily profit.</span><span data-es>Venta rápida, cuaderno de fiados, stock y ganancia del día.</span><span data-de>Schneller Verkauf, Anschreibebuch, Lagerbestand und Tagesgewinn.</span></p>
+<p class="addr"><a href="bodega/">misoftware360.com/demos/bodega</a></p>
+<div class="b"><a class="btn p" href="bodega/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20bodega%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="grifo/" tabindex="-1" aria-hidden="true"><img src="grifo.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Petrol station</span><span data-es>Grifo</span><span data-de>Tankstelle</span></h3>
+<p><span data-en>Sales per pump, tank levels, fleet credit and shift closing.</span><span data-es>Despachos por surtidor, tanques, créditos a flotas y cuadre de turno.</span><span data-de>Verkäufe je Zapfsäule, Tankfüllstände, Flottenkredit und Schichtabrechnung.</span></p>
+<p class="addr"><a href="grifo/">misoftware360.com/demos/grifo</a></p>
+<div class="b"><a class="btn p" href="grifo/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20grifo%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="fabrica/" tabindex="-1" aria-hidden="true"><img src="fabrica.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Small factory</span><span data-es>Fábrica pequeña</span><span data-de>Kleine Fabrik</span></h3>
+<p><span data-en>Production by stage, raw materials, orders and real cost per unit.</span><span data-es>Producción por etapas, insumos, pedidos y costo real por unidad.</span><span data-de>Produktion nach Stufen, Rohstoffe, Aufträge und echte Stückkosten.</span></p>
+<p class="addr"><a href="fabrica/">misoftware360.com/demos/fabrica</a></p>
+<div class="b"><a class="btn p" href="fabrica/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20f%C3%A1brica%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="casa-de-cambio/" tabindex="-1" aria-hidden="true"><img src="casa-de-cambio.webp" alt="" loading="lazy"></a><div class="bd">
+<h3><span data-en>Currency exchange</span><span data-es>Casa de cambio</span><span data-de>Wechselstube</span></h3>
+<p><span data-en>Rate board, calculator, cash by currency and profit.</span><span data-es>Pizarra de tipo de cambio, calculadora, caja por moneda y ganancia.</span><span data-de>Kurstafel, Rechner, Kasse je Währung und Gewinn.</span></p>
+<p class="addr"><a href="casa-de-cambio/">misoftware360.com/demos/casa-de-cambio</a></p>
+<div class="b"><a class="btn p" href="casa-de-cambio/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20casa%20de%20cambio%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
+<article class="c"><a class="im" href="https://campamentos.misoftware360.com/" tabindex="-1" aria-hidden="true"><img src="campamentos.webp" alt="" loading="lazy"></a><div class="bd">
 <h3><span data-en>Camp management</span><span data-es>Gestión de campamentos</span><span data-de>Camp-Verwaltung</span></h3>
 <p><span data-en>Attendance with QR codes, meals, lodging, inventory and billing for several camps in one system.</span><span data-es>Asistencia con QR, raciones, hospedaje, inventario y cobros de varios campamentos en un solo sistema.</span><span data-de>Anwesenheit per QR-Code, Mahlzeiten, Unterkunft, Lager und Abrechnung für mehrere Camps in einem System.</span></p>
-<p class="addr">campamentos.misoftware360.com</p>
+<p class="addr"><a href="https://campamentos.misoftware360.com/">campamentos.misoftware360.com</a></p>
 <div class="b"><a class="btn p" href="https://campamentos.misoftware360.com/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20gesti%C3%B3n%20de%20campamentos%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
-
-<article class="main"><a class="im" href="https://mireyna.misoftware360.com/" tabindex="-1" aria-hidden="true"><img src="ventas.webp" alt=""></a><div class="bd">
+<article class="c"><a class="im" href="https://mireyna.misoftware360.com/" tabindex="-1" aria-hidden="true"><img src="ventas.webp" alt="" loading="lazy"></a><div class="bd">
 <h3><span data-en>Wholesale management</span><span data-es>Ventas por mayor</span><span data-de>Großhandel</span></h3>
 <p><span data-en>Orders by color and size, credit and collections, stock and reports for clothing wholesalers.</span><span data-es>Pedidos por color y talla, créditos y cobros, almacén y reportes para negocios de ropa.</span><span data-de>Bestellungen nach Farbe und Größe, Kredite und Zahlungen, Lager und Berichte für den Modegroßhandel.</span></p>
-<p class="addr">mireyna.misoftware360.com</p>
+<p class="addr"><a href="https://mireyna.misoftware360.com/">mireyna.misoftware360.com</a></p>
 <div class="b"><a class="btn p" href="https://mireyna.misoftware360.com/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a><a class="btn" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20el%20demo%20de%20ventas%20por%20mayor%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."><span data-en>Ask on WhatsApp</span><span data-es>Consultar por WhatsApp</span><span data-de>Per WhatsApp fragen</span></a></div></div></article>
-
-<article class="main"><a class="im d" href="../demo/" tabindex="-1" aria-hidden="true"><img src="creador-ia.webp" alt=""></a><div class="bd">
+<article class="c"><a class="im" href="../demo/" tabindex="-1" aria-hidden="true"><img src="creador-ia.webp" alt="" loading="lazy"></a><div class="bd">
 <h3><span data-en>AI design creator</span><span data-es>Creador de diseños con IA</span><span data-de>KI-Design-Creator</span></h3>
 <p><span data-en>For brand campaigns: customers describe an idea and AI turns it into a design.</span><span data-es>Para campañas de marca: el cliente describe una idea y la IA la convierte en un diseño.</span><span data-de>Für Markenkampagnen: Kunden beschreiben eine Idee, die KI macht daraus ein Design.</span></p>
 <div class="b"><a class="btn p" href="../demo/"><span data-en>Open demo</span><span data-es>Ver demo</span><span data-de>Demo öffnen</span></a></div></div></article>
+</div>
 
 <h2><span data-en>Already in use</span><span data-es>Ya en funcionamiento</span><span data-de>Bereits im Einsatz</span></h2>
 <div class="g" style="margin-top:0"><article class="c"><div class="im"><img src="hotel-ia.webp" alt="" loading="lazy"></div><div class="bd"><h3>Hotel-IA</h3>

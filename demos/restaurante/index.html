@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de restaurante | Mi Software 360</title>
+<meta name="description" content="Mesas, comandas a cocina, carta y caja en un solo sistema. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para restaurantes">
+<meta property="og:description" content="Mesas, comandas a cocina, carta y caja en un solo sistema. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/restaurante/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/restaurante/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Bricolage,system-ui,sans-serif;--bg:#e9edf3;--ink:#14213a;--mut:#546079;--line:#d3dae5;--pri:#c5281c;--soft:#fdeae7;--nav:#14213a;--nav-mut:#b4c0d6;--r:12px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+/* plano del salón */
+.plano{position:relative;aspect-ratio:100/57;border-radius:16px;overflow:hidden;background:#dfc9a6;background-image:repeating-linear-gradient(0deg,rgba(110,70,20,.13) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(110,70,20,.08) 0 1px,transparent 1px 150px);border:6px solid #14213a}
+.terr{position:absolute;inset:0 0 0 68.5%;background:#b9d7c8;background-image:linear-gradient(rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.4) 2px,transparent 2px);background-size:38px 38px;border-left:6px solid #14213a}
+.zl{position:absolute;font-weight:700;font-size:15px;color:#14213a;opacity:.75;left:14px;bottom:8px}
+.mesa{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)/57*100%);width:calc(13.4%*var(--w,1));transform:translate(-50%,-50%);color:var(--ink)}
+.mesa svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 2px rgba(60,35,5,.3))}
+.mesa .s{fill:#7b5a33}.mesa .t{fill:#fff;stroke:#14213a;stroke-width:2.5}
+.mesa.oc .t{fill:#14213a}.mesa.oc{color:#fff}.mesa.li .t{fill:#0b7a43;stroke:#fff}.mesa.li{color:#fff}
+.mesa>span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15;font-size:13px;font-weight:600}
+.mesa b{font-size:25px;font-weight:800;line-height:1}
+.mesa:hover .t{stroke-width:5}.mesa:focus-visible{outline-offset:6px;border-radius:12px}
+.ley{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--mut)}.ley i{display:inline-block;width:15px;height:15px;border-radius:4px;border:2px solid #14213a;background:#fff;vertical-align:-2px;margin-right:7px}
+.ley .o{background:#14213a}.ley .l{background:#0b7a43;border-color:#0b7a43}
+/* carta con fotos */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.tile{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.tile img,.noimg{aspect-ratio:4/2.7;width:100%;object-fit:cover}.noimg{display:grid;place-items:center;background:var(--soft);color:var(--pri);font-size:30px}
+.tile span{padding:10px 12px 12px;display:grid;gap:3px;line-height:1.25;font-weight:600;flex:1;align-content:space-between}.tile span b{font-size:18px}
+.tile:hover{border-color:var(--pri)}.tile:active{transform:scale(.98)}
+.tile[disabled]{cursor:not-allowed}.tile[disabled] img{filter:grayscale(1) opacity(.5)}.tile[disabled] em{position:absolute;top:10px;left:10px}
+.tile .q{position:absolute;top:8px;right:8px;background:var(--pri);color:#fff;border-radius:99px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:800;padding:0 8px;font-size:16px}
+.ped{position:sticky;top:86px}.ped .list>li{align-items:flex-start}
+.nt{color:var(--pri);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.irp{display:none}
+@media(min-width:1101px){body[data-v=mesa] .lay{grid-template-columns:minmax(0,1fr) 370px}}
+/* cocina */
+body[data-v=cocina]{--bg:#2b323d;background:#2b323d}body[data-v=cocina] main>.hd{color:#fff}body[data-v=cocina] main>.hd .sub{color:#c3ccd9}
+.riel{height:18px;border-radius:6px;background:linear-gradient(#f2f5f8,#a4aebb 45%,#75808f);margin-bottom:-7px;position:relative;z-index:2;box-shadow:0 5px 8px rgba(0,0,0,.35)}
+.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:26px 18px;align-items:start;padding:0 12px}
+.com{background:#fff;padding:24px 18px 18px;box-shadow:0 8px 14px rgba(0,0,0,.3);display:grid;gap:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px));padding-bottom:28px}
+.com h2{font-size:26px}.com li{display:flex;gap:10px;font-size:19px;font-weight:700;line-height:1.25;padding:5px 0}.com li small{display:block;color:var(--pri);font-size:15px;font-weight:600}
+.com.li{background:#dff4e8}
+.cart td img{width:64px;height:46px;object-fit:cover;border-radius:8px}.cart input{width:108px;text-align:right}
+@media(max-width:1100px){.lay{grid-template-columns:minmax(0,1fr)}.ped{position:static}.irp{display:flex;position:sticky;bottom:78px;z-index:10;margin-top:16px;box-shadow:0 6px 18px rgba(20,33,58,.3)}}
+@media(min-width:901px) and (max-width:1100px){.irp{bottom:16px}}
+@media(max-width:700px){
+ .plano{aspect-ratio:57/104}.terr{inset:68.5% 0 0 0;border-left:0;border-top:6px solid #14213a}
+ .mesa{left:calc(var(--y)/57*100%);top:calc(var(--x)*1%);width:calc(24%*var(--w,1))}
+ .zl{bottom:auto;top:5px}.tiles{grid-template-columns:1fr 1fr;gap:10px}
+ .cart th:first-child,.cart td:first-child{display:none}.cart input{width:84px}
+}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

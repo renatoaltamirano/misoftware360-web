@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de grifo | Mi Software 360</title>
+<meta name="description" content="Despachos por surtidor, tanques, créditos a flotas y cuadre de turno. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para grifos">
+<meta property="og:description" content="Despachos por surtidor, tanques, créditos a flotas y cuadre de turno. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/grifo/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/grifo/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Archivo,system-ui,sans-serif;--bg:#eceff4;--ink:#10182c;--mut:#525d73;--line:#d3d9e4;--pri:#1440c4;--soft:#e6ecfd;--nav:#1440c4;--nav-mut:#c6d3ff;--nav-on:#0c2c8c;--r:8px}
+h1,h2,.brand{font-stretch:112%}
+.pis{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}
+/* tótem de precios */
+.totem{background:#1440c4;color:#fff;border-radius:12px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:9px;position:relative;margin-bottom:46px}
+.totem:after{content:"";position:absolute;top:100%;left:18%;right:18%;height:46px;background:linear-gradient(90deg,#9aa4b6 0 14%,transparent 14% 86%,#9aa4b6 86%)}
+.totem h2{font-size:21px;font-weight:800;text-align:center;margin-bottom:4px;overflow-wrap:anywhere}
+.totem li{background:#070b16;border-radius:6px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-left:9px solid var(--c)}
+.totem li span{font-weight:700;font-size:15px;line-height:1.1}.totem li small{display:block;font-weight:400;color:#b7c0d4;font-size:13px}.totem li b{font:400 23px Dseg;letter-spacing:.07em;color:#ffc93c}
+/* pista */
+.pista{background:#565d69;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:7px 7px;border-radius:12px;padding:0 20px 22px;overflow:hidden}
+.techo{height:44px;margin:0 -20px 22px;background:linear-gradient(#fff 0 58%,#ffc400 58% 78%,#1440c4 78%);}
+.isl{display:grid;gap:22px}.is{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative;padding:14px;border-radius:12px;border:4px solid #ffc400;background:rgba(255,255,255,.07)}
+.lado{display:grid;grid-template-columns:148px minmax(0,1fr);gap:14px;width:100%;color:#fff;border-radius:10px;padding:10px}
+.lado:hover{background:rgba(255,255,255,.1)}.pista :focus-visible{outline-color:#fff}
+.maq{align-self:start;background:linear-gradient(90deg,#dfe4ec,#fff 30%,#d3dae5);border-radius:10px 10px 4px 4px;padding:9px 9px 12px;color:#10182c;border-bottom:7px solid #1440c4;box-shadow:0 7px 10px rgba(0,0,0,.3)}
+.maq p{font-weight:800;display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.lcd{background:#0a1a12;border-radius:5px;padding:7px 8px;color:#7dffb0;font:400 19px/1.4 Dseg;letter-spacing:.07em;text-align:right;display:grid}.lcd small{letter-spacing:0;font:500 13px/1.2 var(--font);color:#a4c9b3;text-align:left}
+.man{display:flex;gap:5px;margin-top:8px}.man i{flex:1;height:9px;border-radius:3px;background:var(--c)}
+.inf{display:grid;align-content:space-between;gap:8px;min-width:0}.inf .st{font-weight:800;font-size:18px;line-height:1.15}.inf p{font-size:15px;line-height:1.3}
+.auto{width:100%;max-width:170px;height:auto;justify-self:end}
+.lado .tag{justify-self:start}
+.on .lcd{box-shadow:0 0 0 3px #7dffb0}
+.pc{background:#ffc400;color:#10182c;border-radius:7px;font-weight:800;padding:9px 12px;text-align:center}
+/* tanques */
+.tq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tq section>svg{width:100%;height:auto;margin:6px 0 10px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pr button{border:2px solid var(--line);border-left:10px solid var(--c);border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.25}.pr button span{display:block;font-weight:500;color:var(--mut)}.pr button[aria-pressed=true]{border-color:var(--c);background:var(--soft)}
+.punto{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.cf{width:112px!important;text-align:right}
+@media(max-width:1240px){.lado{grid-template-columns:1fr}.auto{display:none}}
+@media(max-width:900px){.pis{grid-template-columns:minmax(0,1fr)}.totem{margin-bottom:0}.totem:after{display:none}.totem ul{display:grid;grid-template-columns:1fr 1fr;gap:9px}.totem li b{font-size:20px}}
+@media(max-width:620px){.pista{padding:0 10px 14px}.techo{margin:0 -10px 14px}.is{padding:6px;gap:8px}.isl{gap:14px}.lado{padding:6px}.lcd{font-size:16px}.tq{grid-template-columns:minmax(0,1fr)}.totem li{padding:7px 8px}.totem li span{font-size:14px}.totem li b{font-size:17px}.inf .st{font-size:16px}.inf p{font-size:14px}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
