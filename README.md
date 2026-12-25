@@ -21,7 +21,7 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 ### Conectar la agenda con Google Calendar
 `agenda/google-calendar.gs` muestra solo las horas libres del equipo y guarda la cita al instante, con invitación por correo. Está probado con calendarios simulados; para activarlo:
 
-1. Cada persona comparte su calendario ("ver solo libre u ocupado") con la cuenta que guardará las citas.
+1. Usar la cuenta cuyo calendario guardará las citas. Si atiende alguien más, comparte el suyo ("ver solo libre u ocupado") con esa cuenta.
 2. Con esa cuenta, en script.google.com: proyecto nuevo y pegar el archivo.
 3. En la configuración del proyecto, llenar las propiedades `EQUIPO` y `MEET` (no ponerlas en este repositorio, es público).
 4. Ejecutar `preparar` y aceptar los permisos. Repetirlo cada vez que alguien nuevo comparta su calendario.

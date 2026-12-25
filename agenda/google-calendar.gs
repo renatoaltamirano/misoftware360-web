@@ -3,11 +3,11 @@
  * Se pega en script.google.com con la cuenta que guardará las citas. Pasos en el README.
  *
  * Propiedades del script (no van en este archivo porque el repositorio es público):
- *   EQUIPO  David=correo@ejemplo.com, Joao=correo@ejemplo.com   (en orden de preferencia)
+ *   EQUIPO  Nombre=correo@ejemplo.com   (si son varios, separados por comas y en orden de preferencia)
  *   MEET    enlace fijo de las videoconferencias
- *   CITAS   lo llena preparar(): calendario donde se guardan las citas
  *
- * Una hora se ofrece si al menos una persona del equipo está libre. La cita la recibe la primera que lo esté.
+ * Las citas se guardan en el calendario de la primera persona de EQUIPO.
+ * Con varias personas, una hora se ofrece si al menos una está libre y la cita la recibe la primera que lo esté.
  */
 const HORARIO = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] }; // hora de Lima; 0 = domingo
 const FERIADOS = ['01-01', '05-01', '06-07', '06-29', '07-23', '07-28', '07-29', '08-06', '08-30', '10-08', '11-01', '12-08', '12-09', '12-25', '2027-03-25', '2027-03-26', '2028-04-13', '2028-04-14'];
@@ -15,11 +15,11 @@ const ANTICIPACION = 3, DIAS = 10, MINUTOS = { video: 30, call: 15 }, MAX_POR_DI
 
 const prop = k => PropertiesService.getScriptProperties().getProperty(k) || '';
 const equipo = () => prop('EQUIPO').split(',').map(x => x.split('=').map(y => y.trim())).filter(x => x[1]).map(([nombre, correo]) => ({ nombre, correo }));
+const calCitas = () => CalendarApp.getCalendarById(equipo()[0].correo);
 const responder = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
-/* Ejecutar una vez, y otra vez cuando alguien nuevo comparta su calendario: crea el calendario de citas y pide los permisos */
+/* Ejecutar una vez, y otra vez cuando alguien nuevo comparta su calendario: pide los permisos y dice qué calendarios ve */
 function preparar() {
-  if (!prop('CITAS')) PropertiesService.getScriptProperties().setProperty('CITAS', CalendarApp.createCalendar('Citas Mi Software 360', { timeZone: 'America/Lima' }).getId());
   equipo().forEach(p => { if (!CalendarApp.getCalendarById(p.correo)) try { CalendarApp.subscribeToCalendar(p.correo) } catch (e) { } });
   const { por, faltan } = ocupado(Date.now(), Date.now() + 14 * 864e5);
   Logger.log('Veo el calendario de: ' + (Object.keys(por).join(', ') || 'nadie') + (faltan.length ? '. Falta que comparta el suyo: ' + faltan.join(', ') : '. Todo listo'));
@@ -41,9 +41,9 @@ function ocupado(a, b) {
   const por = {}, faltan = [], d = new Date(a), h = new Date(b);
   equipo().forEach(p => {
     const c = CalendarApp.getCalendarById(p.correo); if (!c) { faltan.push(p.nombre); return }
-    por[p.nombre] = c.getEvents(d, h).filter(x => x.getTransparency() !== CalendarApp.EventTransparency.TRANSPARENT && x.getMyStatus() !== CalendarApp.GuestStatus.NO).map(x => [+x.getStartTime(), +x.getEndTime()]);
+    por[p.nombre] = c.getEvents(d, h).filter(x => !x.getTag('clave') && x.getTransparency() !== CalendarApp.EventTransparency.TRANSPARENT && x.getMyStatus() !== CalendarApp.GuestStatus.NO).map(x => [+x.getStartTime(), +x.getEndTime()]);
   });
-  const citas = CalendarApp.getCalendarById(prop('CITAS')).getEvents(d, h);
+  const citas = calCitas().getEvents(d, h).filter(x => x.getTag('clave'));
   citas.forEach(x => { const q = x.getTag('quien'); if (por[q]) por[q].push([+x.getStartTime(), +x.getEndTime()]) });
   return { por, faltan, citas };
 }
@@ -67,13 +67,15 @@ function doPost(e) {
     const { por, citas } = ocupado(T[0], T[T.length - 1] + 36e5), quien = quienPuede(por, t), clave = tipo === 'video' ? correo : tel, hoy = new Date().toISOString().slice(0, 10);
     if (!quien) return responder({ ok: false, error: 'ocupado' });
     if (citas.filter(c => c.getTag('clave') === clave).length >= MAX_POR_PERSONA || citas.filter(c => c.getTag('creada') === hoy).length >= MAX_POR_DIA) return responder({ ok: false, error: 'limite' });
-    const ev = CalendarApp.getCalendarById(prop('CITAS')).createEvent(`${tipo === 'video' ? 'Videoconferencia' : 'Llamada'}: ${nombre}${negocio ? `, ${negocio}` : ''}`, new Date(t), new Date(t + MINUTOS[tipo] * 6e4), {
+    const E = equipo(), persona = E.find(p => p.nombre === quien), aviso = Math.floor((t - Date.now()) / 6e4) - 5, ev = calCitas().createEvent(`${tipo === 'video' ? 'Videoconferencia' : 'Llamada'}: ${nombre}${negocio ? `, ${negocio}` : ''}`, new Date(t), new Date(t + MINUTOS[tipo] * 6e4), {
       location: tipo === 'video' ? prop('MEET') : `Llamar al ${tel}`,
       description: [ver && `Quiere ver: ${ver}`, tipo === 'video' ? `Enlace: ${prop('MEET')}` : `Teléfono: ${tel}`, `Le atiende ${quien}, de Mi Software 360.`, 'Agendado en misoftware360.com/agenda'].filter(Boolean).join('\n'),
-      guests: [equipo().find(p => p.nombre === quien).correo, ...(tipo === 'video' ? [correo] : [])].join(','), sendInvites: true
+      guests: [persona !== E[0] && persona.correo, tipo === 'video' && correo].filter(Boolean).join(','), sendInvites: true
     });
     ev.setTag('quien', quien).setTag('clave', clave).setTag('creada', hoy);
-    ev.setGuestsCanInviteOthers(false); ev.setGuestsCanSeeGuests(false); ev.addPopupReminder(10); ev.addEmailReminder(60);
+    ev.setGuestsCanInviteOthers(false); ev.setGuestsCanSeeGuests(false); 
+    /* aviso a los 5 minutos de agendada, y recordatorios antes de la cita */
+    ev.removeAllReminders(); ev.addEmailReminder(aviso); ev.addPopupReminder(aviso); ev.addEmailReminder(60); ev.addPopupReminder(10);
     return responder({ ok: true, quien });
   } catch (err) { console.error(err); return responder({ ok: false, error: 'servidor' }) } finally { try { lock.releaseLock() } catch (x) { } }
 }
