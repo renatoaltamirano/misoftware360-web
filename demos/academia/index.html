@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de academia | Mi Software 360</title>
+<meta name="description" content="Asistencia en un toque, horarios, pensiones, notas y avisos al apoderado. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para academias">
+<meta property="og:description" content="Asistencia en un toque, horarios, pensiones, notas y avisos al apoderado. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/academia/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/academia/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Gabarito,system-ui,sans-serif;--bg:#eef0f3;--ink:#1f2a33;--mut:#55616b;--line:#d3d8de;--pri:#c93a2b;--soft:#fdebe7;--nav:#c93a2b;--nav-ink:#fff;--nav-mut:#ffd9d2;--nav-on:#8f2115;--bdg:#ffe27a;--r:12px}
+body{background-image:linear-gradient(#d9e2ea 1px,transparent 1px),linear-gradient(90deg,#d9e2ea 1px,transparent 1px);background-size:26px 26px}
+h1{font-weight:800}
+/* pizarra del salón */
+.pza{background:#234a3d;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(255,255,255,.07),transparent 50%);border:12px solid #a9713c;border-bottom-width:20px;border-radius:8px;color:#fff;padding:20px 26px;font-family:Patrick;display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;position:relative;margin-bottom:24px}
+.pza:after{content:"";position:absolute;bottom:-15px;right:60px;width:60px;height:8px;border-radius:3px;background:#fff;box-shadow:-80px 0 0 -1px #ffe27a}
+.pza h2{font:400 36px/1.1 Patrick;letter-spacing:0}.pza p{font-size:22px;line-height:1.3}.pza .n{font-size:24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}.pza .n b{font-size:40px;font-weight:400;margin-right:6px}
+.aula{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cpt{background:#fff;border:2px solid #c4cbd2;border-bottom:12px solid #c99a63;border-radius:10px 10px 4px 4px;padding:12px 8px 10px;text-align:center;display:grid;justify-items:center;gap:4px;line-height:1.2;font-weight:600;width:100%;align-content:start}
+.cpt .cr{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e6eaee;font-weight:800;font-size:17px}.cpt em{font-style:normal;font-size:14px;font-weight:500;color:var(--mut)}
+.cpt.P{border-color:#2f8f5b;border-bottom-color:#2f8f5b;background:#edf9f1}.cpt.P .cr{background:#2f8f5b;color:#fff}.cpt.P em{color:#0b6b3c}
+.cpt.T{border-color:#d99a00;border-bottom-color:#d99a00;background:#fff8e2}.cpt.T .cr{background:#ffc93c}.cpt.T em{color:#7a4a00}
+.cpt.F{border-color:#c93a2b;border-bottom-color:#c93a2b;background:#fdecea}.cpt.F .cr{background:#c93a2b;color:#fff}.cpt.F em{color:#a8231b}
+.cpt:active{transform:scale(.96)}
+/* horario */
+.hor{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.hg{display:grid;grid-template-columns:64px repeat(6,minmax(134px,1fr));grid-auto-rows:34px;min-width:868px}
+.hg .d{font-weight:700;text-align:center;align-self:center}.hg .h{font-size:14px;color:var(--mut);text-align:right;padding-right:10px;transform:translateY(-9px)}.hg .l{border-top:1px solid #e6eaee;grid-column:2/-1}
+.blq{margin:1px 4px;border-radius:9px;padding:7px 10px;background:var(--f);border-left:6px solid var(--c);line-height:1.2;font-size:14px;overflow:hidden;z-index:1}.blq b{display:block;font-size:15px}
+/* carnet */
+.car{border:2px solid var(--ink);border-radius:14px;overflow:hidden;max-width:350px;margin:0 auto;width:100%;background:#fff}.car .to{background:#c93a2b;color:#fff;padding:10px 16px;font-weight:700;font-size:18px}.car .cu{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px}.car .fo{width:86px;height:104px;border-radius:8px;background:#fbd9d3;display:grid;place-items:center;font-size:34px;font-weight:800;color:#8f2115}.car .bc{height:34px;margin:0 16px 16px;background:repeating-linear-gradient(90deg,#1f2a33 0 2px,transparent 2px 5px,#1f2a33 5px 9px,transparent 9px 11px,#1f2a33 11px 12px,transparent 12px 16px)}
+.nt{width:62px!important;text-align:center;padding:6px 4px!important;min-height:42px!important}
+@media(max-width:900px){.aula{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.aula{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pza{border-width:8px;border-bottom-width:15px;padding:14px 16px}.pza h2{font-size:30px}.pza p{font-size:19px}.pza .n{gap:16px;font-size:20px}.pza .n b{font-size:32px}.pza:after{bottom:-12px}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

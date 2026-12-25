@@ -17,7 +17,7 @@ const K = (() => {
   const fecha = (s, o = { day: 'numeric', month: 'short' }) => deISO(s).toLocaleDateString('es-PE', o).replace('.', '');
   const fechaL = s => { const t = fecha(s, { weekday: 'long', day: 'numeric', month: 'long' }); return t[0].toUpperCase() + t.slice(1) };
   const semana = s => deISO(s).toLocaleDateString('es-PE', { weekday: 'short' }).replace('.', '').slice(0, 3);
-  const hora = t => new Date(t).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit' });
+  const hora = t => new Date(t).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\u00a0');
   const min = t => Math.max(0, Math.round((Date.now() - t) / 6e4));
   const hace = t => { const m = min(t); return m < 1 ? 'recién' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` };
   const tHoy = (i, n) => { const a = new Date(); a.setHours(0, 5, 0, 0); const f = Date.now() - 4 * 6e4, s = Math.min(f, Math.max(+a, f - 9 * 36e5)); return s + (f - s) * (i + .5) / n };

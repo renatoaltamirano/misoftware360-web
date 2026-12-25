@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de consultorio dental | Mi Software 360</title>
+<meta name="description" content="Agenda, ficha con odontograma, plan de tratamiento y pagos por partes. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para consultorios dentales">
+<meta property="og:description" content="Agenda, ficha con odontograma, plan de tratamiento y pagos por partes. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/dental/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/dental/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Lexend,system-ui,sans-serif;--bg:#f3f9fc;--ink:#0e2a3b;--mut:#4b6576;--line:#cfe1ea;--pri:#0b6fa4;--soft:#e2f2fa;--nav:#d3ebf6;--nav-ink:#0e2a3b;--nav-mut:#33566a;--nav-on:#fff;--bdg:#ffd23f;--r:20px}
+body{font-size:15.5px}h1,h2{font-weight:600}.b,b,.btn{font-weight:600}
+/* agenda */
+.ag{display:grid;grid-template-columns:78px repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:50px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ag .h{font-size:14px;color:var(--mut);padding:4px 8px;text-align:right;border-top:1px solid #e6f0f5}.ag .t{padding:12px 14px;font-weight:600;background:#eaf5fa}.ag .t small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.ag .v{border-top:1px solid #e6f0f5;border-left:1px solid #e6f0f5;width:100%;color:#a9cbdc;font-size:20px;text-align:center}.ag .v:hover,.ag .v:focus-visible{background:var(--soft);color:var(--pri)}
+.cit{margin:2px 4px;border-radius:12px;padding:5px 11px;line-height:1.22;background:#cfe9f7;border-left:6px solid #0b6fa4;overflow:hidden;z-index:1;display:block;font-size:14px;align-self:stretch}.cit b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cit:hover{filter:brightness(.96)}.cit.pend{background:#fff6da;border-left-color:#e0a100}.cit.sala{background:#0b6fa4;color:#fff;border-left-color:#2fd6b0}.cit.aten{background:#e8eef1;border-left-color:#9fb1bb;color:#47606f}.cit.falto{background:#fde6e3;border-left-color:#c4392e}
+/* odontograma */
+.odo{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px 2px}
+.di{display:grid;justify-items:center;border-radius:10px;padding:5px 0;font-size:14px;font-weight:600;color:var(--mut);width:100%}.di:hover{background:var(--soft)}.di svg{width:100%;max-width:50px;height:auto}.di.ab{align-content:start}.di.ab svg{transform:scaleY(-1);order:-1}
+.di:nth-child(8),.di:nth-child(24){border-right:2px solid var(--line);border-radius:10px 0 0 10px}.di:nth-child(n+17){margin-top:6px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op button{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:600;line-height:1.2}.op button:hover{border-color:var(--pri)}.op svg{width:34px;flex:none}.op small{display:block;font-weight:400;color:var(--mut)}
+.pa{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;min-height:64px}.ini{width:46px;height:46px;border-radius:50%;background:var(--c,#cfe9f7);display:grid;place-items:center;font-weight:600;flex:none}
+@media(max-width:760px){.odo{grid-template-columns:repeat(8,minmax(0,1fr))}.di:nth-child(8),.di:nth-child(24){border-right:0}.di:nth-child(n+9){margin-top:6px}.ag{grid-template-columns:58px repeat(2,minmax(0,1fr))}.ag .h{padding:4px 5px;font-size:13px}.ag .t{padding:10px 8px;font-size:14px;line-height:1.25}.cit{padding:6px 7px;margin:2px}.op{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

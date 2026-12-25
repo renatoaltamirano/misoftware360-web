@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de taller mecánico | Mi Software 360</title>
+<meta name="description" content="Órdenes por bahía, presupuestos por WhatsApp, repuestos y recordatorios. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para talleres mecánicos">
+<meta property="og:description" content="Órdenes por bahía, presupuestos por WhatsApp, repuestos y recordatorios. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/taller/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/taller/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Saira,system-ui,sans-serif;--bg:#e6e7e9;--ink:#17191d;--mut:#565b64;--line:#cdd0d5;--pri:#17191d;--soft:#ffe9db;--nav:#ff6a13;--nav-ink:#17191d;--nav-mut:#46200a;--nav-on:#17191d;--bdg:#fff;--r:6px}
+.links button[aria-current]{color:#fff}h1,h2{font-stretch:88%}
+.placa{display:inline-block;background:#fff;border:2px solid #17191d;border-radius:5px;padding:1px 9px 2px;font-weight:800;font-stretch:78%;letter-spacing:.03em;line-height:1.05;font-size:20px;text-align:center;white-space:nowrap}
+.placa small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:#b3221b;line-height:1.2}
+.placa.g{font-size:34px;padding:3px 16px 5px;border-width:3px}.placa.g small{font-size:13px}
+/* bahías */
+.nave{background:#c9ccd1;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:4px solid #17191d;background:#17191d}
+.bah{background:#dfe1e5;display:flex;flex-direction:column;width:100%;position:relative;color:var(--ink)}
+.bah:hover{filter:brightness(1.04)}.bah svg{width:100%;height:auto;display:block}
+.bah .pie{background:#fff;padding:12px 14px 14px;display:grid;gap:7px;flex:1;align-content:start}
+.sube{transition:transform .5s}
+.cola{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ot{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#fff;border:1px solid var(--line);border-left:7px solid var(--c,#8d929b);border-radius:6px;padding:12px 14px;width:100%;align-items:center;line-height:1.3}.ot:hover{border-color:#17191d}.ot p{grid-column:1/-1}
+/* orden */
+.paso{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:20px}.paso li{border-top:8px solid #bfc3c9;padding-top:6px;font-size:14px;line-height:1.2;color:var(--mut)}.paso li.on{border-color:#ff6a13;color:var(--ink);font-weight:700}
+.mapa{position:relative;display:block;width:100%;background:#f1f2f4;border-radius:6px;cursor:crosshair;margin-top:12px}.mapa svg{width:100%;height:auto;display:block}
+.mk{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#d92d20;color:#fff;font-weight:800;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}.mk.r{background:#1769d1;border-radius:7px}
+@media(max-width:900px){.nave{grid-template-columns:1fr}.bah{display:grid;grid-template-columns:46% 1fr}.bah>div{align-self:end}}
+@media(max-width:480px){.paso li{font-size:13px;font-stretch:62%}}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

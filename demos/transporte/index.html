@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo de transporte de pasajeros | Mi Software 360</title>
+<meta name="description" content="Venta de pasajes con mapa de asientos, abordaje, encomiendas y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Demo de sistema para empresas de transporte">
+<meta property="og:description" content="Venta de pasajes con mapa de asientos, abordaje, encomiendas y caja. Pruébelo ahora, sin crear una cuenta.">
+<meta property="og:image" content="https://misoftware360.com/demos/transporte/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/transporte/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root{--font:Urbanist,system-ui,sans-serif;--bg:#f1f4ea;--ink:#1c2608;--mut:#515c3c;--line:#d5dcc5;--pri:#3d6110;--soft:#e8f2d2;--nav:#bfe34f;--nav-ink:#1c2608;--nav-mut:#3f5210;--nav-on:#1c2608;--bdg:#fff;--r:14px}
+body{font-weight:500}.links button[aria-current]{color:#fff}h1,h2{font-weight:800}
+/* perfil de la ruta */
+.per{background:#cfe6f5;border-radius:14px;overflow:hidden;position:relative;margin-bottom:22px;padding:18px 22px 0}.per h2{font-size:21px}.per svg{display:block;width:calc(100% + 44px);margin:0 -22px;height:auto}
+/* salidas como boletos */
+.sal{display:grid;gap:12px}.bol{display:grid;grid-template-columns:170px minmax(0,1fr) 210px;background:#fff;border-radius:12px;width:100%;border:1px solid var(--line);position:relative;text-align:left}
+.bol:hover{border-color:var(--pri)}.bol>span{padding:16px 20px;display:grid;align-content:center;gap:3px}.bol .hr{background:#1c2608;color:#fff;border-radius:11px 0 0 11px}.bol .hr b{font-size:29px;font-weight:800;line-height:1;white-space:nowrap}.bol .hr.r{background:#3d6110;text-align:left}
+.bol .de{border-right:2px dashed #b9c3a5}.bol .de b{font-size:23px;font-weight:800;line-height:1.1}.bol:before,.bol:after{content:"";position:absolute;right:200px;width:22px;height:11px;background:var(--bg);z-index:1}.bol:before{top:-1px;border-radius:0 0 11px 11px}.bol:after{bottom:-1px;border-radius:11px 11px 0 0}
+/* bus */
+.bus{background:#fff;border:5px solid #1c2608;border-radius:70px 22px 22px 70px;padding:18px 22px 18px 84px;position:relative;display:flex;gap:18px;align-items:stretch}
+.bod{flex:1;border:2px dashed #b9c3a5;border-radius:12px;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;color:var(--mut);font-size:15px;padding:12px}.bod .ic{width:30px;height:30px}
+.bus .fr{position:absolute;left:20px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;color:#515c3c}
+.asi{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,50px);grid-auto-columns:minmax(0,52px);gap:6px;justify-content:start;flex:1 1 auto}.asi.dos{grid-template-rows:repeat(4,56px);grid-auto-columns:84px;gap:8px 12px;flex:none}
+.as{border-radius:12px 8px 8px 12px;background:#e8f2d2;border:2px solid #7f9c4a;border-right:9px solid #7f9c4a;font-weight:800;text-align:center;width:100%;height:100%;font-size:17px}
+.as:hover{background:#d4e8a8}.as.ve{background:#69735a;border-color:#4a533d;color:#fff}.as.el{background:#1c2608;color:#bfe34f;border-color:#bfe34f;outline:3px solid #1c2608}
+.ley{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px;color:var(--mut)}.ley i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:7px;vertical-align:-3px;border:2px solid #7f9c4a;background:#e8f2d2}
+.vta{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+/* encomiendas */
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.kan h2{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between}
+.pq{background:#fff;border:1px solid var(--line);border-top:8px solid #c08a4a;border-radius:6px 6px 12px 12px;padding:12px 14px 14px;display:grid;gap:8px;line-height:1.3;margin-bottom:12px}.pq h3{font-size:17px;font-weight:800;margin:0}
+@media(max-width:1180px){.vta{grid-template-columns:minmax(0,1fr)}.kan{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ .bol{grid-template-columns:118px minmax(0,1fr)}.bol>span{padding:12px 14px}.bol .hr b{font-size:20px}.bol .hr{grid-row:1/3;border-radius:11px 0 0 11px}.bol .de{border-right:0;padding-bottom:4px}.bol .de b{font-size:19px}.bol .oc{padding-top:4px}.bol:before,.bol:after{display:none}
+ .per text{font-size:36px;transform:translateY(10px)}.per .op{display:none}
+ .bol .hr{padding:12px 10px!important}
+ .bus{border-radius:52px 52px 18px 18px;padding:74px 14px 18px;flex-direction:column}.bod{padding:18px}.bus .fr{left:0;right:0;top:16px;bottom:auto;flex-direction:row;justify-content:space-evenly}
+ .asi,.asi.dos{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(5,50px);grid-auto-columns:auto;grid-auto-rows:50px;justify-content:center;gap:7px 6px}.asi.dos{grid-template-columns:repeat(4,60px);grid-auto-rows:62px}
+ .as,.dos .as{width:100%;border-radius:12px 12px 8px 8px;border:2px solid #7f9c4a;border-bottom-width:9px}.as.ve{border-color:#4a533d}.as.el{border-color:#bfe34f}
+ .kan{grid-template-columns:minmax(0,1fr)}.per{padding:14px 16px 0}
+}
+</style>
+</head>
+<body>
+<script src="../kit/iconos.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

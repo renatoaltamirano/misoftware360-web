@@ -5,6 +5,10 @@
 @font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
 @font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Saira;src:url(fonts/saira.woff2) format('woff2');font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Urbanist;src:url(fonts/urbanist.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Lilita;src:url(fonts/lilita.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Patrick;src:url(fonts/patrick.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Dseg;src:url(fonts/dseg7.woff2) format('woff2');font-display:swap}
@@ -64,6 +68,7 @@ h1{font-size:30px;line-height:1.12;letter-spacing:-.025em;font-weight:800;text-w
 h2{font-size:20px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
 .sub{color:var(--mut);margin-top:4px}
 .mut{color:var(--mut)}.sm{font-size:14px}.b{font-weight:700}.r{text-align:right}.nw{white-space:nowrap}
+.par{display:flex;gap:8px;align-items:center}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:calc(var(--r)*.72);background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
 .btn:hover{border-color:var(--ink)}
