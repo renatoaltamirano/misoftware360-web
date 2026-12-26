@@ -1,0 +1,17 @@
+# Pasa al portafolio los demos que arma la IA (sin nombre, logo ni precio del cliente). Quedan guardados aquí para siempre.
+name: Demos al portafolio
+on:
+  schedule: [{ cron: '43 */3 * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: demos
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/demos.mjs
+      - run: |
+          git config user.name "Mi Software 360"; git config user.email "hola@misoftware360.com"
+          git add demos/ver/fichas; git diff --cached --quiet || { git commit -m "Demos nuevos en el portafolio"; git pull --rebase; git push; }

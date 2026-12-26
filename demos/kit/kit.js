@@ -40,7 +40,7 @@ const K = (() => {
     return `<a class="who" href="../"><img src="../../img/logo-mark.png" alt=""><span><b>Mi Software 360</b><small>Demo con datos inventados</small></span></a>
     <div class="guide${x ? '' : ' fin'}" aria-live="polite"><div class="dots" aria-hidden="true">${p.map(y => `<i class="${S._p[y.id] ? 'on' : ''}"></i>`).join('')}</div>
     ${x ? `<span><b>Pruébelo${n ? '' : ' usted mismo'}:</b> ${x.t}</span><button data-a="_ir" data-v="${x.v}">Ir ahí</button>` : `<span><b>¡Listo!</b> ${C.fin}</span><a href="../../agenda/?demo=${C.id}">Agendar<em> una llamada</em></a>`}</div>
-    <div class="sb"><button class="sbtn o" data-a="_op" aria-label="Opciones del demo">${ic('sliders-horizontal')}<span>Opciones</span></button><a class="sbtn k" target="_blank" rel="noopener" href="${wa(`Hola Mi Software 360, vi el demo de ${C.giro} y quiero uno para mi negocio.`)}">Quiero uno así</a></div>`;
+    <div class="sb"><button class="sbtn o" data-a="_op" aria-label="Opciones del demo">${ic('sliders-horizontal')}<span>Opciones</span></button><a class="sbtn k" target="_blank" rel="noopener" href="${wa(C.wa || `Hola Mi Software 360, vi el demo de ${C.giro} y quiero uno para mi negocio.`)}">Quiero uno así</a></div>`;
   }
   /* en el celular cada fila de una tabla se ve como ficha: aquí se le pone su título a cada dato */
   const fichas = () => document.querySelectorAll('.tw table:not(.fija)').forEach(t => { const h = [...t.querySelectorAll('th')].map(x => x.textContent.trim()), p = h.findIndex(Boolean); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => { if (i === p) c.classList.add('ti'); else if (h[i]) c.dataset.l = h[i]; else c.classList.add('ac') })) });
@@ -108,7 +108,7 @@ const K = (() => {
   const confirmar = (t, s, boton, f) => { K._cf = f; modal({ t, h: `<p>${s}</p><div class="f2"><button class="btn" data-a="_x">Cancelar</button><button class="btn p" data-a="_si">${boton}</button></div>` }) };
 
   let on = '';
-  const linkNeg = () => { const u = new URL(location.href.split('#')[0]); u.search = ''; if (neg() !== C.negocio) u.searchParams.set('negocio', neg()); return u.href };
+  const linkNeg = () => { const u = new URL(location.href.split('#')[0]); u.search = C.q || ''; if (neg() !== C.negocio) u.searchParams.set('negocio', neg()); return u.href };
   const opciones = () => modal(() => ({
     t: 'Opciones del demo', h: `<form data-f="_neg"><label class="f">Nombre de su negocio<input id="_nn" name="n" maxlength="34" value="${neg() === C.negocio ? '' : esc(neg())}" placeholder="${esc(C.negocio)}" autocomplete="organization"><small>Escríbalo para ver el sistema como si ya fuera suyo.</small></label><button class="btn p">Usar este nombre</button></form>
     <button class="btn" data-a="_link">${ic('link')} Copiar el link de este demo</button>${on}

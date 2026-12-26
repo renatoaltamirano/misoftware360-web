@@ -11,6 +11,9 @@ Cada demo es una carpeta con su propio link, por ejemplo `misoftware360.com/demo
 - `decorsanc/`: el mismo sistema preparado para un cliente. No aparece en los listados ni en buscadores.
 - Para mostrar un demo con el nombre de un cliente: `misoftware360.com/demos/restaurante/?negocio=Nombre`.
 
+- `demos/ver/?d=<codigo>`: demos que salen de una ficha (JSON) y no de programación. `kit/motor.js` convierte la ficha en pantallas (panel, lista, marcar, tablero, venta, agenda, chat y precio). Las del portafolio están en `demos/ver/fichas/`. Las de un cliente (con su nombre, logo y precio) no se guardan aquí, porque este repositorio es público: se piden por su código a la base de El Causa.
+- Quien pide un software por WhatsApp recibe su demo solo: la IA escribe la ficha (función `demos` del repositorio de El Causa). La versión sin datos del cliente entra al portafolio con `.github/workflows/demos.yml`, cada 3 horas.
+
 Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MIT), íconos de Lucide (ISC), letras con licencia OFL.
 
 ## Agenda (/agenda)
