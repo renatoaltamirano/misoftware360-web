@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "id": "distribuidora-de-abarrotes",
+  "titulo": "Distribuidora de abarrotes",
+  "resumen": "Controla pedidos por vendedor, stock, créditos de bodegas y cobranzas por WhatsApp.",
+  "color": "#e8446a",
+  "negocio": "Distribuidora El Mirador"
+ }
+]
