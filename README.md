@@ -7,6 +7,8 @@ Cada demo es una carpeta con su propio link, por ejemplo `misoftware360.com/demo
 - `demos/kit/`: lo que comparten todos (estilo base, guía paso a paso, cobros, recibos, íconos, letras).
 - `demos/<demo>/index.html`: colores y estilo propio. `demos/<demo>/app.js`: datos de ejemplo y pantallas.
 - `demos/<demo>/og.jpg`: imagen que aparece al compartir el link por WhatsApp.
+- `demos/cortinas/` no usa el kit: es una app instalable de un solo archivo, con `sw.js` para abrir sin internet, y guarda lo que el visitante cambia. Al cambiarla, subir la versión en `sw.js`.
+- `decorsanc/`: el mismo sistema preparado para un cliente. No aparece en los listados ni en buscadores.
 - Para mostrar un demo con el nombre de un cliente: `misoftware360.com/demos/restaurante/?negocio=Nombre`.
 
 Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MIT), íconos de Lucide (ISC), letras con licencia OFL.

@@ -38,7 +38,7 @@ form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}form input{flex:1 1 26
 </div>
 <script>
 const SERVICIO = 'https://script.google.com/macros/s/AKfycbxALkte-mFJA6eCvsPGvf4_c39ojeHVnPTDGyS5QuAkIabJ-XsXMqp9WyjpNjDlzegBgQ/exec';
-const NOMBRES = { restaurante: 'Restaurante', hotel: 'Hotel', bodega: 'Bodega o tienda', grifo: 'Grifo', fabrica: 'Fábrica', 'casa-de-cambio': 'Casa de cambio', taller: 'Taller mecánico', dental: 'Consultorio dental', academia: 'Academia', transporte: 'Transporte', botica: 'Botica', barberia: 'Barbería', gimnasio: 'Gimnasio', condominio: 'Condominio', 'campana-ia': 'Campaña con IA' };
+const NOMBRES = { restaurante: 'Restaurante', hotel: 'Hotel', bodega: 'Bodega o tienda', grifo: 'Grifo', fabrica: 'Fábrica', 'casa-de-cambio': 'Casa de cambio', taller: 'Taller mecánico', dental: 'Consultorio dental', academia: 'Academia', transporte: 'Transporte', botica: 'Botica', barberia: 'Barbería', gimnasio: 'Gimnasio', condominio: 'Condominio', cortinas: 'Cortinas y persianas', 'campana-ia': 'Campaña con IA' };
 const ORI = { directo: 'Directo o link enviado', facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', tiktok: 'TikTok', google: 'Google', linkedin: 'LinkedIn', youtube: 'YouTube', elcausa: 'El Causa', otro: 'Otras webs' };
 const PER = [[1, 'Hoy'], [7, '7 días'], [30, '30 días'], [90, '90 días']];
 const $ = s => document.querySelector(s), num = n => n.toLocaleString('es-PE'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
