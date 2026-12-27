@@ -27,8 +27,8 @@ const K = (() => {
   let C, S, vm = null, tt, alc = null;
   const key = () => 'ms360-' + C.id;
   const limpiar = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-  const neg = () => limpiar(ls.get(key() + '-negocio')) || C.negocio;
-  const guardar = () => { S._t = Date.now(); ls.set(key(), S) };
+  const neg = () => C.real ? C.negocio : limpiar(ls.get(key() + '-negocio')) || C.negocio;
+  const guardar = () => { if (C.real) return C.real.guardar(); S._t = Date.now(); ls.set(key(), S) };
   const nuevo = () => { S = C.semilla(); S._d = dia(); S._p = {}; guardar(); K.s = S };
   const ruta = () => { const [v, ...a] = decodeURIComponent(location.hash.slice(1)).split('/'); return C.vistas[v] ? [v, a.join('/')] : [Object.keys(C.vistas)[0], ''] };
   const ir = v => { cerrar(); if (location.hash === '#' + v) pintar(true); else location.hash = v };
@@ -36,6 +36,7 @@ const K = (() => {
   const compartir = t => `https://wa.me/?text=${encodeURIComponent(t)}`;
 
   function franja() {
+    if (C.real) return C.real.franja();
     const p = C.pasos, i = p.findIndex(x => !S._p[x.id]), n = p.filter(x => S._p[x.id]).length, x = p[i];
     return `<a class="who" href="../"><img src="../../img/logo-mark.png" alt=""><span><b>Mi Software 360</b><small>Demo con datos inventados</small></span></a>
     <div class="guide${x ? '' : ' fin'}" aria-live="polite"><div class="dots" aria-hidden="true">${p.map(y => `<i class="${S._p[y.id] ? 'on' : ''}"></i>`).join('')}</div>
@@ -50,14 +51,14 @@ const K = (() => {
     $('.nav').innerHTML = `<div class="brand">${C.logo}<span>${C.marca ? C.marca(esc(neg())) : esc(neg())}</span></div><nav class="links" aria-label="Secciones">${Object.entries(C.vistas).filter(([, x]) => x.i).map(([k, x]) => { const b = x.n && x.n(); return `<button data-a="_ir" data-v="${k}" ${k === (V.en || v) ? 'aria-current="page"' : ''}>${ic(x.i)}${x.t}${b ? `<span class="bdg">${b}</span>` : ''}</button>` }).join('')}</nav>`;
     document.body.dataset.v = v;
     $('main').innerHTML = V.r(a); fichas();
-    document.title = `${neg()} | Demo de ${C.giro} de Mi Software 360`;
+    document.title = C.real ? neg() : `${neg()} | Demo de ${C.giro} de Mi Software 360`;
     if (V.listo) V.listo(a);
     if (id && !vm) { const e = document.getElementById(id); if (e) { e.focus({ preventScroll: true }); if (sel != null) try { e.setSelectionRange(sel, sel) } catch (x) { } } }
     if (arriba) scrollTo(0, 0);
   }
   /* guardar y refrescar */
   const ok = () => { guardar(); pintar(); if (vm) refrescar() };
-  const paso = id => { if (!S._p[id]) { S._p[id] = 1; guardar(); if (window.medir && C.pasos.every(x => S._p[x.id])) medir('f'); $('.strip').innerHTML = franja() } };
+  const paso = id => { if (!C.real && !S._p[id]) { S._p[id] = 1; guardar(); if (window.medir && C.pasos.every(x => S._p[x.id])) medir('f'); $('.strip').innerHTML = franja() } };
 
   function modal(f, o = {}) { vm = { f, o }; const d = $('#dlg'); d.className = o.wide ? 'wide' : ''; refrescar(); if (!d.open) d.showModal(); d.scrollTop = 0 }
   function refrescar() {
@@ -95,7 +96,7 @@ const K = (() => {
       ${(o.datos || []).length ? `<ul>${o.datos.map(x => `<li><span>${esc(x[0])}</span><span class="r">${esc(x[1])}</span></li>`).join('')}</ul><hr>` : ''}
       <ul>${o.items.map(x => `<li><span>${esc(x[0])}</span><span class="nw">${esc(x[1])}</span></li>`).join('')}</ul><hr>
       <ul>${(o.pie || []).map(x => `<li><span>${esc(x[0])}</span><span class="nw">${esc(x[1])}</span></li>`).join('')}<li class="tt"><span>Total</span><span class="nw">${esc(o.total)}</span></li></ul><hr>
-      <p class="c sm">Comprobante de demostración, sin valor tributario</p></div>
+      <p class="c sm">${C.real ? 'Nota interna, no es boleta ni factura' : 'Comprobante de demostración, sin valor tributario'}</p></div>
       <div class="f2"><a class="btn" target="_blank" rel="noopener" href="${compartir(txt)}">${ic('message-circle')} Enviar por WhatsApp</a><button class="btn" data-a="_print">${ic('printer')} Imprimir</button></div>
       <button class="btn p w" data-a="_x">${o.listo || 'Listo'}</button>` });
     alc = o.alCerrar || null;
@@ -128,8 +129,8 @@ const K = (() => {
   const I = { _rec: v => { co.rec = v.replace(',', '.').replace(/[^\d.]/g, ''); $('#_vto').innerHTML = vuelto(); const r = parseFloat(co.rec); $('#_cok').disabled = co.rec !== '' && !(r >= co.total - .004) } };
 
   function app(c) {
-    C = c; const q = new URLSearchParams(location.search).get('negocio'); if (q) ls.set(key() + '-negocio', limpiar(q));
-    S = ls.get(key()); if (!S || S._d !== dia() || Date.now() - S._t > 6 * 36e5) nuevo(); K.s = S;
+    C = c; if (C.real) { S = K.s = C.real.estado; Object.assign(A, C.real.acciones); Object.assign(F, C.real.formularios) } else { const q = new URLSearchParams(location.search).get('negocio'); if (q) ls.set(key() + '-negocio', limpiar(q));
+    S = ls.get(key()); if (!S || S._d !== dia() || Date.now() - S._t > 6 * 36e5) nuevo(); K.s = S }
     if (C.alAbrir) C.alAbrir();
     document.body.insertAdjacentHTML('afterbegin', `<div class="strip"></div><div class="app ${C.nav}"><header class="nav"></header><main id="v" tabindex="-1"></main></div><dialog id="dlg" aria-labelledby="dt"></dialog><div class="toast" popover="manual" role="status" hidden></div><div id="print"></div>`);
     document.addEventListener('click', e => {

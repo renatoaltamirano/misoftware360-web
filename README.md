@@ -33,6 +33,13 @@ Fotos de Unsplash, productos de Fluent Emoji (MIT), banderas de circle-flags (MI
 - Las propiedades `EQUIPO`, `CALENDARIO` y `MEET` están en la configuración del proyecto, no en este repositorio, que es público.
 - **Desactivar:** dejar `SERVICIO` vacío. Si el servicio falla o no responde, la página vuelve sola a la solicitud por WhatsApp.
 
+## Sistemas de clientes (/app)
+`misoftware360.com/app/?n=<nombre>` es el sistema real de un cliente (el básico): la misma ficha y las mismas pantallas de su demo, pero con usuarios, clave y datos guardados en un servidor. Nada del cliente está en este repositorio, que es público.
+
+- `app/real.js`: entrar, primera clave, guardar, trabajar sin internet (los cambios esperan en el equipo y se envían solos), personas que usan el sistema, traer y descargar listas de Excel. `app/sw.js` permite abrir sin internet. `app/config.js`: dirección de la base; vacía = todavía no hay base creada y la página dice "Muy pronto".
+- `kit/motor.js` recibe `R` cuando es un sistema real; sin `R` se comporta como demo. Al cambiar el motor, probar los dos casos y subir el número `?v=` en `demos/ver/index.html` y `app/index.html`.
+- La base (tablas, permisos, copias diarias) y sus pruebas están en el repositorio de El Causa, `scripts/software/base/`.
+
 ## Precios
 Están en la sección `#precios` de `index.html` (solo en la versión en español) y se mencionan en la portada y en `demos/index.html`. `/agenda/?plan=basico`, `estandar` o `avanzado` abre la agenda con el plan ya escrito.
 
