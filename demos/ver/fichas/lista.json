@@ -5,5 +5,26 @@
   "resumen": "Controla pedidos por vendedor, stock, créditos de bodegas y cobranzas por WhatsApp.",
   "color": "#e8446a",
   "negocio": "Distribuidora El Mirador"
+ },
+ {
+  "id": "taller-de-motos",
+  "titulo": "Taller de motos",
+  "resumen": "Controla repuestos, ventas del día y el arreglo de cada moto.",
+  "color": "#f26a1b",
+  "negocio": "Motos El Pistón"
+ },
+ {
+  "id": "tienda-de-abarrotes",
+  "titulo": "Tienda de abarrotes",
+  "resumen": "Registra ventas, controla el stock y avisa qué productos falta reponer",
+  "color": "#f2a20c",
+  "negocio": "Abarrotes Don Lucho"
+ },
+ {
+  "id": "distribuidora-de-agua-y-gas",
+  "titulo": "Distribuidora de agua y gas",
+  "resumen": "Controla ventas, inventario de bidones y balones, créditos y cobranzas.",
+  "color": "#1593d1",
+  "negocio": "Distribuidora Manantial Azul"
  }
 ]
