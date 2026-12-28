@@ -26,5 +26,19 @@
   "resumen": "Controla ventas, inventario de bidones y balones, créditos y cobranzas.",
   "color": "#1593d1",
   "negocio": "Distribuidora Manantial Azul"
+ },
+ {
+  "id": "distribuidora-de-balones-de-gas",
+  "titulo": "Distribuidora de balones de gas",
+  "resumen": "Control de pedidos a domicilio, stock de balones llenos y vacíos, y cobro de fiados.",
+  "color": "#0d6efd",
+  "negocio": "Distribuidora Gas San Martín"
+ },
+ {
+  "id": "distribuidora-de-agua-de-mesa",
+  "titulo": "Distribuidora de agua de mesa",
+  "resumen": "Pedidos web con botones grandes para clientes, control de entregas de bidones y cobranzas diarias.",
+  "color": "#0284c7",
+  "negocio": "Agua Manantial San Pedro"
  }
 ]
