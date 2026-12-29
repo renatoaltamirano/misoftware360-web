@@ -82,5 +82,33 @@
   "resumen": "Cotizaciones en PDF, catálogo de productos, cartera de clientes y agenda.",
   "color": "#c08552",
   "negocio": "Ambientes Nogal"
+ },
+ {
+  "id": "cochera",
+  "titulo": "Cochera",
+  "resumen": "Controla placas, cobros, espacios libres, abonados del mes y el resumen diario.",
+  "color": "#f5b301",
+  "negocio": "Cochera El Portón"
+ },
+ {
+  "id": "podologia",
+  "titulo": "Podología",
+  "resumen": "Citas, fichas de pacientes, atenciones, pagos del día y pendientes en orden.",
+  "color": "#1fa39a",
+  "negocio": "Podología Paso Ligero"
+ },
+ {
+  "id": "asociacion-de-propietarios",
+  "titulo": "Asociación de propietarios",
+  "resumen": "Controla socios, cuotas, multas, pagos y deudas con reportes de cobranza.",
+  "color": "#1f8a70",
+  "negocio": "Asociación Los Cedros"
+ },
+ {
+  "id": "ferreteria",
+  "titulo": "Ferretería",
+  "resumen": "Controla productos, entradas, salidas y avisa qué se está acabando en almacén.",
+  "color": "#f28c18",
+  "negocio": "Ferretería El Perno Dorado"
  }
 ]
