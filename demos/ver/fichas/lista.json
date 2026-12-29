@@ -47,5 +47,40 @@
   "resumen": "Controla stock de equipos y accesorios, anota ventas y avisa faltantes.",
   "color": "#1e88ff",
   "negocio": "Nexo Celulares"
+ },
+ {
+  "id": "servicios-de-mantenimiento",
+  "titulo": "Servicios de mantenimiento",
+  "resumen": "Controla equipos por cliente, historial y avisos de mantenimientos vencidos.",
+  "color": "#1e88e5",
+  "negocio": "Climatec Andina"
+ },
+ {
+  "id": "instalacion-y-mantenimiento",
+  "titulo": "Instalación y mantenimiento",
+  "resumen": "Controla equipos de clientes, mantenimientos vencidos, ventas por mes y cotizaciones.",
+  "color": "#1e88e5",
+  "negocio": "Climaseg Servicios"
+ },
+ {
+  "id": "camaras-aire-y-electricidad",
+  "titulo": "Cámaras, aire y electricidad",
+  "resumen": "Controla equipos de clientes, mantenimientos vencidos, cotizaciones y ventas por mes.",
+  "color": "#1677c8",
+  "negocio": "TecniSeguro Servicios"
+ },
+ {
+  "id": "tienda-de-componentes-de-computadora",
+  "titulo": "Tienda de componentes de computadora",
+  "resumen": "Registra ventas, controla el inventario por categorías y avisa qué reponer.",
+  "color": "#2f7df6",
+  "negocio": "ArmaTuPC Andina"
+ },
+ {
+  "id": "decoracion-de-interiores",
+  "titulo": "Decoración de interiores",
+  "resumen": "Cotizaciones en PDF, catálogo de productos, cartera de clientes y agenda.",
+  "color": "#c08552",
+  "negocio": "Ambientes Nogal"
  }
 ]
