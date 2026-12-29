@@ -40,5 +40,12 @@
   "resumen": "Pedidos web con botones grandes para clientes, control de entregas de bidones y cobranzas diarias.",
   "color": "#0284c7",
   "negocio": "Agua Manantial San Pedro"
+ },
+ {
+  "id": "tienda-de-celulares",
+  "titulo": "Tienda de celulares",
+  "resumen": "Controla stock de equipos y accesorios, anota ventas y avisa faltantes.",
+  "color": "#1e88ff",
+  "negocio": "Nexo Celulares"
  }
 ]
