@@ -9,6 +9,7 @@ Cada demo es una carpeta con su propio link, por ejemplo `misoftware360.com/demo
 - `demos/<demo>/og.jpg`: imagen que aparece al compartir el link por WhatsApp.
 - `demos/cortinas/` no usa el kit: es una app instalable de un solo archivo, con `sw.js` para abrir sin internet, y guarda lo que el visitante cambia. Al cambiarla, subir la versión en `sw.js`.
 - `decorsanc/`: el mismo sistema preparado para un cliente. No aparece en los listados ni en buscadores.
+- `migineco/`: demo preparado para un cliente (bandeja de WhatsApp con asistente y agenda). Un solo archivo, datos inventados, no guarda nada. No aparece en los listados ni en buscadores.
 - Para mostrar un demo con el nombre de un cliente: `misoftware360.com/demos/restaurante/?negocio=Nombre`.
 
 - `demos/ver/?d=<codigo>`: demos que salen de una ficha (JSON) y no de programación. `kit/motor.js` convierte la ficha en pantallas (panel, lista, marcar, tablero, venta, agenda, chat y precio). Las del portafolio están en `demos/ver/fichas/`. Las de un cliente (con su nombre, logo y precio) no se guardan aquí, porque este repositorio es público: se piden por su código a la base de El Causa.
