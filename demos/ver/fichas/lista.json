@@ -110,5 +110,19 @@
   "resumen": "Controla productos, entradas, salidas y avisa qué se está acabando en almacén.",
   "color": "#f28c18",
   "negocio": "Ferretería El Perno Dorado"
+ },
+ {
+  "id": "veterinaria-y-peluqueria",
+  "titulo": "Veterinaria y peluquería",
+  "resumen": "Ordena mascotas, dueños, citas de baño, vacunas, ventas y productos por reponer.",
+  "color": "#19b5a5",
+  "negocio": "Patitas Felices"
+ },
+ {
+  "id": "eventos-y-festivales",
+  "titulo": "Eventos y festivales",
+  "resumen": "Controla el ingreso en la puerta y muestra quiénes faltan entrar.",
+  "color": "#c2418f",
+  "negocio": "Productora Luna Viva"
  }
 ]
