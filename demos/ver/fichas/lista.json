@@ -124,5 +124,19 @@
   "resumen": "Controla el ingreso en la puerta y muestra quiénes faltan entrar.",
   "color": "#c2418f",
   "negocio": "Productora Luna Viva"
+ },
+ {
+  "id": "empresa-de-prestamos",
+  "titulo": "Empresa de préstamos",
+  "resumen": "Controla clientes, préstamos, cuotas y pagos, y muestra quién está atrasado.",
+  "color": "#1fa971",
+  "negocio": "Préstamos Avanza"
+ },
+ {
+  "id": "bar-restaurante",
+  "titulo": "Bar restaurante",
+  "resumen": "Pedidos desde la mesa, comandas en barra, cobros y stock de bebidas",
+  "color": "#f2a63b",
+  "negocio": "La Barra del Molino"
  }
 ]
