@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control de servicios y cobranzas | Mi Software 360</title>
+<meta name="description" content="Servicios con sus gastos, clientes con crédito y a quién cobrar primero.">
+<meta property="og:title" content="Control de servicios y cobranzas"><meta property="og:description" content="Servicios con sus gastos, clientes con crédito y a quién cobrar primero.">
+<meta property="og:image" content="https://misoftware360.com/demos/control-de-servicios/og.jpg"><meta property="og:url" content="https://misoftware360.com/demos/control-de-servicios/">
+<meta name="theme-color" content="#c74400"><link rel="icon" href="/img/favicon.png"><style>@font-face{font-family:"Hanken Grotesk";src:url(/demos/kit/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Figtree;src:url(/demos/kit/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Barlow;src:url(/demos/kit/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Barlow Semi Condensed";src:url(/demos/kit/fonts/sofiasc.woff2) format("woff2");font-weight:1 1000;font-display:swap}@font-face{font-family:"Barlow Condensed";src:url(/demos/kit/fonts/sofiaxc.woff2) format("woff2");font-weight:1 1000;font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181a);--ink:light-dark(#1b2023,#eef0f0);--mut:light-dark(#5a6468,#a5afb3);--line:light-dark(#dde1e2,#343b3f);--pan:light-dark(#f3f4f3,#1f2427);--acc:light-dark(#c74400,#ff8a4a);--btn:#c74400;--side:#20292d;--bad:light-dark(#b3141f,#ff8d8d);--ok:light-dark(#1c6b45,#7fd6a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1{font-size:34px;line-height:1.1;margin:0}h2{font-size:20px;margin:0 0 12px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer;font-weight:600}button.p{background:var(--btn);border-color:var(--btn);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}small,.m{color:var(--mut);font-size:14px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mut);font-weight:600}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#fff;padding:22px 14px}
+aside b{display:block;font-size:21px;line-height:1.15;padding:0 10px 18px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#d5dcde;margin-bottom:4px}
+nav button[aria-current]{background:var(--btn);color:#fff}
+aside label{display:block;padding:18px 10px 0;font-size:14px;color:#d5dcde}aside select{width:100%;background:#2d383d;color:#fff;border-color:#4b595f;margin-top:4px}
+main{padding:26px clamp(16px,3vw,40px) 60px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.tools input{flex:1 1 220px}
+@media(max-width:820px){#app{display:block}aside{padding:14px 16px}aside b{padding:0 0 10px}nav{display:flex;overflow-x:auto;gap:4px}nav button{width:auto;flex:none}aside label{display:flex;gap:10px;align-items:center;padding:8px 0 0}aside select{width:auto;margin:0}}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:var(--pan);margin:18px 0 28px}.k div{padding:18px}.k strong{display:block;font-size:29px;line-height:1.15;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px}
+.bar{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;align-items:center;margin-bottom:14px}.bar i{display:block;height:15px;background:var(--acc)}.bar i.g{background:var(--mut)}.bar span{display:flex;gap:8px;align-items:center;font-size:14px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+#sv table{min-width:1120px}.tag{font-weight:600;white-space:nowrap}
+.act{white-space:nowrap}.act button{min-height:44px;padding:4px 10px;font-size:14px}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 24px));max-height:92vh;padding:22px;overflow:auto}dialog::backdrop{background:#000a}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}.f label{font-size:14px;font-weight:600}.f input,.f select{width:100%;font-size:16px;font-weight:400;margin-top:3px}
+.gx{display:grid;grid-template-columns:1fr 1.4fr 100px 44px;gap:8px;margin-bottom:8px}.gx input,.gx select{width:100%;padding:8px}.gx button{padding:0}
+@media(max-width:520px){.gx{grid-template-columns:1fr 1fr}}
+#t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--side);color:#fff;padding:8px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;max-width:94vw;z-index:9}#t[hidden]{display:none}#t button{background:none;color:#ffb58c;border:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+</style>
+<div id="app"><aside><b>Control de servicios</b><nav id="nav" aria-label="Secciones"></nav>
+<label>Ver como <select id="rol"><option>Administrador</option><option>Operador</option></select></label></aside>
+<main><div id="v"></div><p class="m">Demo de Mi Software 360. Empresas, RUC, personas y montos son datos de ejemplo. Montos sin IGV. <button id="reset">Restaurar ejemplo</button></p></main></div>
+<dialog id="dlg"></dialog><div id="t" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),E=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},hoy=iso(new Date());
+const S=n=>'S/ '+Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}),F=s=>s.split('-').reverse().join('/');
+const TG=['Combustible','Personal','Viáticos','Repuestos y materiales','Peajes','Alquiler','Otros'],ES=['Programado','En curso','Terminado'];
+const seed=()=>{const c=[['Constructora Andes Sur SAC','20600000011','Av. Los Incas 420, Cusco','Rosa Medina','955 555 011',30],['Minera Cerro Claro SA','20600000022','Jr. Lima 180, Juliaca','Óscar Paredes','955 555 022',60],['Consorcio Vial Altiplano','20600000033','Av. El Sol 905, Puno','Elena Quispe','955 555 033',45],['Agroindustrias Valle Verde SRL','20600000044','Calle Mercaderes 210, Arequipa','Luis Rivas','955 555 044',15]].map((a,i)=>({id:i+1,n:a[0],r:a[1],d:a[2],k:a[3],t:a[4],cr:a[5]}));
+const s=[[2,'Traslado de equipos',-128,8200,[1450,1700,380],8200],[1,'Mantenimiento preventivo',-112,4600,[260,1300,190],4600],[3,'Señalización de vía',-96,9800,[820,3100,640],9800],[4,'Alquiler de camioneta',-84,3200,[540,700,0],3200],[2,'Mantenimiento correctivo',-75,7400,[380,2100,520],3000],[1,'Traslado de equipos',-58,6900,[1180,1400,310],6900],[3,'Señalización de vía',-50,11200,[930,3600,720],0],[4,'Mantenimiento preventivo',-40,2900,[180,850,120],2900],[1,'Traslado de equipos',-27,7300,[1260,1500,340],0],[2,'Alquiler de camioneta',-19,5400,[760,1100,280],0],[4,'Traslado de equipos',-12,3800,[690,800,150],0],[3,'Mantenimiento correctivo',-5,6100,[340,1900,410],0],[1,'Señalización de vía',0,8700,[410,900,0],0],[2,'Traslado de equipos',4,8900,[0,0,0],0]].map((a,i)=>({id:i+1,c:a[0],s:a[1],f:add(hoy,a[2]),m:a[3],cr:c[a[0]-1].cr,e:a[2]>0?ES[0]:a[2]?ES[2]:ES[1],p:a[5],g:a[4].map((m,j)=>({t:TG[j],d:['Diésel para la unidad','Cuadrilla de trabajo','Alimentación y hospedaje'][j],m})).filter(g=>g.m)}));return{c,s}};
+const KEY='demo-servicios-1';let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}db=db||seed();
+let view='panel',q='',fe='',rm='',und=null,rol='Administrador';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
+const cli=id=>db.c.find(c=>c.id==id),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),gas=s=>sum(s.g,g=>g.m),ven=s=>add(s.f,s.cr),deb=s=>s.e==ES[2]?Math.max(0,s.m-s.p):0;
+const dias=s=>Math.round((new Date(ven(s)+'T12:00')-new Date(hoy+'T12:00'))/864e5);
+const cob=s=>s.e!=ES[2]?['Aún no se cobra','m']:!deb(s)?['Pagado','ok']:dias(s)<0?['Vencido hace '+-dias(s)+' d','bad']:['Vence en '+dias(s)+' d',''];
+const adm=()=>rol=='Administrador',mes=s=>s.f.slice(0,7),mn=m=>new Date(m+'-15T12:00').toLocaleDateString('es-PE',{month:'short',year:'numeric'});
+const nid=a=>Math.max(0,...a.map(x=>x.id))+1;
+const toast=(m,u)=>{und=u||null;$('#t').innerHTML=E(m)+(u?'<button data-a="undo">Deshacer</button>':'');$('#t').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#t').hidden=true,6000)};
+const tbl=(h,r,c='stack')=>`<table class="${c}"><thead><tr>${h.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${r.map(l=>`<tr>${l.map((d,i)=>`<td data-l="${h[i][0]}" class="${h[i][1]||''}">${d}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">No hay resultados. Cambie la búsqueda o registre uno nuevo.</td></tr>`}</tbody></table>`;
+const head=(t,b='')=>`<div class="top"><h1>${t}</h1><div>${b}</div></div>`,NS='<button class="p" data-a="serv">Nuevo servicio</button>';
+const bars=(rows,max)=>rows.map(r=>`<div class="bar"><b>${E(r[0])}</b><div>${r.slice(1).map((x,i)=>`<span><i class="${i?'g':''}" style="width:${x[1]/max*60}%"></i>${x[0]} ${S(x[1])}</span>`).join('')}</div></div>`).join('');
+const fil=()=>db.s.filter(s=>{const c=cli(s.c);return(!fe||s.e==fe)&&[c.n,c.r,s.s,c.k].join(' ').toLowerCase().includes(q.toLowerCase())}).sort((a,b)=>b.f.localeCompare(a.f));
+const V={
+panel(){const t=db.s.filter(s=>s.e==ES[2]),m=t.filter(s=>mes(s)==hoy.slice(0,7)),ds=t.filter(deb).sort((a,b)=>dias(a)-dias(b)),ve=ds.filter(s=>dias(s)<0),ms=[...new Set(t.map(mes))].sort().slice(-5),R=ms.map(k=>{const a=t.filter(s=>mes(s)==k);return[mn(k),['Ingresos',sum(a,s=>s.m)],['Gastos',sum(a,gas)]]});
+return head('Panel',NS)+`<div class="k"><div>Por cobrar<strong>${S(sum(ds,deb))}</strong><small>${ds.length} servicios</small></div><div>Vencido<strong class="bad">${S(sum(ve,deb))}</strong><small>${ve.length} servicios</small></div><div>Ingresos del mes<strong>${S(sum(m,s=>s.m))}</strong><small>${m.length} servicios terminados</small></div><div>Ganancia del mes<strong class="ok">${S(sum(m,s=>s.m-gas(s)))}</strong><small>Ingresos menos gastos</small></div></div><div class="two"><section><h2>Ingresos y gastos por mes</h2>${bars(R,Math.max(1,...R.flatMap(r=>[r[1][1],r[2][1]])))}</section><section><h2>A quién cobrar primero</h2>${ds.slice(0,6).map(s=>`<div class="row"><span><b>${E(cli(s.c).n)}</b><br><small>${E(s.s)}</small></span><span class="n"><b>${S(deb(s))}</b><br><span class="${cob(s)[1]}">${cob(s)[0]}</span></span></div>`).join('')||'<p>No hay cobros pendientes.</p>'}</section></div>`},
+servicios(){return head('Servicios',NS)+`<div class="tools"><input id="q" type="search" placeholder="Buscar cliente, RUC o servicio" aria-label="Buscar" value="${E(q)}"><select id="fe" aria-label="Estado"><option value="">Todos los estados</option>${ES.map(e=>`<option ${e==fe?'selected':''}>${e}</option>`).join('')}</select>${adm()?'<button data-a="copy">Copiar para Excel</button>':''}</div><div class="scroll" id="sv">${svT()}</div>`},
+clientes(){return head('Clientes','<button class="p" data-a="cli">Nuevo cliente</button>')+'<br>'+tbl([['Razón social'],['RUC'],['Dirección'],['Contacto'],['Crédito'],['Servicios','n'],...(adm()?[['Debe','n']]:[]),['Acciones']],db.c.map(c=>{const a=db.s.filter(s=>s.c==c.id);return[`<b>${E(c.n)}</b>`,E(c.r),E(c.d),`<span>${E(c.k)}<br>${E(c.t)}</span>`,c.cr+' días',a.length,...(adm()?[S(sum(a,deb))]:[]),`<span class="act"><button data-a="cli" data-i="${c.id}">Editar</button></span>`]}))},
+cobranzas(){const a=db.s.filter(deb).sort((a,b)=>dias(a)-dias(b));return head('Cobranzas')+`<p>Total pendiente: <b>${S(sum(a,deb))}</b>. El vencimiento se calcula solo: fecha del servicio más los días de crédito.</p>`+tbl([['Cliente'],['Servicio'],['Fecha'],['Vence'],['Pendiente','n'],['Situación'],['Acciones']],a.map(s=>[`<b>${E(cli(s.c).n)}</b>`,E(s.s),F(s.f),F(ven(s)),S(deb(s)),`<span class="tag ${cob(s)[1]}">${cob(s)[0]}</span>`,`<span class="act"><button data-a="pago" data-i="${s.id}">Registrar pago</button></span>`]))},
+reportes(){const t=db.s.filter(s=>s.e==ES[2]),ms=[...new Set(t.map(mes))].sort().reverse(),a=t.filter(s=>!rm||mes(s)==rm),G=TG.map(k=>[k,['',sum(a,s=>sum(s.g.filter(g=>g.t==k),g=>g.m))]]).filter(x=>x[1][1]).sort((x,y)=>y[1][1]-x[1][1]);
+const por=k=>[...new Set(a.map(k))].map(n=>{const b=a.filter(s=>k(s)==n),i=sum(b,s=>s.m),g=sum(b,gas);return[n,i,g,i-g]}).sort((x,y)=>y[3]-x[3]).map(r=>[`<b>${E(r[0])}</b>`,S(r[1]),S(r[2]),`<b>${S(r[3])}</b>`,Math.round(r[3]/(r[1]||1)*100)+'%']);const H=n=>[[n],['Ingresos','n'],['Gastos','n'],['Ganancia','n'],['Margen','n']];
+return head('Reportes',`<select id="rm" aria-label="Mes"><option value="">Todos los meses</option>${ms.map(m=>`<option value="${m}" ${m==rm?'selected':''}>${mn(m)}</option>`).join('')}</select>`)+`<p class="m">Solo servicios terminados.</p><h2>Ganancia por cliente</h2>${tbl(H('Cliente'),por(s=>cli(s.c).n))}<br><br><h2>Ganancia por tipo de servicio</h2>${tbl(H('Servicio'),por(s=>s.s))}<br><br><h2>En qué se gasta</h2>${bars(G,Math.max(1,...G.map(g=>g[1][1])))}`},
+usuarios(){return head('Usuarios')+'<p>Cada persona entra con su usuario y ve solo lo que le corresponde. Pruebe el cambio en «Ver como».</p>'+tbl([['Usuario'],['Rol'],['Puede ver y hacer']],[['<b>Gerencia</b>','Administrador','Todo: montos, ganancias, cobranzas, reportes y usuarios'],['<b>Operaciones</b>','Operador','Registra clientes, servicios y gastos; no ve montos cobrados ni ganancias']])}};
+const svT=()=>{const A=adm();return tbl([['Cliente / RUC'],['Dirección'],['Contacto'],['Crédito'],['Servicio'],['Fecha'],['Gastos','n'],...(A?[['Monto','n'],['Ganancia','n'],['Cobro']]:[]),['Estado'],['Acciones']],fil().map(s=>{const c=cli(s.c);return[`<b>${E(c.n)}</b><br><small>${E(c.r)}</small>`,E(c.d),`${E(c.k)}<br><small>${E(c.t)}</small>`,s.cr+' días',E(s.s),F(s.f),S(gas(s)),...(A?[S(s.m),`<b>${S(s.m-gas(s))}</b>`,`<span class="tag ${cob(s)[1]}">${cob(s)[0]}</span>`]:[]),s.e,`<span class="act"><button data-a="serv" data-i="${s.id}">Ver / editar</button> ${A?`<button data-a="del" data-i="${s.id}">Eliminar</button>`:''}</span>`]}),'')};
+const NAV=()=>adm()?['panel','servicios','clientes','cobranzas','reportes','usuarios']:['servicios','clientes'];
+const draw=()=>{if(!NAV().includes(view))view=NAV()[0];$('#nav').innerHTML=NAV().map(n=>`<button data-v="${n}" ${n==view?'aria-current="page"':''}>${n[0].toUpperCase()+n.slice(1)}</button>`).join('');$('#rol').value=rol;$('#v').innerHTML=V[view]()};
+const inp=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`;
+const gx=(g={t:TG[0],d:'',m:''})=>`<div class="gx"><select aria-label="Tipo de gasto">${TG.map(t=>`<option ${t==g.t?'selected':''}>${t}</option>`).join('')}</select><input aria-label="Detalle" placeholder="Detalle" value="${E(g.d)}"><input aria-label="Monto" type="number" min="0" step="0.01" placeholder="S/" value="${g.m}"><button type="button" data-a="gdel" aria-label="Quitar gasto">×</button></div>`;
+const open=(h,f)=>{$('#dlg').innerHTML=`<form>${h}<div class="tools"><button class="p">Guardar</button><button type="button" data-a="close">Cancelar</button></div></form>`;$('#dlg form').onsubmit=e=>{e.preventDefault();f();save();$('#dlg').close();draw()};$('#dlg').showModal()};
+const tot=()=>{const g=sum([...document.querySelectorAll('.gx input[type=number]')],i=>+i.value||0);if($('#gt'))$('#gt').textContent='Total de gastos: '+S(g)+(adm()?' · Ganancia: '+S((+$('#sm').value||0)-g):'')};
+const A={
+serv(i){const s=db.s.find(x=>x.id==i),o=s||{c:db.c[0].id,s:'',f:hoy,cr:db.c[0].cr,e:ES[0],m:'',g:[]};
+open(`<h2>${s?'Editar servicio':'Nuevo servicio'}</h2><div class="f"><label>Cliente<select id="sc">${db.c.map(c=>`<option value="${c.id}" ${c.id==o.c?'selected':''}>${E(c.n)}</option>`).join('')}</select></label>${inp('ss','Servicio a realizar',o.s,'required list="ls"')}${inp('sf','Fecha de servicio',o.f,'type="date" required')}${inp('sr','Días de crédito',o.cr,'type="number" min="0" required')}${adm()?inp('sm','Monto del servicio (S/)',o.m,'type="number" min="0" step="0.01" required'):''}<label>Estado<select id="se">${ES.map(e=>`<option ${e==o.e?'selected':''}>${e}</option>`).join('')}</select></label></div><datalist id="ls">${[...new Set(db.s.map(x=>x.s))].map(x=>`<option value="${E(x)}">`).join('')}</datalist><p class="m" id="cd"></p><h2>Gastos detallados</h2><div id="gs">${(o.g.length?o.g:[undefined]).map(g=>gx(g)).join('')}</div><button type="button" data-a="gadd">Agregar gasto</button><p><b id="gt"></b></p>`,()=>{const n={c:+$('#sc').value,s:$('#ss').value.trim(),f:$('#sf').value,cr:+$('#sr').value,m:adm()?+$('#sm').value:+o.m||0,e:$('#se').value,g:[...document.querySelectorAll('.gx')].map(r=>({t:r.children[0].value,d:r.children[1].value,m:+r.children[2].value||0})).filter(g=>g.m)};s?Object.assign(s,n):db.s.push({id:nid(db.s),p:0,...n});toast('Servicio guardado')});
+const cd=()=>{const c=cli($('#sc').value);$('#cd').textContent=`RUC ${c.r} · ${c.d} · ${c.k}, ${c.t}`};cd();tot();$('#sc').onchange=()=>{cd();$('#sr').value=cli($('#sc').value).cr}},
+cli(i){const c=cli(i),o=c||{cr:30};open(`<h2>${c?'Editar cliente':'Nuevo cliente'}</h2><div class="f">${inp('cn','Nombre o razón social',o.n,'required')}${inp('cr','RUC',o.r,'required inputmode="numeric" pattern="[0-9]{11}" title="El RUC tiene 11 dígitos"')}${inp('cd1','Dirección',o.d)}${inp('ck','Contacto',o.k)}${inp('ct','Teléfono',o.t)}${inp('cc','Tiempo de crédito (días)',o.cr,'type="number" min="0" required')}</div>`,()=>{const n={n:$('#cn').value.trim(),r:$('#cr').value,d:$('#cd1').value,k:$('#ck').value,t:$('#ct').value,cr:+$('#cc').value};c?Object.assign(c,n):db.c.push({id:nid(db.c),...n});toast('Cliente guardado')})},
+pago(i){const s=db.s.find(x=>x.id==i);open(`<h2>Registrar pago</h2><p>${E(cli(s.c).n)} · ${E(s.s)}<br>Pendiente: <b>${S(deb(s))}</b></p><div class="f">${inp('pm','Monto recibido (S/)',deb(s),`type="number" min="0.01" step="0.01" max="${deb(s)}" required`)}</div>`,()=>{const b=s.p;s.p+=+$('#pm').value;toast('Pago registrado',()=>s.p=b)})},
+del(i){const k=db.s.findIndex(x=>x.id==i),[s]=db.s.splice(k,1);save();draw();toast('Servicio eliminado',()=>db.s.splice(k,0,s))},
+undo(){und?.();und=null;save();draw();$('#t').hidden=true},close(){$('#dlg').close()},
+gadd(){$('#gs').insertAdjacentHTML('beforeend',gx())},gdel(i,b){b.parentNode.remove();tot()},
+copy(){const r=[['Cliente','RUC','Dirección','Contacto','Teléfono','Crédito (días)','Servicio','Fecha','Gastos','Monto','Ganancia','Vence','Cobro','Estado'],...fil().map(s=>{const c=cli(s.c);return[c.n,c.r,c.d,c.k,c.t,s.cr,s.s,F(s.f),gas(s),s.m,s.m-gas(s),F(ven(s)),cob(s)[0],s.e]})];navigator.clipboard.writeText(r.map(l=>l.join('\t')).join('\n')).then(()=>toast('Copiado. Péguelo en Excel o Google Sheets.'),()=>toast('El navegador no permitió copiar.'))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){view=b.dataset.v;draw()}else if(b.dataset.a)A[b.dataset.a](b.dataset.i,b);else if(b.id=='reset'){const o=db;db=seed();q=fe=rm='';save();draw();toast('Datos de ejemplo restaurados',()=>db=o)}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#sv').innerHTML=svT()}tot()});
+document.addEventListener('change',e=>{const i=e.target.id,x=e.target.value;if(i=='rol'){rol=x;draw()}if(i=='fe'){fe=x;draw()}if(i=='rm'){rm=x;draw()}});
+window.claude?.hot?.snapshot?.(()=>({view,rol,q,fe,rm}));
+const start=d=>{if(d?.view)({view,rol,q,fe,rm}=d);draw()};
+draw();window.claude?.hot?.ready?.(start);
+}
+</script></body></html>

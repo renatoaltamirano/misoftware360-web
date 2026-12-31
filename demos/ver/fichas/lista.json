@@ -4,139 +4,439 @@
   "titulo": "Distribuidora de abarrotes",
   "resumen": "Controla pedidos por vendedor, stock, créditos de bodegas y cobranzas por WhatsApp.",
   "color": "#e8446a",
-  "negocio": "Distribuidora El Mirador"
+  "negocio": "Distribuidora El Mirador",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "taller-de-motos",
   "titulo": "Taller de motos",
   "resumen": "Controla repuestos, ventas del día y el arreglo de cada moto.",
   "color": "#f26a1b",
-  "negocio": "Motos El Pistón"
+  "negocio": "Motos El Pistón",
+  "cat": "Transporte",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "tienda-de-abarrotes",
   "titulo": "Tienda de abarrotes",
   "resumen": "Registra ventas, controla el stock y avisa qué productos falta reponer",
   "color": "#f2a20c",
-  "negocio": "Abarrotes Don Lucho"
+  "negocio": "Abarrotes Don Lucho",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "distribuidora-de-agua-y-gas",
   "titulo": "Distribuidora de agua y gas",
   "resumen": "Controla ventas, inventario de bidones y balones, créditos y cobranzas.",
   "color": "#1593d1",
-  "negocio": "Distribuidora Manantial Azul"
+  "negocio": "Distribuidora Manantial Azul",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "distribuidora-de-balones-de-gas",
   "titulo": "Distribuidora de balones de gas",
   "resumen": "Control de pedidos a domicilio, stock de balones llenos y vacíos, y cobro de fiados.",
   "color": "#0d6efd",
-  "negocio": "Distribuidora Gas San Martín"
+  "negocio": "Distribuidora Gas San Martín",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "distribuidora-de-agua-de-mesa",
   "titulo": "Distribuidora de agua de mesa",
-  "resumen": "Pedidos web con botones grandes para clientes, control de entregas de bidones y cobranzas diarias.",
+  "resumen": "App de pedidos con botones grandes, reparto y cobranzas del día.",
   "color": "#0284c7",
-  "negocio": "Agua Manantial San Pedro"
+  "negocio": "Agua Manantial San Pedro",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "tienda-de-celulares",
   "titulo": "Tienda de celulares",
-  "resumen": "Controla stock de equipos y accesorios, anota ventas y avisa faltantes.",
+  "resumen": "Inventario y ventas de 2 tiendas conectadas, con pase de equipos entre ellas.",
   "color": "#1e88ff",
-  "negocio": "Nexo Celulares"
+  "negocio": "Nexo Celulares",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "servicios-de-mantenimiento",
   "titulo": "Servicios de mantenimiento",
   "resumen": "Controla equipos por cliente, historial y avisos de mantenimientos vencidos.",
   "color": "#1e88e5",
-  "negocio": "Climatec Andina"
+  "negocio": "Climatec Andina",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "instalacion-y-mantenimiento",
   "titulo": "Instalación y mantenimiento",
   "resumen": "Controla equipos de clientes, mantenimientos vencidos, ventas por mes y cotizaciones.",
   "color": "#1e88e5",
-  "negocio": "Climaseg Servicios"
+  "negocio": "Climaseg Servicios",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "camaras-aire-y-electricidad",
   "titulo": "Cámaras, aire y electricidad",
   "resumen": "Controla equipos de clientes, mantenimientos vencidos, cotizaciones y ventas por mes.",
   "color": "#1677c8",
-  "negocio": "TecniSeguro Servicios"
+  "negocio": "TecniSeguro Servicios",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "tienda-de-componentes-de-computadora",
   "titulo": "Tienda de componentes de computadora",
   "resumen": "Registra ventas, controla el inventario por categorías y avisa qué reponer.",
   "color": "#2f7df6",
-  "negocio": "ArmaTuPC Andina"
+  "negocio": "ArmaTuPC Andina",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "decoracion-de-interiores",
   "titulo": "Decoración de interiores",
   "resumen": "Cotizaciones en PDF, catálogo de productos, cartera de clientes y agenda.",
   "color": "#c08552",
-  "negocio": "Ambientes Nogal"
+  "negocio": "Ambientes Nogal",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "cochera",
   "titulo": "Cochera",
-  "resumen": "Controla placas, cobros, espacios libres, abonados del mes y el resumen diario.",
+  "resumen": "Mini mapa de espacios, cobro por tiempo, abonados del mes y resumen diario.",
   "color": "#f5b301",
-  "negocio": "Cochera El Portón"
+  "negocio": "Cochera El Portón",
+  "cat": "Transporte",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "podologia",
   "titulo": "Podología",
   "resumen": "Citas, fichas de pacientes, atenciones, pagos del día y pendientes en orden.",
   "color": "#1fa39a",
-  "negocio": "Podología Paso Ligero"
+  "negocio": "Podología Paso Ligero",
+  "cat": "Salud",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "asociacion-de-propietarios",
   "titulo": "Asociación de propietarios",
   "resumen": "Controla socios, cuotas, multas, pagos y deudas con reportes de cobranza.",
   "color": "#1f8a70",
-  "negocio": "Asociación Los Cedros"
+  "negocio": "Asociación Los Cedros",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "ferreteria",
   "titulo": "Ferretería",
   "resumen": "Controla productos, entradas, salidas y avisa qué se está acabando en almacén.",
   "color": "#f28c18",
-  "negocio": "Ferretería El Perno Dorado"
+  "negocio": "Ferretería El Perno Dorado",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "veterinaria-y-peluqueria",
   "titulo": "Veterinaria y peluquería",
   "resumen": "Ordena mascotas, dueños, citas de baño, vacunas, ventas y productos por reponer.",
   "color": "#19b5a5",
-  "negocio": "Patitas Felices"
+  "negocio": "Patitas Felices",
+  "cat": "Salud",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "eventos-y-festivales",
   "titulo": "Eventos y festivales",
   "resumen": "Controla el ingreso en la puerta y muestra quiénes faltan entrar.",
   "color": "#c2418f",
-  "negocio": "Productora Luna Viva"
+  "negocio": "Productora Luna Viva",
+  "cat": "Entretenimiento",
+  "link": 1,
+  "img": 1
  },
  {
   "id": "empresa-de-prestamos",
   "titulo": "Empresa de préstamos",
   "resumen": "Controla clientes, préstamos, cuotas y pagos, y muestra quién está atrasado.",
   "color": "#1fa971",
-  "negocio": "Préstamos Avanza"
+  "negocio": "Préstamos Avanza",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "mariscos",
+  "titulo": "Compra y venta de mariscos",
+  "resumen": "Compras y ventas por kilo, stock, ganancia por producto y quién le debe.",
+  "color": "#0b7a99",
+  "negocio": "Mariscos Bahía Norte",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "lavanderia",
+  "titulo": "Lavandería",
+  "resumen": "Cada pedido con su cliente, si ya está listo y cuánto falta pagar.",
+  "color": "#2f6fde",
+  "negocio": "Lavandería Burbujas",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "produccion-textil",
+  "titulo": "Producción de telas",
+  "resumen": "Máquinas en vivo: cuáles están prendidas, su velocidad y cuánto hizo cada una.",
+  "color": "#5b3fd6",
+  "negocio": "Textil Hilos del Sur",
+  "cat": "Producción",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "academia-online",
+  "titulo": "Academia online",
+  "resumen": "Alumnos, en qué curso está cada uno, su avance y quién debe.",
+  "color": "#e0532f",
+  "negocio": "Academia Crece en Línea",
+  "cat": "Educación",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "metalmecanica",
+  "titulo": "Metalmecánica y electromecánica",
+  "resumen": "Cotizaciones, trabajos de fabricación y mantenimiento, entregas y saldos.",
+  "color": "#d4731a",
+  "negocio": "Metalmecánica Los Andes",
+  "cat": "Producción",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "restaurante-de-menu",
+  "titulo": "Restaurante de menú y carta",
+  "resumen": "La pizarra del día, pedidos por mesa y la caja, desde el celular.",
+  "color": "#c0392b",
+  "negocio": "El Fogón Norteño",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "agente-multibanco",
+  "titulo": "Agente multibanco",
+  "resumen": "Operaciones por banco, comisiones y cuánto efectivo debe haber en caja.",
+  "color": "#0a7d5a",
+  "negocio": "Agente Don Beto",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "club-de-billar",
+  "titulo": "Club de billar y pool",
+  "resumen": "Mesas con reloj, cobro por tiempo, consumo y cambio de turno.",
+  "color": "#148a4f",
+  "negocio": "Club La Carambola",
+  "cat": "Entretenimiento",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "insecticidas",
+  "titulo": "Fabricación y venta de insecticidas",
+  "resumen": "Stock por producto, ventas, clientes y cuánto sale al mes de cada uno.",
+  "color": "#5a7d0a",
+  "negocio": "Agroquímicos El Escudo",
+  "cat": "Producción",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "restobar",
+  "titulo": "Restobar",
+  "resumen": "Mapa de mesas, comandas separadas para barra y cocina, y cierre de caja.",
+  "color": "#e2572b",
+  "negocio": "La Esquina Restobar",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "polleria",
+  "titulo": "Pollería",
+  "resumen": "Comandas a cocina, pedidos para llevar y delivery, y caja del día.",
+  "color": "#d9480f",
+  "negocio": "Pollería El Brasón",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "broasteria-whatsapp",
+  "titulo": "Broastería con WhatsApp que responde solo",
+  "resumen": "La IA atiende, manda la carta y toma el pedido; usted solo cocina.",
+  "color": "#e09b00",
+  "negocio": "Broaster Don Crocante",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "distribuidora-de-bebidas",
+  "titulo": "Distribuidora de cerveza, gaseosas y gas",
+  "resumen": "Ventas, stock, envases por devolver, créditos y reparto.",
+  "color": "#1b7f3b",
+  "negocio": "Distribuidora El Puente",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "crianza-de-animales",
+  "titulo": "Crianza de animales",
+  "resumen": "Cada animal con su ficha, vacunas, peso, gastos y ventas.",
+  "color": "#7a5c1e",
+  "negocio": "Granja Los Molles",
+  "cat": "Campo",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "tienda-de-ropa",
+  "titulo": "Tienda y taller de ropa",
+  "resumen": "Stock por modelo, color y talla, ventas y qué se vende más.",
+  "color": "#b5305f",
+  "negocio": "Boutique Amapola",
+  "cat": "Tiendas",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "tienda-virtual",
+  "titulo": "Tienda virtual",
+  "resumen": "Su cliente compra desde el celular y el pedido le llega a su panel.",
+  "color": "#0f766e",
+  "negocio": "Tienda Nómada",
+  "cat": "Páginas web",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "central-de-taxis",
+  "titulo": "Central de taxis",
+  "resumen": "Pedidos de viaje, conductores libres y ocupados, y cuánto hizo cada uno.",
+  "color": "#f2b705",
+  "negocio": "Taxi Ruta Segura",
+  "cat": "Transporte",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "hostal",
+  "titulo": "Hostal",
+  "resumen": "Habitaciones en un mapa, registro de huéspedes, caja y limpieza.",
+  "color": "#33658a",
+  "negocio": "Hostal El Mirador",
+  "cat": "Alojamiento",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "optica",
+  "titulo": "Óptica",
+  "resumen": "Clientes con su receta, monturas, pedidos en laboratorio y saldos.",
+  "color": "#e0c800",
+  "negocio": "Óptica Visión Clara",
+  "cat": "Salud",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "control-de-servicios",
+  "titulo": "Servicios a crédito",
+  "resumen": "Servicios con sus gastos, clientes con días de crédito y a quién cobrar primero.",
+  "color": "#c74400",
+  "negocio": "Control de servicios",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "galletas",
+  "titulo": "Web para vender galletas",
+  "resumen": "Su cliente arma su caja, ve el total y pide por WhatsApp.",
+  "color": "#1d3bd1",
+  "negocio": "Migajón",
+  "cat": "Páginas web",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "ingeniero-civil",
+  "titulo": "Web para ingeniero civil",
+  "resumen": "El visitante dibuja la nave que necesita y escribe por un formulario.",
+  "color": "#e8480c",
+  "negocio": "Ing. Aurelio Montes",
+  "cat": "Páginas web",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "agencia-de-viajes",
+  "titulo": "Web para agencia de viajes",
+  "resumen": "Rutas con precio, fechas y reservas por WhatsApp.",
+  "color": "#e23d6d",
+  "negocio": "Ruta Quinde",
+  "cat": "Páginas web",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "venta-de-gas-y-agua",
+  "titulo": "Venta de gas y agua",
+  "resumen": "Controla stock, ventas del día, envases prestados y créditos de cada cliente.",
+  "color": "#f26a1b",
+  "negocio": "Gas y Agua El Manantial",
+  "link": 1,
+  "img": 1,
+  "cat": "Distribución"
  },
  {
   "id": "bar-restaurante",
   "titulo": "Bar restaurante",
-  "resumen": "Pedidos desde la mesa, comandas en barra, cobros y stock de bebidas",
+  "resumen": "El cliente pide desde el QR de su mesa y la comanda llega a la barra.",
   "color": "#f2a63b",
-  "negocio": "La Barra del Molino"
+  "negocio": "La Barra del Molino",
+  "cat": "Comida",
+  "link": 1,
+  "img": 1
  }
 ]

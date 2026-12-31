@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veterinaria y peluquería: pruebe el demo | Mi Software 360</title>
+<meta name="description" content="Ordena mascotas, dueños, citas de baño, vacunas, ventas y productos por reponer.">
+<meta property="og:title" content="Veterinaria y peluquería: pruebe el demo">
+<meta property="og:description" content="Ordena mascotas, dueños, citas de baño, vacunas, ventas y productos por reponer.">
+<meta property="og:image" content="https://misoftware360.com/demos/veterinaria-y-peluqueria/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/veterinaria-y-peluqueria/">
+<meta name="theme-color" content="#19b5a5">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../../demos/kit/kit.css">
+<link rel="stylesheet" href="../../demos/kit/motor.css?v=5">
+</head>
+<body>
+<div class="fallo" id="espera"><p class="mut">Abriendo su demo…</p></div>
+<script src="../../demos/kit/iconos.js"></script>
+<script src="../../demos/kit/kit.js?v=4"></script>
+<script src="../../demos/kit/motor.js?v=5"></script>
+<script>
+fetch('../../demos/ver/fichas/veterinaria-y-peluqueria.json').then(r => r.json()).then(d => { document.getElementById('espera').remove(); Motor.abrir(Object.assign(d, {"id":"veterinaria-y-peluqueria","limpio":true})) })
+  .catch(() => { document.getElementById('espera').innerHTML = '<h1>No se pudo abrir</h1><p class="mut">Revise su conexión y vuelva a cargar la página.</p>' });
+</script>
+<script src="../../medir.js" defer></script>
+</body>
+</html>

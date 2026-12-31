@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lavandería: pruebe el demo | Mi Software 360</title>
+<meta name="description" content="Cada pedido con su cliente, si ya está listo y cuánto falta pagar.">
+<meta property="og:title" content="Lavandería: pruebe el demo">
+<meta property="og:description" content="Cada pedido con su cliente, si ya está listo y cuánto falta pagar.">
+<meta property="og:image" content="https://misoftware360.com/demos/lavanderia/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/lavanderia/">
+<meta name="theme-color" content="#2f6fde">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../fonts/inter.css">
+<link rel="stylesheet" href="../../demos/kit/kit.css">
+<link rel="stylesheet" href="../../demos/kit/motor.css?v=5">
+</head>
+<body>
+<div class="fallo" id="espera"><p class="mut">Abriendo su demo…</p></div>
+<script src="../../demos/kit/iconos.js"></script>
+<script src="../../demos/kit/kit.js?v=4"></script>
+<script src="../../demos/kit/motor.js?v=5"></script>
+<script>
+fetch('../../demos/ver/fichas/lavanderia.json').then(r => r.json()).then(d => { document.getElementById('espera').remove(); Motor.abrir(Object.assign(d, {"id":"lavanderia","limpio":true})) })
+  .catch(() => { document.getElementById('espera').innerHTML = '<h1>No se pudo abrir</h1><p class="mut">Revise su conexión y vuelva a cargar la página.</p>' });
+</script>
+<script src="../../medir.js" defer></script>
+</body>
+</html>
