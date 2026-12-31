@@ -498,5 +498,19 @@
   "cat": "Páginas web",
   "link": 1,
   "img": 1
+ },
+ {
+  "id": "sauna",
+  "titulo": "Sauna",
+  "resumen": "Controla clientes, paquetes de entradas, ingresos, ventas y la caja diaria.",
+  "color": "#e07a3f",
+  "negocio": "Sauna Vapor Andino"
+ },
+ {
+  "id": "consultorio-de-ortodoncia",
+  "titulo": "Consultorio de ortodoncia",
+  "resumen": "Blog para publicar artículos de ortodoncia infantil y recibir pedidos de cita",
+  "color": "#14699e",
+  "negocio": "Consultorio Dental Sonrisa Clara"
  }
 ]
