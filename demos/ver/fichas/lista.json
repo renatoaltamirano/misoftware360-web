@@ -512,5 +512,19 @@
   "resumen": "Blog para publicar artículos de ortodoncia infantil y recibir pedidos de cita",
   "color": "#14699e",
   "negocio": "Consultorio Dental Sonrisa Clara"
+ },
+ {
+  "id": "venta-de-suplementos",
+  "titulo": "Venta de suplementos",
+  "resumen": "Registra ventas por mayor y menor, controla stock y avisa qué reponer",
+  "color": "#2fa84f",
+  "negocio": "NutriAndes Suplementos"
+ },
+ {
+  "id": "jardin-de-ninos",
+  "titulo": "Jardín de niños",
+  "resumen": "Controla mensualidades, pagos de los papás, deudas y recibos internos por alumno.",
+  "color": "#f28c28",
+  "negocio": "Jardín Semillitas de Sol"
  }
 ]
