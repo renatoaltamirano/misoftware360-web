@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Asistente para diseño y remodelación | Mi Software 360</title>
+<meta name="description" content="Un asistente responde el WhatsApp, pide los datos de la obra y agenda la visita.">
+<meta property="og:title" content="Asistente para diseño y remodelación">
+<meta property="og:description" content="Un asistente responde el WhatsApp, pide los datos de la obra y agenda la visita.">
+<meta property="og:image" content="https://misoftware360.com/demos/diseno-y-remodelacion/og.jpg">
+<meta property="og:url" content="https://misoftware360.com/demos/diseno-y-remodelacion/">
+<meta name="theme-color" content="#173a56">
+<link rel="icon" href="icono.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(../kit/fonts/figtree.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#112639;--deep:#173a56;--soft:#5d6a75;--line:#e6e4df;--wash:#f7f6f3;--rose:#e4edf4;--hot:#c93a18;--ok:#17654f;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;text-wrap:balance}h1{font-size:28px}h2{font-size:20px}h3{font-size:16px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+button{min-height:44px;padding:8px 18px;border:1px solid #cfd6db;border-radius:22px;background:#fff;cursor:pointer;font-weight:500;transition:background .15s}button:hover{background:var(--wash)}
+button.main{background:var(--deep);border-color:var(--deep);color:#fff}button.main:hover{background:#24506f}button:disabled{opacity:.4;cursor:default}button.lk{border:0;background:none;color:var(--deep);padding-inline:8px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid #b9c3cb;border-radius:12px;background:#fff}textarea{min-height:120px;resize:vertical;display:block}
+label{display:block;font-weight:500}label>input:not([type=checkbox]),label>select,label>textarea{margin-top:6px;font-weight:400}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.mut{color:var(--soft)}[hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.sw input{appearance:none;width:42px;height:25px;min-height:25px;border:0;border-radius:20px;background:#aab4bc;padding:0;margin:0;flex:none;position:relative;cursor:pointer;transition:.2s}.sw input::after{content:"";position:absolute;inset:3px auto auto 3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked{background:var(--ok)}.sw input:checked::after{transform:translateX(17px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{display:grid;grid-template:34px minmax(0,1fr)/118px minmax(0,1fr);height:100dvh;min-height:540px}
+.demo{grid-column:1/-1;background:var(--rose);display:flex;justify-content:center;align-items:center;gap:6px 14px;font-size:14px;padding-inline:12px;position:relative;z-index:5}.demo button{min-height:34px;padding:2px 8px;font-size:14px;border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;flex:none}
+#sim{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:min(330px,calc(100vw - 24px));background:#fff;border-radius:var(--r);box-shadow:0 12px 44px #11263938;padding:10px}#sim p{padding:6px 12px}#sim button{display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px}#sim button:hover{background:var(--wash)}#sim hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+nav{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:16px 8px;align-items:stretch}nav img{width:96px;display:block;margin:0 auto 14px}
+nav button{border:0;border-radius:var(--r);padding:9px 2px;font-size:13px;display:grid;gap:3px;justify-items:center;color:var(--soft);position:relative}nav button[aria-current=true]{background:var(--rose);color:var(--deep);font-weight:600}
+nav i{position:absolute;top:4px;right:28px;background:var(--hot);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:10px;min-width:19px;text-align:center;padding:0 5px;line-height:19px}
+main{overflow-y:auto}.pg{max-width:1080px;margin:auto;padding:clamp(22px,4vw,44px) clamp(16px,4vw,40px) 60px}.pg>header{margin-bottom:26px;max-width:620px}.pg>header p{color:var(--soft);margin-top:6px}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:26px;padding:5px 8px 5px 20px;display:flex;gap:10px;align-items:center;z-index:9;box-shadow:0 8px 30px #0004;max-width:calc(100vw - 24px)}#toast button{border:0;background:none;color:#a9d4f2;font-weight:700}
+@media(max-width:700px){.app{grid-template:34px minmax(0,1fr) 62px/minmax(0,1fr)}nav{grid-row:3;flex-direction:row;border:0;border-top:1px solid var(--line);padding:4px 8px}nav img{display:none}nav button{flex:1;padding:5px 2px}nav i{right:calc(50% - 26px);top:0}main{grid-row:2}.app.read{grid-template-rows:34px minmax(0,1fr) 0}.app.read nav{display:none}#toast{bottom:150px;width:max-content}}
+</style>
+<div class="app" id="app">
+<style>.m3{color:inherit;font-weight:700;white-space:nowrap}@media(max-width:760px){.m3+*:not(button){display:none}}</style><div class="demo"><a href="../../demos/" class="m3">Mi Software 360</a><span class="one">Demo con clientes inventados</span><button id="simb" aria-expanded="false" aria-controls="sim">Probar el asistente</button><div id="sim" hidden></div></div>
+<nav id="nav" aria-label="Secciones"><img id="lg" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2084%27%3E%3Cpath%20d%3D%27M20%2062V20h34v42M54%2034h26v28M12%2062h76%27%20fill%3D%27none%27%20stroke%3D%27%23173a56%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ctext%20x%3D%27100%27%20y%3D%2750%27%20font-family%3D%27Figtree%2CArial%2Csans-serif%27%20font-weight%3D%27800%27%20font-size%3D%2736%27%20fill%3D%27%23173a56%27%3ETrazo%3C/text%3E%3Ctext%20x%3D%27101%27%20y%3D%2768%27%20font-family%3D%27Figtree%2CArial%2Csans-serif%27%20font-size%3D%2713.5%27%20fill%3D%27%234b6173%27%3EDise%C3%B1o%20interior%3C/text%3E%3C/svg%3E" alt="Trazo, diseño interior y remodelación">
+<button data-v="chats"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chats<i id="cnt" hidden></i></button>
+<button data-v="clientes"><svg viewBox="0 0 24 24"><path d="M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.600 3 5.500"/></svg>Clientes</button>
+<button data-v="agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</button>
+<button data-v="asis"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg>Asistente</button></nav>
+<main>
+
+<style>
+#chats{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}.lst{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.lh{padding:20px 20px 12px;display:grid;gap:14px}.lm{display:none;width:84px;margin-right:auto}.lh .row{justify-content:space-between;flex-wrap:nowrap}#fr{font-size:15px;padding:4px 14px;min-height:40px}#fr[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--deep);font-weight:600}#q{border-radius:23px;background:var(--wash);border-color:transparent;padding-inline:18px}
+#li{overflow-y:auto;flex:1;padding:0 10px 14px}#li button{width:100%;border:0;border-radius:var(--r);text-align:left;padding:12px 10px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:0 13px;align-items:center;font-weight:400}#li button[aria-current=true]{background:var(--rose)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--deep);background:var(--rose);flex:none}.v1{background:#e6eef6;color:#2b4f75}.v2{background:#e4f1ec;color:#1b5b49}.v3{background:#fbecdc;color:#7c4713}#li [aria-current=true] .av{background:#fff}#li .av{grid-row:1/3}
+#li b{font-weight:600}#li small{font-size:13px;color:var(--soft)}#li .pv{font-size:15px;color:var(--soft)}#li button:not(.un) :is(.pv,.al){grid-column:2/4}#li .un .pv{color:var(--ink);font-weight:600}.dt{width:11px;height:11px;border-radius:50%;background:var(--deep);justify-self:end}.al{font-size:14px;font-weight:600;color:#8a4b00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al.urg{color:var(--hot)}
+.cv{display:flex;flex-direction:column;min-height:0}.th{display:flex;gap:14px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}#who{flex:1;border:0;padding:0;text-align:left;display:grid;border-radius:8px;font-weight:400}#who:hover{background:none}#who b{font-size:18px;font-weight:600}#who span{font-size:15px;color:var(--soft)}#back{border:0;padding:8px;display:none}.th .sw{font-size:15px;flex:none}
+.log{flex:1;overflow-y:auto;padding:24px clamp(14px,5vw,64px);display:flex;flex-direction:column;gap:8px;background:var(--wash)}
+.m{max-width:min(76%,540px);padding:11px 16px;border-radius:18px;white-space:pre-line;overflow-wrap:anywhere}.m small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.m.c{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 3px #11263914}.m.b,.m.f{align-self:flex-end;background:#dfeaf2;border-bottom-right-radius:5px}.m.h{align-self:flex-end;background:var(--deep);color:#fff;border-bottom-right-radius:5px}.m.h small{color:#cfe0ec}.m.b small,.m.f small{color:#4d6070}.m.s{align-self:center;color:var(--soft);font-size:14px;padding:6px}
+.m.f span{display:flex;gap:10px;align-items:center;font-weight:500}.m.f svg{flex:none}
+.dot{animation:p 1s infinite alternate}@keyframes p{to{opacity:.35}}
+#ban{margin:14px 24px 0;border-radius:var(--r);padding:10px 10px 10px 18px;background:#fff1dd;color:#5c3200;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}#ban.urg{background:#fde8e1;color:#96270c}#ban>span{flex:1 1 220px}#ban button{border-color:transparent;background:#fff;color:inherit;font-weight:600;min-height:40px;padding-block:5px}.top0{background:var(--wash)}
+#say{padding:12px 24px 18px;display:grid;gap:10px;background:#fff;position:relative}#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{font-size:15px;min-height:40px;padding:5px 15px;color:var(--deep)}
+.in{display:flex;gap:6px;align-items:flex-end;border:1px solid #b9c3cb;border-radius:26px;padding:4px 4px 4px 14px}.in:focus-within{border-color:var(--deep)}.in textarea{border:0;min-height:44px;height:44px;max-height:140px;resize:none;padding:10px 6px;background:none;outline:none}.in button{border:0;width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;border-radius:50%}
+#say.pt .in{background:#fff7e8;border-color:#d9b06a}#pt{font-size:14px;color:#6b4300}#pt button{min-height:32px;padding:0 6px;font-size:14px;text-decoration:underline}
+
+@media(max-width:960px){#chats{grid-template-columns:minmax(0,280px) minmax(0,1fr)}.th{padding-inline:16px}#ban{margin-inline:16px}#say{padding-inline:16px}.lh{padding-inline:16px}}
+@media(max-width:700px){#chats{grid-template-columns:minmax(0,1fr)}.cv{display:none}.open .lst{display:none}.open .cv{display:flex}#back{display:block}.lm{display:block}.lm+h1{position:absolute;clip-path:inset(50%)}.m{max-width:86%}.th{padding:8px 12px 8px 4px;gap:6px}#say{padding:10px 12px 12px}#ban{margin-inline:12px}}
+</style>
+<section id="chats"><div class="lst"><div class="lh"><div class="row"><img class="lm" alt="Trazo"><h1>Chats</h1><button id="fr"></button></div><input id="q" type="search" placeholder="Buscar" aria-label="Buscar cliente o mensaje"></div><div id="li"></div></div>
+<div class="cv"><div class="th"><button id="back" aria-label="Volver a los chats"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="av" id="ta"></div><button id="who" aria-label="Ver datos y cita del cliente"><b class="one" id="tn"></b><span class="one" id="ts"></span></button><label class="sw"><input type="checkbox" id="take" role="switch"><span>Asistente</span></label></div>
+<div class="top0"><div id="ban"></div></div><div class="log" id="log" aria-live="polite"></div>
+<form id="say"><div id="pt">Estás escribiendo como el cliente. <button type="button" class="lk" id="swp">Responder como Gonzalo</button></div><div id="chips"></div><div class="in"><textarea id="msg" rows="1" aria-label="Mensaje"></textarea><button class="main" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></div></form></div></section>
+
+<style>
+#stg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:22px}#stg button{border:0;border-radius:var(--r);background:var(--wash);padding:12px 14px;text-align:left;line-height:1.25;font-size:15px;color:var(--soft);display:flex;flex-direction:column;justify-content:flex-start}#stg b{font-size:26px;font-weight:600;color:var(--ink)}#stg [aria-pressed=true]{background:var(--deep);color:#fff}#stg [aria-pressed=true] b{color:#fff}
+.hd{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px}.hd input{max-width:280px;border-radius:23px;background:var(--wash);border-color:transparent;padding-inline:18px}
+.cr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 220px;gap:8px 18px;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}.cr:last-child{border:0}.cr>div{font-size:15px}.cr>div b{display:block;font-weight:500}.cr>div span:not(.al){color:var(--soft)}.cr .al{display:block}
+.cr .cw{border:0;border-radius:var(--r);padding:6px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 13px;align-items:center;text-align:left;font-weight:400}.cw .av{grid-row:1/3}.cw b{font-weight:600}.cw span:last-child{color:var(--soft);font-size:15px}.cr .nx{font-size:15px;padding-inline:10px;line-height:1.2}
+@media(max-width:900px){#stg{display:flex;overflow-x:auto;padding:3px;margin-inline:-3px}#stg button{flex:0 0 116px}}
+@media(max-width:700px){.cd.old{display:none!important}.cr{grid-template-columns:minmax(0,1fr);padding-block:14px}.cr>div{padding-left:65px}.cr .nx{margin-left:65px;justify-self:start;padding-inline:16px}.hd input{max-width:none}}
+</style>
+<section id="clientes" class="pg" hidden><div class="hd"><h1>Clientes</h1><input id="cq" type="search" placeholder="Buscar nombre o distrito" aria-label="Buscar cliente"></div><div id="stg"></div><div id="cls"></div></section>
+
+<style>
+.wk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.wk h2{margin-right:auto}.wk button{padding-inline:14px}
+#cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cd h3{text-align:center;font-weight:500;color:var(--soft);font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}.cd h3 b{display:block;font-size:24px;color:var(--ink);font-weight:600}.cd h3 span{display:block;font-size:13px;margin-top:2px;min-height:19px}.cd.now h3 b{color:var(--deep)}
+.kd{display:flex;gap:8px;margin-bottom:12px}.cd{display:flex;flex-direction:column;gap:6px}.cd button{border-radius:11px;padding:7px 4px;font-size:15px;width:100%;line-height:1.3;min-height:44px}.cd .fr{border-color:transparent;background:var(--wash);color:var(--soft)}.cd .fr:hover{background:var(--rose);color:var(--deep)}.cd .bl{border:1px dashed #aab4bc;background:none;color:var(--soft)}.cd .bk{background:var(--deep);border:0;color:#fff}.cd .bk span{display:block;font-size:14px;font-weight:400}.cd p{text-align:center;color:var(--soft);font-size:15px;padding:14px 0}
+details.cf{margin-top:34px;border-top:1px solid var(--line)}details.cf>summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0;color:var(--deep)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 56px}.cg>div{display:grid;gap:16px;align-content:start}.wd{display:grid;grid-template-columns:minmax(0,1fr) 98px 98px;gap:8px;align-items:center;min-height:54px}.wd p{grid-column:2/4;color:var(--soft)}.wd select{padding-inline:9px}
+dialog{border:0;border-radius:22px;padding:28px;width:min(500px,calc(100vw - 24px));max-height:90dvh;color:var(--ink);box-shadow:0 24px 80px #11263955}dialog::backdrop{background:#11263966}dialog>*+*{margin-top:18px}.dh{display:flex;gap:14px;align-items:center}.dh>div:has(h2){flex:1}
+.nxt{background:var(--rose);border-radius:var(--r);padding:14px 18px;color:var(--deep)}.nxt b{display:block;font-size:19px;font-weight:600}.inf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;margin:20px 0 0}.inf dt{color:var(--soft)}.inf dd{margin:0;overflow-wrap:anywhere}
+.ds,.hs{display:flex;gap:8px;overflow-x:auto;padding:3px}.ds button{flex:none;border-radius:var(--r);line-height:1.25;padding:8px 14px}.ds b{display:block;font-size:18px}.hs{flex-wrap:wrap}.hs button{font-size:15px;padding-inline:13px}[aria-pressed=true].p{background:var(--deep);color:#fff;border-color:var(--deep)}
+@media(max-width:700px){#cal{grid-template-columns:minmax(0,1fr);gap:22px}.cd h3{text-align:left;margin:0}.cd h3 b,.cd h3 span{display:inline;font-size:18px}.cd h3 span{font-size:14px;margin-left:8px}}
+</style>
+<section id="agenda" class="pg" hidden><header><h1>Agenda</h1><p>Toca un horario libre para agendar o bloquearlo. El asistente solo ofrece los que están libres.</p></header>
+<div class="wk"><h2 id="wt"></h2><button id="wp">Anterior</button><button id="wn">Siguiente</button></div><div id="cal"></div>
+<details class="cf"><summary>Cambiar mis horarios de atención</summary><div class="cg"><div id="wds"></div><div>
+<label>Duración de cada cita<select id="v-dur"><option value="60">1 hora</option><option value="90">1 hora y media</option><option value="120">2 horas</option></select></label>
+<label>Tiempo para trasladarte<select id="v-gap"><option value="0">Sin espacio entre citas</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
+<label>Anticipación mínima<select id="v-notice"><option value="0">Puede ser el mismo día</option><option value="1">Desde el día siguiente</option><option value="2">Con 2 días de anticipación</option></select></label>
+<label>Recordatorio al cliente<select id="v-rem"><option value="1d">Un día antes</option><option value="2h">2 horas antes</option><option value="both">Un día y 2 horas antes</option><option value="no">No enviar</option></select></label>
+<label class="sw"><input type="checkbox" id="v-lunch" role="switch">Dejar libre el almuerzo, de 1:00 a 2:00 p. m.</label>
+<label class="sw"><input type="checkbox" id="v-vc" role="switch">Ofrecer también reuniones por Google Meet</label></div></div>
+<p class="mut" style="margin-top:18px">En el sistema final, la agenda se conecta con tu Google Calendar.</p></details></section>
+
+<style>
+.try{background:var(--wash);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}.try>label{font-size:18px;font-weight:600}.try input{font-size:18px;min-height:54px;border-radius:27px;padding-inline:22px}#t-ch{display:flex;flex-wrap:wrap;gap:8px}#t-ch button{font-size:15px;min-height:40px;padding:5px 15px}
+#tr{background:#fff;border-radius:var(--r);padding:18px 22px;white-space:pre-line}#tr b{display:block;font-size:18px;font-weight:600;margin-bottom:6px;color:var(--deep)}#tr.hand b{color:var(--hot)}#tr.duda b{color:#8a4b00}#tr.pro b{color:var(--ok)}#asks{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:8px}
+.nev{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}.nev li{border:1px solid var(--line);border-radius:22px;padding:8px 18px}
+.cf p.mut{padding-bottom:4px}.pr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 12px;align-items:center}
+</style>
+<section id="asis" class="pg" hidden><header><h1>Tú decides cómo responde</h1><p>Escribe lo que preguntaría un cliente y mira qué haría el asistente.</p></header>
+<div class="try"><input id="t-in" autocomplete="off" aria-label="Pregunta de prueba"><div id="t-ch"></div><div id="tr" aria-live="polite"></div></div>
+<h2 style="margin-top:34px">Qué pregunta antes de agendar</h2><p class="mut" style="margin-top:4px">El nombre y el tipo de proyecto los pide siempre.</p><div id="asks"></div>
+<h2 style="margin-top:34px">Nunca lo hace</h2><ul class="nev" style="margin-top:14px"><li>Inventar un precio</li><li>Prometer plazos de obra</li><li>Responder lo que no sabe</li></ul>
+<details class="cf"><summary>Cambiar lo que responde</summary><div class="cg"><div><label>Saludo<textarea id="c-hi"></textarea></label><label>Cuando preguntan el precio<textarea id="c-price" style="min-height:150px"></textarea></label></div><div><label>Cuando te pasa al cliente<textarea id="c-hand"></textarea></label><label>Palabras que lo pasan contigo<textarea id="c-words"></textarea></label></div></div></details>
+<label class="sw" style="margin-top:22px"><input type="checkbox" id="ia" role="switch">Asistente encendido en todos los chats</label></section>
+</main></div>
+<dialog id="dlg" aria-labelledby="dn"></dialog><div id="toast" role="status" hidden></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const STAGES=['Nuevo','Calificado','Visita agendada','Cotización enviada','En diseño','Implementación'];
+const TW=[['Cocina',/cocina/],['Baño',/\bbanos?\b/],['Sala o comedor',/\bsala\b|comedor/],['Dormitorio',/dormitorio|cuarto|habitacion/],['Oficina o local',/oficina|\blocal\b|consultorio|tienda/],['Vivienda completa',/departamento|\bdepa\b|\bcasa\b|vivienda|complet/]],TYPES=TW.map(x=>x[0]);
+const typeOf=n=>TW.find(([,r])=>r.test(n))?.[0];
+const NAMES={district:'Distrito',m2:'Metros cuadrados',when:'Fecha para empezar',budget:'Presupuesto'},VIS='Visita técnica',MEET='Reunión por Google Meet';
+// ---- qué entiende el asistente ----
+const words=s=>s.split(',').map(norm).filter(Boolean),has=(n,w)=>new RegExp('(^|[^a-z0-9])'+w.replace(/[^a-z0-9 ]/g,'')+'([^a-z0-9]|$)').test(n);
+const isPrice=n=>/precio|presupuesto\?|cuanto (cuesta|sale|cobra|esta|seria|vale|me)|costo|tarifa/.test(n),isHours=n=>/horario|atienden|a que hora/.test(n);
+const classify=t=>{const n=norm(t);return words(S.cfg.words).some(w=>has(n,w))?'hand':isPrice(n)?'price':isHours(n)?'hours':/agend|visita|\bcita\b/.test(n)||typeOf(n)&&!/cuant|demora|garantia|incluye/.test(n)?'pro':'duda'};
+// ---- fechas ----
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),mn=h=>+h.slice(0,2)*60+ +h.slice(3),hm=m=>pad(m/60|0)+':'+pad(m%60);
+const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],dt=s=>new Date(s.replace(' ','T')+':00');
+const h12=m=>((m/60|0)%12||12)+':'+pad(m%60)+(m<720?' a. m.':' p. m.'),hr=s=>h12(mn(s.slice(11)));
+const sl=s=>DAYS[dt(s).getDay()]+' '+ +s.slice(8,10)+', '+hr(s);
+const kl=l=>l.kind===MEET?'reunión por Google Meet':'visita técnica',f1st=l=>(l.name||'').split(' ')[0];
+const REM={'1d':'un día antes','2h':'2 horas antes',both:'un día antes y 2 horas antes'};
+const remMsg=l=>`Hola${f1st(l)?' '+f1st(l):''}, te recuerdo tu ${kl(l)}:\n${sl(l.slot)}\n\n¿Me confirmas que sigue en pie?`;
+const okMsg=l=>`¡Listo! Tu ${kl(l)} quedó agendada:\n${sl(l.slot)}${l.kind!==MEET&&l.district?'\n'+l.district:''}\n\n${l.kind===MEET?'El enlace de Google Meet te llegará por este chat.':'Antes de la visita te pediremos la dirección exacta.'}${S.cfg.av.rem!=='no'?' Te enviaré un recordatorio '+REM[S.cfg.av.rem]+'.':''}`;
+// ---- ejemplos: [nombre, proyecto, distrito, medidas, inicio, origen, etapa, tipo de cita, [días atrás, hora], extras, mensajes] ----
+const HI='¡Hola! Gracias por escribir a Trazo. Soy el asistente virtual y te ayudo a empezar tu proyecto.';
+const N1='¿Me dices tu nombre, por favor?',N3='Estos son los horarios libres:',D='b:Anotado. ',CU='¿Para cuándo te gustaría empezar?',ME='¿Cuántos metros cuadrados tiene, más o menos?',DI='¿En qué distrito está el proyecto?',NX='¡Ya tengo lo principal! ¿Cómo quieres continuar?';
+const SEED=[
+['Carlos Vega','Oficina o local','San Isidro','60 m²','Lo antes posible','Facebook',1,'',[0,'08:12'],{ago:6,alert:'Quiere hablar contigo',un:1},['c:Hola, necesito remodelar mi oficina','b:'+HI,'b:Veo que se trata de: oficina o local. '+N1,'c:Carlos Vega','b:Mucho gusto, Carlos. '+DI,'c:San Isidro','b:Anotado. '+ME,'c:60','b:Gracias. '+CU,'c:Lo antes posible','b:'+NX,'c:Prefiero hablar con una persona','b:__HAND__']],
+['Patricia Núñez','Baño','La Molina','7 m²','Solo estoy cotizando','Instagram',1,'',[0,'07:35'],{ago:75,alert:'Consulta por responder',un:1,note:'¿También cambian las tuberías?'},['c:Buenas, ¿cuánto cuesta remodelar un baño?','b:'+HI,'b:__PRICE__','b:'+N1,'c:Patricia Núñez','b:Mucho gusto, Patricia. '+DI,'c:La Molina','b:Anotado. '+ME,'c:7','b:Gracias. '+CU,'c:Solo estoy cotizando','c:¿También cambian las tuberías?','b:Buena pregunta. La dejo anotada para que Gonzalo te la confirme.']],
+['Sofía Linares','Cocina','Miraflores','10 m²','En uno o dos meses','Facebook',2,VIS,[0,'01:24'],{pick:3,un:1,nt:1},['c:Hola, vi su anuncio. Quiero remodelar mi cocina','b:'+HI+'\n\nA esta hora Gonzalo no está disponible, pero puedo agendarte una cita ahora mismo.','b:'+N1,'c:Sofía Linares','b:Mucho gusto, Sofía. '+DI,'c:Miraflores','b:Anotado. '+ME,'c:10 m²','b:Gracias. '+CU,'c:En uno o dos meses','b:'+NX,'c:Agendar visita técnica','b:'+N3,'b:__SLOT__','c:Qué rápido, gracias']],
+['Andrés Salas','Cocina','San Borja','14 m²','Lo antes posible','Facebook',2,VIS,[1,'19:05'],{pick:0,rem:1},['c:Quiero cambiar los muebles de mi cocina','b:'+HI,'b:'+N1,'c:Andrés Salas','b:Mucho gusto, Andrés. '+DI,'c:San Borja','b:Anotado. '+ME,'c:14','b:Gracias. '+CU,'c:Lo antes posible','b:'+NX,'c:Agendar visita técnica','b:'+N3,'b:__SLOT__']],
+['Lucía Ramos','Sala o comedor','Miraflores','28 m²','','WhatsApp directo',0,'',[1,'17:48'],{step:'when'},['c:Hola, quiero rediseñar mi sala','b:'+HI,'b:'+N1,'c:Lucía Ramos','b:Mucho gusto, Lucía. '+DI,'c:Miraflores','b:Anotado. '+ME,'c:28 m²','b:Gracias. '+CU]],
+['Marta Quispe','Vivienda completa','Surco','95 m²','En uno o dos meses','Instagram',2,MEET,[1,'12:20'],{pick:6,alert:'Quiere cambiar su cita',un:1,note:'¿Podemos cambiar la reunión? Me salió un viaje'},['c:Acabo de comprar un departamento y quiero remodelarlo','b:'+HI,'b:'+N1,'c:Marta Quispe','b:Mucho gusto, Marta. '+DI,'c:Surco','b:Anotado. '+ME,'c:95','b:Gracias. '+CU,'c:En uno o dos meses','b:'+NX,'c:Reunión por Google Meet','b:'+N3,'b:__SLOT__','c:¿Podemos cambiar la reunión? Me salió un viaje','b:Le aviso a Gonzalo para que te ayude a cambiar tu cita.']],
+['Diego Flores','Dormitorio','Jesús María','18 m²','En uno o dos meses','Facebook',3,'',[2,'16:10'],{human:1},['c:Hola Gonzalo, ¿ya tienes la cotización del dormitorio?','h:Hola Diego, sí. Te la acabo de enviar a tu correo. Revísala y me cuentas.','c:Perfecto, la reviso con mi esposa']],
+['Elena Torres','Vivienda completa','Barranco','80 m²','Lo antes posible','WhatsApp directo',4,MEET,[2,'11:32'],{pick:5,human:1},['h:Hola Elena, ya tengo la segunda propuesta de diseño. La vemos en la reunión.','h:__SLOT__','c:Buenísimo, ahí estaré']],
+['Raúl Campos','Cocina','Magdalena','11 m²','Lo antes posible','Web',5,'',[3,'09:15'],{human:1},['h:Hola Raúl, hoy terminaron de instalar los muebles bajos.','c:Excelente, ¿mañana siguen con los altos?','h:Sí, desde las 9.']],
+['Natalia Prado','Baño','Pueblo Libre','5 m²','En uno o dos meses','Instagram',1,'',[4,'20:41'],{},['c:Hola, ¿atienden los sábados?','b:'+HI,'b:Atendemos:\n__HOURS__','b:'+N1,'c:Natalia Prado','b:Mucho gusto, Natalia. ¿Qué espacio quieres diseñar o remodelar?','c:Mi baño','b:Perfecto. '+DI,'c:Pueblo Libre','b:Anotado. '+ME,'c:5','b:Gracias. '+CU,'c:En uno o dos meses','b:'+NX,'c:Lo converso en casa y te aviso']]];
+const phone=i=>'+51 900 000 '+String(100+i*37).slice(-3);
+const fresh=()=>({v:'trazo1',off:Object.fromEntries([0,1].flatMap(y=>['-01-01','-12-25'].map(d=>[new Date().getFullYear()+y+d,'Feriado']))),blk:{},wk:0,view:'chats',sel:null,open:false,pend:false,ia:true,as:'d',cnt:20,stage:-1,leads:[],
+ cfg:{av:{days:DAYS.map((_,i)=>({on:i>0,a:'09:00',b:i===6?'13:00':'18:00'})),lunch:true,dur:90,gap:30,notice:1,rem:'1d',vc:true},hi:HI,
+ price:'El precio depende de las medidas, los materiales y el diseño. Para darte un monto serio, Gonzalo primero revisa el espacio y luego te envía la cotización.',
+ hand:'Claro, le aviso a Gonzalo ahora mismo. Te responderá por este mismo chat apenas se desocupe.',words:'persona, humano, asesor, ingeniero, hablar con gonzalo, pásame, llamar, llámame',asks:{district:true,m2:true,when:true,budget:false}}});
+let S=fresh();const runs=new Map(),busy=new Set();
+const all=()=>S.leads,find=id=>S.leads.find(x=>x.id===id);
+const slotsOf=k=>{const v=S.cfg.av,c=v.days[dt(k+' 12:00').getDay()],o=[];if(!c.on||S.off[k])return o;for(let t=mn(c.a);t+v.dur<=mn(c.b);){if(v.lunch&&t<840&&t+v.dur>780){t=840;continue}o.push(k+' '+hm(t));t+=v.dur+v.gap}return o};
+const booked=()=>all().filter(l=>l.slot);
+const taken=(s,me)=>{const v=S.cfg.av,a=mn(s.slice(11));return booked().some(l=>{if(l===me||l.slot.slice(0,10)!==s.slice(0,10))return false;const b=mn(l.slot.slice(11));return a<b+(l.dur||90)+v.gap&&b<a+v.dur+v.gap})};
+const isFree=(s,me)=>!S.blk[s]&&!taken(s,me)&&s>=key(plus(S.cfg.av.notice))&&dt(s)-Date.now()>72e5;
+const free=me=>{const o=[];for(let i=S.cfg.av.notice;i<45;i++)o.push(...slotsOf(key(plus(i))).filter(s=>isFree(s,me)));return o};
+const clock=ts=>{const d=new Date(ts);return h12(d.getHours()*60+d.getMinutes())};
+const dayOf=ts=>{const k=key(new Date(ts));return k===key(plus(0))?'Hoy':k===key(plus(-1))?'Ayer':new Date(ts).toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'})};
+const lastTs=l=>l.chat.length?l.chat[l.chat.length-1].ts:l.ts||0,when=l=>{const m=l.chat[l.chat.length-1];if(!m)return'';const d=dayOf(m.ts);return d==='Hoy'?m.h||clock(m.ts):d==='Ayer'?d:new Date(m.ts).toLocaleDateString('es-PE',{day:'numeric',month:'short'})};
+const fits=w=>free().filter(s=>(w.dow==null||dt(s).getDay()===w.dow)&&(!w.date||s.startsWith(w.date))&&(!w.part||(w.part==='am')===(mn(s.slice(11))<720)));
+const spread=f=>f.length<4?f:[f[0],f[f.length/2|0],f[f.length-1]];
+const offer=l=>{if(l?.want){const f=fits(l.want),d=f[0]?.slice(0,10);if(d)return spread(f.filter(s=>s.startsWith(d)))}
+ const f=free(),ds=[...new Set(f.map(s=>s.slice(0,10)))];if(ds.length<3)return f.slice(0,3);const n=(l?.page||0)*3%ds.length;return ds.slice(n,n+3).map((d,i)=>{const o=f.filter(s=>s.startsWith(d));return o[i*2%o.length]})};
+const wish=n=>{const w={},d=DAYS.findIndex(x=>new RegExp('\\b'+norm(x)+'\\b').test(n));if(d>=0)w.dow=d;if(/tarde|noche/.test(n))w.part='pm';else if(/(la|por la|en la|de la) manana|temprano/.test(n))w.part='am';if(/pasado manana/.test(n))w.date=key(plus(2));else if(/manana/.test(n)&&w.part!=='am'&&d<0)w.date=key(plus(1));else if(/\bhoy\b/.test(n))w.date=key(plus(0));const h=n.match(/(?:a las |^|\s)(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.? ?m|p\.? ?m)?/);if(h&&(h[3]||h[2]||/a las/.test(n))){let x=+h[1];if(/^p/.test(h[3]||'')&&x<12||!h[3]&&x<8)x+=12;w.hour=x}return Object.keys(w).length?w:null};
+const hoursTxt=()=>{const g=[];for(const i of[1,2,3,4,5,6,0]){const c=S.cfg.av.days[i];if(!c.on)continue;const k=c.a+c.b,p=g[g.length-1];if(p&&p.k===k&&p.i===i-1){p.i=i;p.e=DAYS[i]}else g.push({k,i,s:DAYS[i],e:DAYS[i],t:h12(mn(c.a))+' a '+h12(mn(c.b))})}return g.map(x=>(x.s===x.e?x.s:x.s+' a '+x.e)+', de '+x.t).join('\n')};
+function seed(st){const f=free();st.leads=SEED.map(([name,type,district,m2,when,src,stage,kind,[d,h],x,ms],i)=>{const t0=new Date();t0.setDate(t0.getDate()-d);t0.setHours(+h.slice(0,2),+h.slice(3),0,0);if(x.ago)t0.setTime(Date.now()-x.ago*6e4-ms.length*4e4);else if(t0>Date.now()-36e5&&d===0)t0.setDate(t0.getDate()-1);
+ const l={id:'p'+i,name,type,district,m2,when,src,stage,kind,phone:phone(i),step:'done',page:0,un:0,...x};if(l.pick!=null){l.slot=f[l.pick];l.dur=90;delete l.pick}
+ const R={__HAND__:st.cfg.hand,__PRICE__:st.cfg.price,__SLOT__:l.slot?(l.human?'Quedamos para el '+sl(l.slot)+'\nEl enlace de Google Meet te llega por aquí.':okMsg(l)):''};
+ l.chat=ms.flatMap(m=>m.endsWith(N3)&&l.slot?[m+'\n'+[l.slot,...f.filter(s=>s>l.slot).filter((_,i)=>i===2||i===7)].map(sl).join('\n'),'c:'+sl(l.slot)]:[m]).map((m,j)=>{const k=m[0];let t=m.slice(2);for(const r in R)t=t.replace(r,R[r]);t=t.replace('__HOURS__',hoursTxt());return{f:k,t,ts:+t0+j*4e4,...(k==='h'?{who:'Gonzalo'}:{})}});
+ if(l.rem&&l.slot.startsWith(key(plus(1)))){const t=Math.min(Date.now()-24e5,+dt(l.slot)-864e5);l.chat.push({f:'b',t:remMsg(l),ts:Math.max(t,l.chat[l.chat.length-1].ts+6e4)},{f:'c',t:'Sí, confirmo',ts:Math.max(t,l.chat[l.chat.length-1].ts+6e4)+6e4});l.conf=true}return l})}
+const chips=l=>{if(!l||busy.has(l.id)||l.human||!S.ia)return[];return{start:['Hola, quiero remodelar mi cocina','¿Cuánto cuesta remodelar un baño?'],type:TYPES,district:['Surco','Miraflores','La Molina'],m2:['10 m²','25 m²','No lo sé'],when:['Lo antes posible','En uno o dos meses','Solo estoy cotizando'],budget:['Prefiero conversarlo'],next:['Agendar visita técnica',...(S.cfg.av.vc?[MEET]:[]),'Hablar con Gonzalo'],slot:free().length?[...offer(l).map(sl),'Otro horario']:[],done:l.slot&&l.asked&&!l.conf?['Sí, confirmo','Quiero cambiar la cita']:[]}[l.step]||[]};
+const Q={type:'¿Qué espacio quieres diseñar o remodelar?',name:N1,district:DI,m2:ME+' Si no lo sabes, no hay problema.',when:CU,budget:'¿Tienes un presupuesto aproximado en mente?',next:NX,slot:N3};
+const stop=l=>{runs.set(l.id,(runs.get(l.id)||0)+1);busy.delete(l.id)};
+const add=(l,f,t,x={})=>{l.chat.push({f,t,ts:Date.now(),...(l.sim&&f!=='h'?{h:'2:15 a. m.'}:{}),...x});if(f==='c'&&!(S.view==='chats'&&S.sel===l.id))l.un++;draw()};
+async function bot(l,t){const r=runs.get(l.id);busy.add(l.id);draw();await wait(900);if(runs.get(l.id)!==r)throw 0;busy.delete(l.id);if(l.step==='slot'&&/:$/.test(t))t+='\n'+offer(l).map(sl).join('\n');add(l,'b',t)}
+const flag=(l,a)=>{const r={'Quiere hablar contigo':3,'Quiere cambiar su cita':2};if((r[a]||1)>=(r[l.alert]||0))l.alert=a},memo=(l,t)=>{l.note=(l.note?l.note+' / ':'')+t};
+const full=async l=>{flag(l,'Quiere cita, sin horarios libres');l.step='done';return bot(l,'Por ahora no quedan horarios libres. Le aviso a Gonzalo para que te proponga una fecha.')};
+async function next(l,pre=''){l.step=['name','type',...Object.keys(NAMES).filter(k=>S.cfg.asks[k])].find(k=>!l[k])||'next';if(l.step==='next')l.stage=Math.max(l.stage,1);return bot(l,(pre?pre+' ':'')+Q[l.step])}
+async function handoff(l){flag(l,'Quiere hablar contigo');if(l.name&&l.type)l.stage=Math.max(l.stage,1);l.step='done';return bot(l,S.cfg.hand+(l.sim?' Ahora es de madrugada, así que será en su horario de atención.':''))}
+async function receive(l,t){t=t.trim();if(!t||busy.has(l.id))return;const n=norm(t),ty=typeOf(n),price=isPrice(n),q=/\?/.test(t);
+ if(/facebook/.test(n))l.src='Facebook';if(/instagram/.test(n))l.src='Instagram';if(/(su|la|tu) (pagina )?web/.test(n))l.src='Web';
+ const want=words(S.cfg.words).some(w=>has(n,w))&&(l.step!=='name'||/hablar|quiero|prefiero|comunic|pasame|llam(ar|en|ame)/.test(n));
+ if(l.human||!S.ia)flag(l,'Por responder');
+ add(l,'c',t);if(l.human||!S.ia)return;
+ if(l.step==='start'){l.step='name';if(ty)l.type=ty;await bot(l,S.cfg.hi+(l.sim?'\n\nA esta hora Gonzalo no está disponible, pero puedo agendarte una cita ahora mismo.':''));if(want)return handoff(l);if(price){await bot(l,S.cfg.price);return next(l)}if(isHours(n)){await bot(l,'Atendemos:\n'+hoursTxt());return next(l)}
+  if(q&&!ty&&!/informacion|cita|visita/.test(n)){memo(l,t);flag(l,'Consulta por responder');return next(l,'Dejé tu consulta anotada para Gonzalo.')}return next(l,ty?'Veo que se trata de: '+ty.toLowerCase()+'.':'')}
+ if(want)return handoff(l);
+ const ask=Q[l.step]&&l.step!=='done'?'\n\n'+Q[l.step]:'';
+ if(price&&l.step!=='budget')return bot(l,S.cfg.price+ask);
+ if(l.step!=='slot'&&isHours(n))return bot(l,'Atendemos:\n'+hoursTxt()+ask);
+ if(l.step==='done'){if(l.slot&&/cancel|cambi|reprogram|no podre|no puedo/.test(n)){memo(l,t);flag(l,'Quiere cambiar su cita');return bot(l,'Le aviso a Gonzalo para que te ayude a cambiar tu cita.')}
+  if(l.slot&&/confirm|^si\b/.test(n)){l.conf=true;return bot(l,'¡Gracias! Tu cita queda confirmada.')}
+  if(/gracias|\bok\b|listo|perfecto/.test(n)&&n.length<40)return bot(l,'Gracias a ti. Que tengas un buen día.');
+  if(!l.slot&&/\bcita|agend|reserv|visita/.test(n))return next(l);memo(l,t);flag(l,'Consulta por responder');return bot(l,'Anotado, se lo paso a Gonzalo junto con tus datos.')}
+ const agenda=l.step==='next'&&/agend|visita|cita|^si\b|meet|video|virtual|reunion/.test(n);
+ if(q&&l.step!=='slot'&&!agenda){memo(l,t);flag(l,'Consulta por responder');return bot(l,'Buena pregunta. La dejo anotada para que Gonzalo te la confirme.'+ask)}
+ if(l.step==='name'){const v=t.replace(/^(hola,?\s*)?(soy|me llamo|mi nombre es)\s+/i,'').replace(/[.!]+$/,'');if(v.split(' ').length>5||/\d/.test(v)){memo(l,t);return bot(l,'Lo dejo anotado para Gonzalo.\n\n'+Q.name)}l.name=v.slice(0,50);return next(l,'Mucho gusto, '+f1st(l)+'.')}
+ if(l.step==='type'){l.type=ty||t.slice(0,50);return next(l,'Perfecto.')}
+ if(l.step==='m2'){const x=t.match(/\d+([.,]\d+)?/);l.m2=x?x[0]+' m²':'Por medir';return next(l,x?'Gracias.':'Tranquilo, se mide en la visita.')}
+ if(NAMES[l.step]){l[l.step]=t.slice(0,60);return next(l,'Anotado.')}
+ if(l.step==='next'){if(!agenda)return bot(l,'Puedo agendarte una visita técnica'+(S.cfg.av.vc?' o una reunión por Google Meet':'')+', o pasarte con Gonzalo. ¿Qué prefieres?');
+  if(!free().length)return full(l);l.kind=S.cfg.av.vc&&/meet|video|virtual|reunion/.test(n)?MEET:VIS;const w=wish(n);l.page=0;l.want=w&&(w.dow!=null||w.date||w.part)?w:null;l.step='slot';return bot(l,Q.slot)}
+ if(l.step==='slot'){if(!free().length)return full(l);let p=free().find(s=>norm(sl(s))===n);const w=wish(n);
+  if(!p&&/otr|ningun/.test(n)&&!w){l.want=null;l.page++;return bot(l,'Claro, también tengo estos:')}
+  if(!p&&w){const f=w.dow!=null||w.date||w.part?fits(w):offer(l),x=w.hour!=null?f.filter(s=>+s.slice(11,13)===w.hour&&s.slice(0,10)===f[0].slice(0,10)):[];if(x.length&&(w.dow!=null||w.date||x.length===1))p=x[0];
+   else{l.want=w.dow!=null||w.date||w.part?w:null;return bot(l,!f.length?'En ese momento no hay horarios libres. Lo más cercano es:':w.hour!=null?'A esa hora no hay espacio. Puede ser en estos horarios:':'Sí, Gonzalo tiene libre:')}}
+  if(!p)return bot(l,'Elige uno de los horarios o dime qué día te acomoda.');
+  l.slot=p;l.dur=S.cfg.av.dur;l.stage=Math.max(l.stage,2);l.step='done';l.want=null;l.conf=false;await bot(l,okMsg(l));toast(nm(l)+' agendó: '+sl(p))}
+}
+const go=(l,t)=>receive(l,t).catch(e=>{if(e!==0)throw e});
+const pick=(id,as)=>{if(S.sel!==id)$('msg').value='';S.sel=id;S.open=true;S.view='chats';const l=find(id);if(l)l.un=0;S.as=as||'d';draw();grow()};
+function nueva(sim){const i=S.cnt++,l={id:'n'+i+Date.now(),name:'',phone:phone(i),src:'WhatsApp directo',stage:0,step:'start',page:0,un:0,chat:[],ts:Date.now(),sim};S.leads.unshift(l);S.pend=false;$('q').value='';pick(l.id,'p');return find(l.id)}
+// cada ejemplo responde según lo que pregunte el asistente, así funciona aunque cambien los datos que pide
+const EX=[['Agenda una visita',0,'Hola, vi su anuncio en Facebook. Quiero remodelar mi cocina',{name:'Rosa Medina',district:'Surco',m2:'12 m²',when:'En uno o dos meses',next:'Agendar visita técnica',slot:0}],['Pregunta el precio',0,'Buenas, ¿cuánto cuesta remodelar un baño?',{name:'Jorge Paredes',district:'San Miguel',m2:'6 m²',when:'Lo antes posible',ask:['m2','¿También hacen la gasfitería?'],next:'Agendar visita técnica',slot:0}],['Pide otro día',0,'Hola, quiero remodelar mi sala',{name:'Luis Herrera',district:'Barranco',m2:'25 m²',when:'Lo antes posible',next:'Agendar visita técnica',ask:['slot','¿Tienes algo el sábado por la mañana?'],slot:0}],['Prefiere Google Meet',0,'Hola, vi su Instagram. Necesito el diseño de un consultorio',{name:'Daniela Ríos',district:'Lince',m2:'No lo sé',when:'En uno o dos meses',next:MEET,slot:0}],['Escribe a las 2:15 a. m.',1,'Hola, quiero remodelar todo mi departamento',{name:'Ana Torres',district:'Jesús María',m2:'85 m²',when:'Lo antes posible',next:'Agendar visita técnica',slot:0}],['Pide hablar contigo',0,'Hola, quiero remodelar mi cocina',{name:'Óscar Díaz',district:'Prefiero hablar con una persona, por favor'}]];
+async function play(i){const[,night,first,A]=EX[i],l=nueva(!!night);let used=false,say=first;try{for(let k=0;k<14&&say!=null;k++){await wait(k?1300:400);if(l.human||!find(l.id))return;await receive(l,say===0?sl(offer(l)[0]):say);if(l.step==='done')break;if(A.ask?.[0]===l.step&&!used){used=true;say=A.ask[1]}else say=l.step==='budget'?'Prefiero conversarlo':A[l.step]}if(S.sel===l.id&&!$('msg').value){S.as='d';draw()}}catch(e){if(e!==0)throw e}}
+// ---- pantalla ----
+const short=s=>DAYS[dt(s).getDay()].slice(0,3)+' '+ +s.slice(8,10)+', '+hr(s);
+const bub=(m,nx)=>{const last=!nx||nx.f!==m.f,h=m.h||clock(m.ts),w=m.f==='h'?'Gonzalo · ':m.f==='b'?'Asistente · ':'';return`<div class="m ${m.f}">${esc(m.t)}${last?`<small>${w}${h}</small>`:''}</div>`};
+const thread=l=>{let d='';return l.chat.map((m,i)=>{const x=dayOf(m.ts),s=x===d?'':`<div class="m s">${x}</div>`;d=x;return s+bub(m,l.chat[i+1])}).join('')};
+const ini=l=>l.name?l.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase():'+',vc=l=>'av v'+[...l.phone].reduce((a,c)=>a+c.charCodeAt(0),0)%4,nm=l=>l.name||'Cliente nuevo';
+let tt;function toast(t,undo){$('toast').innerHTML=`<span>${esc(t)}</span>${undo?'<button>Deshacer</button>':'<span></span>'}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000);if(undo)$('toast').querySelector('button').onclick=()=>{undo();$('toast').hidden=true;draw()}}
+function draw(){
+ for(const v of['chats','clientes','agenda','asis'])$(v).hidden=S.view!==v;$('app').classList.toggle('read',S.open&&S.view==='chats');$('chats').classList.toggle('open',S.open);
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view));
+ const q=norm($('q').value),pend=all().filter(l=>l.alert),list=(S.pend?pend:all()).filter(l=>!q||norm([l.name,l.phone,l.type,l.district,...l.chat.map(m=>m.t)].join(' ')).includes(q)).sort((a,b)=>lastTs(b)-lastTs(a));
+ $('cnt').hidden=!pend.length;$('cnt').textContent=pend.length;$('fr').textContent='Por responder'+(pend.length?' ('+pend.length+')':'');$('fr').setAttribute('aria-pressed',!!S.pend);$('ia').checked=S.ia;
+ const top=$('li').scrollTop;$('li').innerHTML=list.map(l=>{const m=l.chat[l.chat.length-1],pv=busy.has(l.id)?'Escribiendo…':m?(m.f==='h'?'Tú: ':'')+m.t.replace(/\n+/g,' '):'Chat de prueba';
+  return`<button data-id="${esc(l.id)}" class="${l.un?'un':''}" aria-current="${l.id===S.sel}"><span class="${vc(l)}">${esc(ini(l))}</span><b class="one">${esc(nm(l))}</b><small>${esc(when(l))}</small>${l.alert?`<span class="al ${l.alert==='Quiere hablar contigo'?'urg':''}">${esc(l.alert)}</span>`:`<span class="pv one">${esc(pv)}</span>`}${l.un?'<span class="dt" title="Sin leer"></span>':'<span></span>'}</button>`}).join('')||`<p class="mut" style="padding:20px 12px">${S.pend?'Todo respondido.':'No hay resultados.'}</p>`;$('li').scrollTop=top;
+ const l=find(S.sel);if(l)chat(l);cli();cal();test()}
+let was='';
+const quick=l=>l.alert==='Quiere hablar contigo'?['Hola, soy Gonzalo. ¿Te puedo llamar ahora?','¿Te parece si agendamos una visita?']:l.alert==='Quiere cambiar su cita'?['Con gusto. ¿Qué día te acomoda?']:l.alert?['Sí, también lo hacemos.','Lo revisamos en la visita técnica.']:[];
+function chat(l){$('ta').textContent=ini(l);$('ta').className=vc(l);$('tn').textContent=nm(l);
+ $('ts').textContent=busy.has(l.id)?'Escribiendo…':[l.type,l.slot?(l.kind===MEET?'Google Meet ':'visita ')+short(l.slot):'sin cita'].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
+ $('take').checked=S.ia&&!l.human;$('take').disabled=!S.ia;
+ const A={'Quiere hablar contigo':'Quiere hablar contigo. Sus datos ya están completos en su ficha.','Consulta por responder':'Preguntó: '+(l.note||'').split(' / ').pop()};if(!l.name||!l.type||Object.keys(NAMES).some(k=>S.cfg.asks[k]&&!l[k]))A['Quiere hablar contigo']='Quiere hablar contigo.';
+ $('ban').hidden=!l.alert;$('ban').className=l.alert==='Quiere hablar contigo'?'urg':'';$('ban').innerHTML=l.alert?`<span>${esc(A[l.alert]||l.alert)}</span><div class="row">${/cambiar|reprogramar/.test(l.alert)||!l.slot?`<button id="bc">${l.slot?'Cambiar cita':'Agendar cita'}</button>`:''}<button id="seen">Listo</button></div>`:'';
+ if($('bc'))$('bc').onclick=()=>cita(l.id,1);if($('seen'))$('seen').onclick=()=>{const a=l.alert;l.alert='';draw();toast('Marcado como atendido',()=>l.alert=a)};
+ const sig=l.id+l.chat.length+busy.has(l.id)+S.view+S.open;if(sig!==was){was=sig;$('log').innerHTML=(l.chat.length?thread(l):'<div class="m s">Escribe abajo como si fueras un cliente y mira qué responde el asistente.</div>')+(busy.has(l.id)?'<div class="m b dot">Escribiendo…</div>':'');$('log').scrollTop=1e7}
+ const p=S.as==='p',c=p?chips(l):quick(l);$('say').className=p?'pt':'';$('msg').placeholder=p?'Mensaje del cliente':'Escribe un mensaje';$('pt').hidden=l.id[0]!=='n';$('pt').firstChild.textContent=p?'Estás escribiendo como el cliente. ':'Estás respondiendo como Gonzalo. ';$('swp').textContent=p?'Responder como Gonzalo':'Escribir como cliente';
+ $('chips').hidden=!c.length;$('chips').innerHTML=c.map(c=>`<button type="button">${esc(c)}</button>`).join('')}
+const staff=(l,f,t,x)=>{const first=!l.human;stop(l);l.human=true;l.alert='';add(l,f,t,x);if(first&&S.ia)toast('Tomaste este chat. El asistente quedó en pausa.')};
+const grow=()=>{const e=$('msg');e.style.height='44px';e.style.height=Math.min(140,e.scrollHeight)+'px'};
+function cal(){const m=plus(0);m.setDate(m.getDate()-(m.getDay()+6)%7+S.wk*7);const v=S.cfg.av,ks=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return key(d)}).filter(k=>v.days[dt(k+' 12:00').getDay()].on||booked().some(l=>l.slot.startsWith(k))),f1=k=>dt(k+' 12:00').toLocaleDateString('es-PE',{day:'numeric',month:'long'}),td=key(plus(0));
+ $('wt').textContent=ks.length?f1(ks[0])+' al '+f1(ks[ks.length-1]):'Sin días de atención';$('wp').disabled=S.wk<=0;$('wn').disabled=S.wk>=5;$('cal').style.gridTemplateColumns=innerWidth>700&&ks.length?`repeat(${ks.length},minmax(0,1fr))`:'';
+ $('cal').innerHTML=ks.map(k=>{const bk=booked().filter(x=>x.slot.startsWith(k)),past=k<td,rows=[...bk.map(x=>[x.slot,x]),...slotsOf(k).filter(s=>!taken(s)).map(s=>[s])].sort((a,b)=>a[0]<b[0]?-1:1).map(([s,x])=>x?`<button class="bk" data-id="${esc(x.id)}">${hr(s)}<span class="one">${esc(nm(x))}</span><span class="one">${x.kind===MEET?'Google Meet':esc(x.district||'Visita')}</span></button>`:past?'':isFree(s)||S.blk[s]?`<button data-s="${s}" class="${S.blk[s]?'bl':'fr'}">${S.blk[s]?'Bloqueado':hr(s)}</button>`:'').join('');
+  return`<div class="cd${k===td?' now':past&&!bk.length?' old':''}"><h3>${DAYS[dt(k+' 12:00').getDay()]} <b>${+k.slice(8)}</b><span>${past||S.off[k]||!bk.length?'':bk.length+(bk.length>1?' citas':' cita')}</span></h3>${S.off[k]?`<p>${esc(S.off[k])}</p>`:rows||`<p>${past?'Día pasado':'Sin horarios'}</p>`}${past||!rows&&!S.off[k]?'':`<button class="lk" data-d="${k}">${S.off[k]?'Abrir día':'Cerrar día'}</button>`}</div>`}).join('')}
+function cli(){const q=norm($('cq').value),as=all().filter(l=>!q||norm([l.name,l.district,l.type].join(' ')).includes(q)),ls=as.filter(l=>S.stage<0||l.stage===S.stage).sort((a,b)=>a.stage-b.stage||lastTs(b)-lastTs(a)),x=$('stg').scrollLeft;
+ $('stg').innerHTML=['Todos',...STAGES].map((s,i)=>`<button data-i="${i-1}" aria-pressed="${S.stage===i-1}"><b>${i?as.filter(l=>l.stage===i-1).length:as.length}</b>${s}</button>`).join('');$('stg').scrollLeft=x;
+ $('cls').innerHTML=ls.map(l=>`<div class="cr"><button class="cw" data-id="${esc(l.id)}"><span class="${vc(l)}">${esc(ini(l))}</span><b class="one">${esc(nm(l))}</b><span class="one">${esc([l.type,l.m2,l.district].filter(Boolean).join(', ')||'Conversando con el asistente')}</span></button><div><b>${STAGES[l.stage]}</b>${l.alert?`<span class="al ${l.alert==='Quiere hablar contigo'?'urg':''}">${esc(l.alert)}</span>`:l.slot?`<span>${l.kind===MEET?'Meet':'Visita'} ${esc(short(l.slot))}</span>`:''}</div>${l.stage<5?`<button class="nx" data-n="${esc(l.id)}">${l.stage===1&&!l.slot?'Agendar cita':'Pasar a '+STAGES[l.stage+1].toLowerCase()}</button>`:'<div></div>'}</div>`).join('')||'<p class="mut" style="padding:20px 6px">No hay clientes aquí.</p>'}
+function mover(l,s){const a=l.stage;l.stage=s;draw();toast(nm(l)+' pasó a '+STAGES[s].toLowerCase(),()=>l.stage=a)}
+function test(){const t=$('t-in').value.trim();if(!t){$('tr').className='';$('tr').innerHTML='<b>Escribe lo que preguntaría un cliente</b>Verás qué haría el asistente.';return}const k=classify(t);$('tr').className=k;const ds=Object.keys(NAMES).filter(k=>S.cfg.asks[k]).map(k=>NAMES[k].toLowerCase());
+ $('tr').innerHTML={hand:'<b>Quiere una persona: te avisa al momento</b>'+esc(S.cfg.hand),price:'<b>Pregunta el precio: no inventa montos</b>'+esc(S.cfg.price),hours:'<b>Pregunta horarios: responde solo</b>'+esc('Atendemos:\n'+hoursTxt()),pro:'<b>Tiene un proyecto: lo atiende y agenda</b>'+esc('Le pide '+['nombre',...ds].join(', ')+' y le ofrece tus horarios libres.'),duda:'<b>No sabe la respuesta: te la deja anotada</b>Buena pregunta. La dejo anotada para que Gonzalo te la confirme.'}[k]}
+
+// ---- ficha, cita y horarios ----
+function picker(box,l,cb){const fs=free(l).filter(s=>s!==l.slot),ds=[...new Set(fs.map(s=>s.slice(0,10)))].slice(0,12);let d=ds[0],s='',k=l.kind||VIS;if(!d){box.innerHTML='<p class="mut">No hay horarios libres. Abre más horas en la Agenda.</p>';return}
+ const paint=()=>{const x=box.querySelector('.ds')?.scrollLeft||0;box.innerHTML=`${S.cfg.av.vc?`<div class="kd">${[[VIS,VIS],[MEET,'Google Meet']].map(([v,t])=>`<button class="p" data-v="${v}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`:''}<div class="ds">${ds.map(k=>`<button class="p" data-k="${k}" aria-pressed="${k===d}">${DAYS[dt(k+' 12:00').getDay()].slice(0,3)}<b>${+k.slice(8)}</b></button>`).join('')}</div><div class="hs" style="margin:12px 0 18px">${fs.filter(x=>x.startsWith(d)).map(x=>`<button class="p" data-t="${x}" aria-pressed="${x===s}">${hr(x)}</button>`).join('')}</div><button class="main" id="okc" style="width:100%"${s?'':' disabled'}>${s?'Confirmar '+sl(s)+' y avisarle':'Elige una hora'}</button>`;box.querySelector('.ds').scrollLeft=x};
+ paint();box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){k=b.dataset.v;paint()}else if(b.dataset.k){d=b.dataset.k;s='';paint()}else if(b.dataset.t){s=b.dataset.t;paint()}else if(b.id==='okc')cb(s,k)}}
+function setCita(l,s,k){const had=l.slot;stop(l);l.slot=s;l.dur=S.cfg.av.dur;l.step='done';l.kind=k||l.kind||VIS;l.stage=Math.max(l.stage,2);l.alert='';l.conf=l.asked=false;add(l,'b',(had?'Gonzalo cambió tu cita. ':'Gonzalo te reservó una cita. ')+(l.kind===MEET?MEET:VIS)+':\n'+sl(s)+'\nSi no te acomoda, avísame por aquí.');toast(had?'Cita cambiada. Ya se le avisó.':'Cita agendada. Ya se le avisó.')}
+function cita(id,go){const l=find(id),D=$('dlg');if(!l)return;const rm=l.slot&&(l.conf?'Confirmó su asistencia':l.asked?'Enviado, falta que confirme':S.cfg.av.rem==='no'?'':'Se enviará '+REM[S.cfg.av.rem]),I=[['Celular',l.phone],['Proyecto',l.type],...Object.keys(NAMES).map(k=>[NAMES[k],l[k]]),['Llegó por',l.src],['Recordatorio',rm],['Preguntó',l.note]].filter(x=>x[1]);
+ D.innerHTML=`<div class="dh"><div class="${vc(l)}">${esc(ini(l))}</div><div><h2 id="dn">${esc(nm(l))}</h2></div><button id="cl" class="lk">Cerrar</button></div>${l.slot?`<div class="nxt">${l.kind===MEET?MEET:VIS}<b>${esc(sl(l.slot))}</b></div>`:''}<dl class="inf" id="inf">${I.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><label id="sg">Etapa<select id="se">${STAGES.map((s,i)=>`<option value="${i}"${i===l.stage?' selected':''}>${s}</option>`).join('')}</select></label><div id="pk"></div><div class="row" id="ac">${S.view==='chats'?'':'<button id="vc">Ver chat</button>'}<button id="ch" class="main">${l.slot?'Cambiar cita':'Agendar cita'}</button>${l.slot&&!l.conf&&!l.asked?'<button id="rc">Recordarle ahora</button>':''}${l.slot?'<button id="cx" class="lk">Cancelar cita</button>':''}</div>`;
+ const open=()=>{$('ac').hidden=$('inf').hidden=$('sg').hidden=true;picker($('pk'),l,(s,k)=>{D.close();setCita(l,s,k)})};$('cl').onclick=()=>D.close();$('ch').onclick=open;$('se').onchange=e=>mover(l,+e.target.value);if($('rc'))$('rc').onclick=()=>{l.asked=true;if(!l.human)l.step='done';add(l,'b',remMsg(l));D.close();toast('Recordatorio enviado')};if($('vc'))$('vc').onclick=()=>{D.close();pick(id)};
+ if($('cx'))$('cx').onclick=()=>{$('ac').innerHTML='<p style="flex:1 1 100%">Se le avisará al cliente por el chat. ¿Cancelar la cita?</p><button id="no">No, volver</button><button id="si" class="main">Sí, cancelar</button>';$('no').onclick=()=>cita(id);$('si').onclick=()=>{const w=sl(l.slot);delete l.slot;l.conf=l.asked=false;if(l.stage===2)l.stage=1;l.alert=l.alert||'Falta reprogramar';add(l,'b','Gonzalo tuvo que cancelar tu cita:\n'+w+'\nTe propondrá una nueva fecha.');D.close();toast('Cita cancelada. Ya se le avisó.')}};
+ if(go)open();if(!D.open)D.showModal()}
+function hueco(s){const D=$('dlg'),ls=all().filter(l=>!l.slot&&l.chat.length);D.innerHTML=`<div class="dh"><div><h2 id="dn">${esc(sl(s))}</h2></div><button id="cl" class="lk">Cerrar</button></div>${ls.length?`<label>Agendar a<select id="hp">${ls.map(l=>`<option value="${esc(l.id)}">${esc(nm(l)+(l.name?'':' '+l.phone))}</option>`).join('')}</select></label>`:''}<div class="row">${ls.length?'<button id="ha" class="main">Agendar y avisarle</button>':''}<button id="hb">Bloquear este horario</button></div>`;
+ $('cl').onclick=()=>D.close();if($('ha'))$('ha').onclick=()=>{D.close();setCita(find($('hp').value),s)};$('hb').onclick=()=>{D.close();S.blk[s]=1;draw();toast('Horario bloqueado',()=>delete S.blk[s])};D.showModal()}
+const TX=['hi','price','hand','words'];
+function fill(){for(const k of TX){$('c-'+k).value=S.cfg[k];$('c-'+k).oninput=e=>{S.cfg[k]=e.target.value;test()}}
+ $('asks').innerHTML=Object.entries(NAMES).map(([k,n])=>`<label class="sw"><input type="checkbox" role="switch" id="a-${k}"${S.cfg.asks[k]?' checked':''}>${n}</label>`).join('');for(const k in NAMES)$('a-'+k).onchange=e=>{S.cfg.asks[k]=e.target.checked;test()}}
+const TM=[...Array(31)].map((_,i)=>hm(420+i*30));
+function week(){const v=S.cfg.av;$('wds').innerHTML=[1,2,3,4,5,6,0].map(i=>{const c=v.days[i],o=x=>TM.map(h=>`<option${h===x?' selected':''}>${h}</option>`).join(''),N=DAYS[i][0].toUpperCase()+DAYS[i].slice(1);return`<div class="wd"><label class="sw"><input type="checkbox" role="switch" id="w-${i}"${c.on?' checked':''}>${N}</label>${c.on?`<select id="wa-${i}" aria-label="${N}, desde">${o(c.a)}</select><select id="wb-${i}" aria-label="${N}, hasta">${o(c.b)}</select>`:'<p>No atiendes</p>'}</div>`}).join('');for(const k of['dur','gap','notice','rem'])$('v-'+k).value=v[k];$('v-vc').checked=v.vc;$('v-lunch').checked=v.lunch}
+$('wds').onchange=e=>{const[k,i]=e.target.id.split('-'),c=S.cfg.av.days[i];if(k==='w')c.on=e.target.checked;else{c[k[1]]=e.target.value;if(mn(c.b)<=mn(c.a)){if(k==='wa')c.b=hm(Math.min(1320,mn(c.a)+120));else c.a=hm(Math.max(420,mn(c.b)-120))}}S.page=0;week();draw();$(e.target.id)?.focus()};
+for(const k of['dur','gap','notice','rem'])$('v-'+k).onchange=e=>{S.cfg.av[k]=k==='rem'?e.target.value:+e.target.value;S.page=0;draw()};$('v-vc').onchange=e=>S.cfg.av.vc=e.target.checked;$('v-lunch').onchange=e=>{S.cfg.av.lunch=e.target.checked;draw()};
+
+$('wp').onclick=()=>{S.wk--;draw()};$('wn').onclick=()=>{S.wk++;draw()};addEventListener('resize',()=>cal());
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{id,s,d}=b.dataset;if(id)return cita(id);if(s){if(!S.blk[s])return hueco(s);delete S.blk[s];draw();toast('Horario abierto',()=>S.blk[s]=1)}if(d){const w=S.off[d];if(w)delete S.off[d];else S.off[d]='Cerrado';draw();toast(w?'Día abierto':'Día cerrado. Las citas ya hechas se mantienen.',()=>{if(w)S.off[d]=w;else delete S.off[d]})}};
+$('nav').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){S.view=v;S.open=false;draw();document.querySelector('main').scrollTop=0}};
+$('li').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const l=find(b.dataset.id);pick(l.id,l.id[0]==='n'&&!l.human&&!l.alert&&l.step!=='done'?'p':'d')}};
+$('li').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const b=[...$('li').children],n=b[b.indexOf(document.activeElement)+d];if(n){const i=n.dataset.id;n.click();$('li').querySelector(`[data-id="${i}"]`)?.focus()}};
+$('fr').onclick=()=>{S.pend=!S.pend;draw()};$('q').oninput=draw;$('back').onclick=()=>{S.open=false;draw()};$('who').onclick=()=>cita(S.sel);
+$('ia').onchange=e=>{S.ia=e.target.checked;draw()};
+$('take').onchange=()=>{const l=find(S.sel);stop(l);l.human=!$('take').checked;draw();toast(l.human?'Asistente en pausa en este chat':'El asistente vuelve a responder este chat')};
+$('swp').onclick=()=>{S.as=S.as==='p'?'d':'p';draw();$('msg').focus()};
+const send=()=>{const l=find(S.sel),t=$('msg').value.trim();if(!l||!t||S.as==='p'&&busy.has(l.id))return;$('msg').value='';grow();if(S.as==='p')go(l,t);else staff(l,'h',t,{who:'Gonzalo'});$('msg').focus()};
+$('say').onsubmit=e=>{e.preventDefault();send()};$('msg').oninput=grow;$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+$('chips').onclick=e=>{if(e.target.tagName!=='BUTTON')return;if(S.as==='p')go(find(S.sel),e.target.textContent);else{$('msg').value=e.target.textContent;grow();$('msg').focus()}};
+$('sim').innerHTML='<p class="mut">Mira llegar un cliente y cómo lo atiende el asistente.</p>'+EX.map((x,i)=>`<button data-ex="${i}">${x[0]}</button>`).join('')+'<hr><button data-ex="x">Escribir yo como cliente</button><button data-ex="r">Reiniciar la demostración</button>';
+const sim=o=>{$('sim').hidden=!o;$('simb').setAttribute('aria-expanded',o)};$('simb').onclick=()=>sim($('sim').hidden);
+addEventListener('click',e=>{if(!e.target.closest('.demo'))sim(false);});addEventListener('keydown',e=>{if(e.key==='Escape'){sim(false)}});
+$('sim').onclick=e=>{const i=e.target.dataset.ex;if(i==null)return;sim(false);if(i==='x'){nueva();$('msg').focus()}else if(i==='r'){$('toast').hidden=true;S.leads.forEach(stop);S=fresh();seed(S);fill();week();first()}else play(+i)};
+$('stg').onclick=e=>{const b=e.target.closest('button');if(b){S.stage=+b.dataset.i;draw()}};$('cq').oninput=cli;
+$('cls').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){const l=find(b.dataset.n);l.stage===1&&!l.slot?cita(l.id,1):mover(l,l.stage+1)}else cita(b.dataset.id)};
+const TT=['¿Cuánto cuesta remodelar un baño?','¿Cuánto demora la obra?','Quiero hablar con una persona','¿Atienden los sábados?'];$('t-in').value=TT[0];$('t-ch').innerHTML=TT.map(t=>`<button type="button">${t}</button>`).join('');$('t-ch').onclick=e=>{if(e.target.tagName==='BUTTON'){$('t-in').value=e.target.textContent;test()}};$('t-in').oninput=test;
+const first=()=>{S.sel='p0';S.open=false;S.as='d';S.view='chats';draw()};
+document.querySelector('.lm').src=$('lg').src;
+const boot=d=>{if(d?.v==='trazo1')S=d;else seed(S);fill();week();if(S.sel)draw();else first()};
+window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script><script src="../../medir.js" defer></script></body></html>
+

@@ -438,5 +438,65 @@
   "cat": "Comida",
   "link": 1,
   "img": 1
+ },
+ {
+  "id": "reparto-de-gas-y-agua",
+  "titulo": "Reparto de gas y agua",
+  "resumen": "Pedidos, repartidores, balones por sucursal, precios de hoy y cuadre del día.",
+  "color": "#12397f",
+  "negocio": "Distribuidora El Rayo",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "diseno-y-remodelacion",
+  "titulo": "Asistente para diseño y remodelación",
+  "resumen": "Responde el WhatsApp, pide los datos de la obra y agenda la visita.",
+  "color": "#173a56",
+  "negocio": "Trazo",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "consultorio-ginecologico",
+  "titulo": "Asistente para consultorio",
+  "resumen": "Agenda citas por WhatsApp y avisa cuando algo es urgente.",
+  "color": "#6b2a5e",
+  "negocio": "Consultorio Rivas",
+  "cat": "Salud",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "fumigacion-y-saneamiento",
+  "titulo": "Fumigación y saneamiento",
+  "resumen": "Órdenes de servicio, operarios, cobranza e insumos, con la orden en PDF.",
+  "color": "#0b5559",
+  "negocio": "Limpiandina",
+  "cat": "Servicios",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "distribuidora-de-pollo",
+  "titulo": "Distribuidora de pollo",
+  "resumen": "Ventas, compras, stock y caja. Cada repartidor entra con su nombre.",
+  "color": "#ffb52e",
+  "negocio": "Distribuidora Pico de Oro",
+  "cat": "Distribución",
+  "link": 1,
+  "img": 1
+ },
+ {
+  "id": "techos-metalicos",
+  "titulo": "Web para techos metálicos",
+  "resumen": "Su cliente arma su techo, ve el dibujo a escala y un precio aproximado.",
+  "color": "#12323b",
+  "negocio": "Cumbrera",
+  "cat": "Páginas web",
+  "link": 1,
+  "img": 1
  }
 ]

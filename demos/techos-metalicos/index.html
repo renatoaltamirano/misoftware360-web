@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web para techos y estructuras metálicas | Mi Software 360</title>
+<meta name="description" content="Su cliente arma su techo, ve el dibujo a escala con un precio aproximado y pide la visita por WhatsApp.">
+<meta property="og:title" content="Web para techos y estructuras metálicas"><meta property="og:description" content="Su cliente arma su techo, ve el dibujo a escala con un precio aproximado y pide la visita por WhatsApp.">
+<meta property="og:image" content="https://misoftware360.com/demos/techos-metalicos/og.jpg"><meta property="og:url" content="https://misoftware360.com/demos/techos-metalicos/">
+<meta name="theme-color" content="#12323b"><link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="../../fonts/inter.css">
+<style>
+.ms{background:#ffd322;color:#14161a;font:500 15px/1.3 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px;position:relative;z-index:30}.ms a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}.ms img{width:36px;height:36px;border-radius:9px}.ms b{display:block}.ms .q{background:#14161a;color:#fff;font-weight:700;padding:11px 15px;border-radius:10px;white-space:nowrap}
+@font-face{font-family:Big;src:url(../kit/fonts/bigshoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(../kit/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--no:#12323b;--ti:#10272e;--zi:#dfe9ec;--cl:#f3f7f8;--na:#ff8b1a;--mu:#4c646c;--li:#bccdd2}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}body{font:500 18px/1.5 Hanken,system-ui,sans-serif;background:var(--zi);color:var(--ti);overflow-x:clip}
+h1,h2,h3{font-family:Big,Impact,sans-serif;font-weight:800;line-height:.95;text-wrap:balance}h1{font-size:clamp(46px,5.4vw,78px)}h2{font-size:clamp(38px,4.6vw,60px)}h3{font-size:28px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--na);outline-offset:3px}
+.w{max-width:1220px;margin:auto;padding-inline:22px}.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;background:var(--na);color:#1b1206;font-weight:750;padding:12px 26px;border-radius:8px;text-decoration:none}.bt:hover{background:#ffa044}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:18px}.lo{font:850 30px/1 Big,sans-serif;color:var(--ti);text-decoration:none;display:flex;gap:10px;align-items:center}.lo svg{width:40px}.top nav{display:flex;gap:26px}.top nav a{color:var(--ti);text-decoration:none;font-weight:650}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.he{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,390px);gap:26px 44px;align-items:start;padding-bottom:64px}.he h1{max-width:13ch}.he p.s{max-width:44ch;margin-top:14px;color:var(--mu);font-size:19px}
+#dib{width:100%;height:clamp(300px,48vh,520px);display:block;margin-top:10px}
+.pa{background:var(--no);color:#fff;border-radius:16px;padding:24px;display:grid;gap:18px}.pa .t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pa .t button{border:1.5px solid #4a6871;border-radius:10px;padding:10px 4px;font-weight:650;font-size:15px;line-height:1.2;min-height:52px}.pa .t button[aria-pressed=true]{background:#fff;color:var(--ti);border-color:#fff}
+.pa label{display:grid;gap:4px;font-weight:600}.pa label span{display:flex;justify-content:space-between}.pa output{font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--na);height:32px}
+.co{display:flex;gap:10px}.co button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1.5px #6d8790}.co button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+.pr{border-top:1px solid #35555f;padding-top:16px}.pr b{font:850 50px/1 Big,sans-serif;display:block;color:#ffb469;font-variant-numeric:tabular-nums}.pr small{color:#c1d2d7;font-size:15px;line-height:1.4;display:block;margin-top:4px}
+.ob{background:var(--cl);padding:78px 0}.gr{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px 26px;margin-top:34px}.ms .q{flex:none;white-space:nowrap}.gr button{padding:0;text-align:left;display:grid;gap:4px;align-content:start}.gr svg{width:100%;height:230px;background:var(--zi);border-radius:14px;margin-bottom:8px;transition:background .2s}.gr button:hover svg{background:#cfdee3}.gr span{color:var(--mu);font-size:17px}
+.fo{padding-block:78px;display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;align-items:start}.fo ul{list-style:none;padding:0}.fo li{padding:16px 0;border-bottom:1px solid var(--li)}.fo li b{display:block;font-size:20px}.fo li:first-child{padding-top:0}
+.pi{background:var(--no);color:#fff;padding:78px 0}.pi .w{display:grid;grid-template-columns:1fr 1fr;gap:34px 60px;align-items:start}.pi form{display:grid;gap:14px}.pi form label{display:grid;gap:5px;font-weight:600}.pi input{background:#fff;color:var(--ti);border:0;border-radius:8px;padding:14px 16px;width:100%}
+.ch{background:#e7ddd2;border-radius:16px;padding:22px;color:var(--ti)}.ch p{background:#d8f7c9;border-radius:14px 14px 3px 14px;padding:12px 16px;white-space:pre-line;font-size:17px;margin-left:8%}.ch small{display:block;margin-top:12px;color:#574b3d;font-size:15px}
+footer{padding:26px 0;font-size:16px;color:var(--mu)}footer .w{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:900px){.he,.fo,.pi .w{grid-template-columns:1fr}.gr{grid-template-columns:1fr}.top nav{display:none}#dib{height:270px}.ob,.fo,.pi{padding-block:54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<div class="ms"><a href="../../demos/"><img src="../../img/logo-mark.png" alt=""><span><b>Mi Software 360</b> Página de muestra, datos inventados</span></a><a class="q" target="_blank" rel="noopener" href="https://wa.me/51986788274?text=Hola%20Mi%20Software%20360%2C%20vi%20la%20muestra%20y%20quiero%20una%20web%20para%20vender%20mis%20productos.">Quiero una así</a></div>
+
+<header class="w top"><a class="lo" href="#"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 24C8 2 32 2 38 24" fill="none" stroke="#ff8b1a" stroke-width="5"/><path d="M2 24h36M12 24v-9M20 24V9M28 24v-9" stroke="#10272e" stroke-width="3" fill="none"/></svg>Cumbrera</a><nav><a href="#obras">Medidas usuales</a><a href="#incluye">Qué incluye</a><a href="#pedir">Pedir visita</a></nav></header>
+<section class="w he"><div><h1>Arme su techo y vea cuánto cuesta</h1><p class="s">Mueva las medidas. El dibujo está a escala y la persona mide 1.70 m.</p><svg id="dib" role="img" aria-label="Dibujo de su techo"></svg></div>
+<aside class="pa" aria-label="Medidas de su techo"><div class="t" id="tip"></div>
+<label><span>Ancho <output id="oa"></output></span><input type="range" id="a" min="3" max="12" step="0.5"></label>
+<label><span>Largo <output id="ol"></output></span><input type="range" id="l" min="3" max="20" step="0.5"></label>
+<label><span>Altura libre <output id="oh"></output></span><input type="range" id="h" min="2.4" max="6" step="0.1"></label>
+<div class="co" id="col" role="group" aria-label="Color"></div>
+<div class="pr" aria-live="polite"><b id="pre"></b><small id="det"></small></div><a class="bt" href="#pedir">Pedir la visita de medición</a></aside></section>
+<section class="ob" id="obras"><div class="w"><h2>Empiece por una medida usual</h2><div class="gr" id="gr"></div></div></section>
+<section class="w fo" id="incluye"><h2>Todo entra en el precio</h2><ul><li><b>Medición en su local</b>Vamos, medimos y revisamos dónde se apoyan las columnas.</li><li><b>Estructura pintada</b>Dos manos de anticorrosivo y una de acabado, antes de subirla.</li><li><b>Instalación y limpieza</b>Montamos, sellamos los pernos y dejamos el lugar limpio.</li><li><b>Revisión después de la primera lluvia</b>Si gotea, lo arreglamos sin costo.</li></ul></section>
+<section class="pi" id="pedir"><div class="w"><div><h2>Pida la visita</h2><p style="margin:14px 0 22px;color:#c8d8dc;max-width:40ch">Las medidas que eligió van en el mensaje. Nadie tiene que preguntarlas otra vez.</p><form><label>Su nombre<input name="n" autocomplete="name" placeholder="Rosa Medina"></label><label>Distrito<input name="d" placeholder="Los Olivos"></label><button class="bt" type="submit">Ver cómo llega el pedido</button></form></div><div class="ch" aria-live="polite"><p id="msj"></p><small id="avi">Así le llega el pedido al WhatsApp del taller.</small></div></div></section>
+<footer><div class="w"><span>Cumbrera, techos y estructuras metálicas</span><span>Demostración de Mi Software 360. Precios de ejemplo, nada se envía.</span></div></footer>
+<script>
+const $=s=>document.getElementById(s),T=[['par','Curvo',165],['agu','Dos aguas',150],['per','Pérgola',210]],C=[['Azul',[34,111,163]],['Rojo teja',[176,68,44]],['Verde',[47,122,86]],['Zinc',[147,163,170]]];
+let S={t:'par',a:6,l:9,h:3,c:0};
+const m=n=>(n%1?n.toFixed(1):n)+' m',sol=n=>'S/ '+Math.round(n/10)*10,miles=n=>'S/ '+(Math.round(n/10)*10).toLocaleString('es-PE');
+/* dibujo isométrico: x = ancho, y = largo, z = alto, todo en metros */
+const P=(x,y,z)=>[(x-y)*.866*40,((x+y)*.5-z)*40];
+const dibujar=(el,{t,a,l,h,c})=>{const pts=[],o=[],rgb=C[c][1],q=(x,y,z)=>{const p=P(x,y,z);pts.push(p);return p.map(n=>n.toFixed(1)).join()};
+  const tono=k=>`rgb(${rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*k)))).join()})`,pol=(ps,f,e='')=>o.push(`<path d="M${ps.map(p=>q(...p)).join('L')}Z" fill="${f}" ${e}/>`),lin=(ps,s,w)=>o.push(`<path d="M${ps.map(p=>q(...p)).join('L')}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`);
+  const f=t==='par'?Math.max(.6,a*.2):t==='agu'?Math.max(.5,a*.17):0,z=x=>t==='par'?h+f*(1-(2*x/a-1)**2):t==='agu'?h+f*(1-Math.abs(2*x/a-1)):h;
+  pol([[-.6,-.6,0],[a+1.7,-.6,0],[a+1.7,l+.6,0],[-.6,l+.6,0]],'#c3d3d8');pol([[.3,.3,0],[a,.3,0],[a,l,0],[.3,l,0]],'#a9bdc4');
+  const n=Math.max(1,Math.round(l/4)),ps=[...Array(n+1)].map((_,i)=>i*l/n),ac='#2b4149',w=Math.max(5,40*.13);
+  ps.forEach(y=>lin([[0,y,0],[0,y,h]],ac,w));
+  ps.forEach(y=>lin([[a,y,0],[a,y,h]],ac,w));
+  if(t==='per'){lin([[0,0,h],[0,l,h]],ac,w);const N=Math.round(l/.32);for(let i=0;i<=N;i++){const y=i*l/N;pol([[-.25,y-.05,h+.1],[a+.25,y-.05,h+.1],[a+.25,y+.07,h+.1],[-.25,y+.07,h+.1]],tono(1.12));pol([[a+.25,y-.05,h+.1],[a+.25,y+.07,h+.1],[a+.25,y+.07,h],[a+.25,y-.05,h]],tono(.7))}lin([[a,0,h-.02],[a,l,h-.02]],ac,w);lin([[0,l,h-.02],[a,l,h-.02]],ac,w)}
+  else{const N=t==='par'?18:2;for(let i=0;i<N;i++){const x=i*a/N,X=(i+1)*a/N,s=(z(X)-z(x))/(X-x),k=1.06+s*.55;pol([[x,-.2,z(x)],[X,-.2,z(X)],[X,l+.2,z(X)],[x,l+.2,z(x)]],tono(k),`stroke="${tono(k)}" stroke-width=".8"`)}
+    const R=Math.round(l/.5);for(let j=0;j<=R;j++){const y=-.2+j*(l+.4)/R;lin([...Array(N+1)].map((_,i)=>[i*a/N,y,z(i*a/N)]),'rgba(255,255,255,.28)',1.4)}
+    lin([[0,l+.2,h],[a,l+.2,h]],ac,w*.8);const K=Math.max(4,Math.round(a/1.2/2)*2);lin([...Array(K+1)].map((_,i)=>[i*a/K,l+.2,i%2?z(i*a/K):h]),ac,3);lin([...Array(N*(N<3?1:1)+1)].map((_,i)=>[i*a/N,l+.2,z(i*a/N)]),ac,w*.8)}
+  const px=a+1.1,py=l*.42,cab=P(px,py,1.56);o.push(`<g fill="#12323b"><ellipse cx="${cab[0]}" cy="${cab[1]}" rx="5.4" ry="6.4"/><path d="M${P(px,py,1.4).map(n=>n.toFixed(1)).join()}m-8 0q8 -5 16 0l2 27h-5l-1 30h-3.4l-.6 -24l-.6 24h-3.4l-1 -30h-5z"/></g>`);
+  const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X)-14,y0=Math.min(...Y)-14;el.setAttribute('viewBox',[x0,y0,Math.max(...X)-x0+14,Math.max(...Y)-y0+14].map(n=>n.toFixed(0)).join(' '));el.innerHTML=o.join('')};
+const O=[{q:'Patio o losa deportiva',t:'par',a:12,l:18,h:5,c:0},{q:'Cochera para un auto',t:'agu',a:3.5,l:6,h:2.6,c:1},{q:'Terraza con sombra',t:'per',a:4,l:5,h:2.6,c:3}];
+const total=s=>s.a*s.l*T.find(x=>x[0]===s.t)[2]*(1+Math.max(0,s.h-3)*.06);
+const ver=()=>{const ti=T.find(x=>x[0]===S.t);$('tip').innerHTML=T.map(x=>`<button type="button" data-t="${x[0]}" aria-pressed="${x[0]===S.t}">${x[1]}</button>`).join('');$('col').innerHTML=C.map((x,i)=>`<button type="button" data-c="${i}" aria-label="${x[0]}" title="${x[0]}" aria-pressed="${i===S.c}" style="background-color:rgb(${x[1]})"></button>`).join('');
+  for(const k of['a','l','h']){$(k).value=S[k];$('o'+k).textContent=m(+S[k])}const p=total(S),ar=S.a*S.l;$('pre').textContent=miles(p);$('det').textContent=`Aproximado para ${ar%1?ar.toFixed(1):ar} m², instalado. El precio final sale de la visita.`;dibujar($('dib'),S);
+  const F=new FormData(document.querySelector('form')),n=(F.get('n')||'').trim()||'Rosa Medina',d=(F.get('d')||'').trim()||'Los Olivos';$('msj').textContent=`Hola, soy ${n}, de ${d}.\nQuiero un techo ${ {par:'curvo',agu:'a dos aguas',per:'tipo pérgola'}[S.t]} de ${m(S.a)} x ${m(S.l)}, con ${m(+S.h)} de altura, color ${C[S.c][0].toLowerCase()}.\nLa web me dio ${miles(p)} aproximado. ¿Cuándo pueden venir a medir?`};
+$('gr').innerHTML=O.map((x,i)=>`<button type="button" data-o="${i}"><svg aria-hidden="true"></svg><h3>${x.q}</h3><span>${m(x.a)} x ${m(x.l)}, desde ${miles(total(x))}</span></button>`).join('');document.querySelectorAll('#gr svg').forEach((e,i)=>dibujar(e,O[i]));
+for(const k of['a','l','h'])$(k).oninput=e=>{S[k]=+e.target.value;ver()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=d.t?`[data-t="${d.t}"]`:d.c?`[data-c="${d.c}"]`:'';if(d.t)S.t=d.t;else if(d.c)S.c=+d.c;else if(d.o){const{q,...r}=O[+d.o];S={...r};scrollTo({top:0})}else return;ver();if(f)document.querySelector(f).focus()});
+document.querySelector('form').onsubmit=e=>{e.preventDefault();ver();$('avi').textContent='Listo. En la web real, este mensaje se abre en WhatsApp para enviarlo.'};document.querySelector('form').oninput=ver;ver();
+</script>
+<script src="../../medir.js" defer></script></body></html>
