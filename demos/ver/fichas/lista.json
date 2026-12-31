@@ -526,5 +526,12 @@
   "resumen": "Controla mensualidades, pagos de los papás, deudas y recibos internos por alumno.",
   "color": "#f28c28",
   "negocio": "Jardín Semillitas de Sol"
+ },
+ {
+  "id": "mantenimiento-de-vehiculos",
+  "titulo": "Mantenimiento de vehículos",
+  "resumen": "Controla servicios, reparaciones y gastos de cada unidad, con avisos de vencimiento.",
+  "color": "#f59e0b",
+  "negocio": "Transportes Rumbo Claro"
  }
 ]
