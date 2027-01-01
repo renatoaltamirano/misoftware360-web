@@ -533,5 +533,12 @@
   "resumen": "Controla servicios, reparaciones y gastos de cada unidad, con avisos de vencimiento.",
   "color": "#f59e0b",
   "negocio": "Transportes Rumbo Claro"
+ },
+ {
+  "id": "centro-de-conciliacion",
+  "titulo": "Centro de conciliación",
+  "resumen": "Presenta el centro, sus materias, audiencias virtuales y formas de contacto.",
+  "color": "#0b6b34",
+  "negocio": "Centro de Conciliación Puente Nort"
  }
 ]
