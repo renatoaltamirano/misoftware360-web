@@ -547,5 +547,12 @@
   "resumen": "Controla ventas, prendas por talla y color, compras y cotizaciones",
   "color": "#c2447a",
   "negocio": "Boutique Alelí"
+ },
+ {
+  "id": "fabricacion-de-carpas-mineras",
+  "titulo": "Fabricación de carpas mineras",
+  "resumen": "Cotiza carpas, sigue la fabricación, controla saldos y avisa qué material falta",
+  "color": "#c4551f",
+  "negocio": "Carpas Altura Andina"
  }
 ]
