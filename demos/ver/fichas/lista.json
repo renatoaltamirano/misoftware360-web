@@ -540,5 +540,12 @@
   "resumen": "Presenta el centro, sus materias, audiencias virtuales y formas de contacto.",
   "color": "#0b6b34",
   "negocio": "Centro de Conciliación Puente Nort"
+ },
+ {
+  "id": "tienda-de-ropa-para-dama",
+  "titulo": "Tienda de ropa para dama",
+  "resumen": "Controla ventas, prendas por talla y color, compras y cotizaciones",
+  "color": "#c2447a",
+  "negocio": "Boutique Alelí"
  }
 ]
